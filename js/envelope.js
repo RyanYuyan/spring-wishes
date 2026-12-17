@@ -4,14 +4,16 @@
  * 怎么用：页面里放好 .envelope 结构后调用 fillEnvelope(el, wish) 与 bindEnvelope(el, { onOpen })。
  */
 
-import { THEMES, themeOf } from './common.js';
+import { themeKey, themeOfWish } from './common.js';
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function fillEnvelope(root, wish) {
-  const theme = themeOf(wish.theme);
-  root.dataset.theme = THEMES[wish.theme] ? wish.theme : 'fu';
-  root.querySelector('[data-env="seal"]').textContent = theme.seal;
+  const theme = themeOfWish(wish);
+  root.dataset.theme = themeKey(wish);
+  const seal = root.querySelector('[data-env="seal"]');
+  seal.textContent = theme.seal;
+  seal.classList.toggle('seal--custom', wish.theme === 'custom');
   root.querySelector('[data-env="to"]').textContent = '致 ' + wish.to;
   root.querySelector('[data-env="theme"]').textContent = `${theme.emoji} ${theme.name}`;
   root.querySelector('[data-env="card-to"]').textContent = wish.to + ' 亲启';

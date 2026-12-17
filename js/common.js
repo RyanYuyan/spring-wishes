@@ -8,6 +8,7 @@
 export const WALL_KEY = 'spring-wishes.v1';
 export const MAX_TEXT = 1500;
 export const MAX_NAME = 20;
+export const MAX_THEME_NAME = 7;
 
 // 除夕日期表。ponytail: 只写到 2032 年，过期后按农历补表即可。
 const EVE_DATES = [
@@ -61,9 +62,30 @@ export function springStatus(now = new Date()) {
   return { eve: null, days: null, inSpring: false };
 }
 
-/** 按 Unicode 码点截断，避免把 emoji 劈成半个。 */
+/** 按字素（grapheme）切分：肤色修饰、ZWJ 家庭 emoji、旗帜都算一个整体。 */
+function graphemes(value) {
+  const s = String(value ?? '');
+  if (typeof Intl.Segmenter !== 'function') return [...s];
+  return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
+}
+
+/** 按字素截断，避免把 emoji 劈成半个。 */
 function clip(value, max) {
-  return [...String(value ?? '').trim()].slice(0, max).join('');
+  return graphemes(String(value ?? '').trim()).slice(0, max).join('');
+}
+
+/**
+ * 自定义主题：一个 emoji 字素 + 1–7 个字素名称；无效返回 null。
+ * emoji 用现成分段 API 取整段，不会拆坏 👍🏽 / 👨‍👩‍👧 / 🇨🇳。
+ */
+export function normalizeTheme(emoji, name) {
+  const parts = graphemes(String(emoji ?? '').trim());
+  if (parts.length !== 1) return null;
+  const glyph = parts[0];
+  if (!/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(glyph)) return null;
+  const nameParts = graphemes(String(name ?? '').replace(/\s+/g, ' ').trim());
+  if (!nameParts.length || nameParts.length > MAX_THEME_NAME) return null;
+  return { emoji: glyph, name: nameParts.join('') };
 }
 
 /** 校验并补齐一条寄语；无效返回 null。openAt 为揭晓时间戳（毫秒），0 表示立即可揭晓。 */
@@ -72,12 +94,16 @@ export function normalizeWish(raw) {
   const to = clip(raw.to, MAX_NAME);
   const text = clip(raw.text, MAX_TEXT);
   if (!to || !text) return null;
+  // 旧链接只有预设主题 key；白名单不认识就回退福气，保证旧链接永远能打开。
+  const preset = THEMES[raw.theme];
+  const custom = preset ? null : normalizeTheme(raw.themeEmoji, raw.themeName);
   return {
     v: 1,
     to,
     text,
     from: clip(raw.from, MAX_NAME),
-    theme: THEMES[raw.theme] ? raw.theme : 'fu',
+    theme: preset ? raw.theme : custom ? 'custom' : 'fu',
+    ...(custom ? { themeEmoji: custom.emoji, themeName: custom.name } : {}),
     openAt: Number.isFinite(raw.openAt) && raw.openAt > 0 ? raw.openAt : 0,
     ts: Number.isFinite(raw.ts) ? raw.ts : Date.now(),
   };
@@ -239,9 +265,23 @@ export function themeOf(key) {
   return THEMES[key] || THEMES.fu;
 }
 
+/** 一条寄语的主题：自定义主题优先，旧链接仍走预设白名单。 */
+export function themeOfWish(wish) {
+  if (wish?.theme === 'custom') {
+    const custom = normalizeTheme(wish.themeEmoji, wish.themeName);
+    if (custom) return { name: custom.name, emoji: custom.emoji, seal: graphemes(custom.name)[0] };
+  }
+  return themeOf(wish?.theme);
+}
+
+/** 给 [data-theme] 用的主题 key。 */
+export function themeKey(wish) {
+  return wish?.theme === 'custom' ? 'custom' : THEMES[wish?.theme] ? wish.theme : 'fu';
+}
+
 /** 寄语墙卡片上「打开」按钮的文案与提示；封存中的红包先给封存日期。 */
 export function wallAction(wish, now = Date.now()) {
   return wish?.openAt && wish.openAt > now
-    ? { text: '🔒 查看封存红包', title: '祝福还没到日子，先看看封存日期' }
+    ? { text: '🔒 红包封存中', title: '祝福还没到日子，先看看封存日期' }
     : { text: '🧧 开启祝福', title: '打开红包，再看一眼这份祝福' };
 }

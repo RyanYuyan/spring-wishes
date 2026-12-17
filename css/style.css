@@ -336,7 +336,17 @@ textarea { min-height: 6.5rem; resize: vertical; }
   display: grid;
   gap: 0.35rem;
 }
-.wall-item .w-to { font-family: var(--serif); font-weight: 700; color: var(--red-deep); }
+.wall-item .w-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+.wall-item .w-who { display: flex; align-items: center; gap: 0.4rem; min-width: 0; flex-wrap: nowrap; }
+.wall-item .w-to {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--red-deep);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wall-item .w-from { font-size: 0.78rem; color: #8a6a5a; white-space: nowrap; text-align: right; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
 .wall-item[data-theme="chun"] { border-left-color: #c2462f; }
 .wall-item[data-theme="yuan"] { border-left-color: #a3221c; }
 .wall-item[data-theme="ping"] { border-left-color: #c76a12; }
@@ -349,9 +359,12 @@ textarea { min-height: 6.5rem; resize: vertical; }
   overflow: hidden;
 }
 .wall-item .w-meta { font-size: 0.78rem; color: #8a6a5a; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.wall-item .w-meta:empty, .wall-item .w-date:empty { display: none; }
 .wall-item .theme-badge {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   gap: 0.25rem;
   padding: 0.12rem 0.6rem;
   border-radius: 999px;

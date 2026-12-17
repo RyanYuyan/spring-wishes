@@ -106,7 +106,7 @@ function renderWall() {
   if (!list.length) {
     const p = document.createElement('p');
     p.className = 'empty';
-    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「🧱 收进我的寄语墙」，就会出现在这里。';
+    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「🧱 收进我的墙」，就会出现在这里。';
     wallList.append(p);
     return;
   }
@@ -116,14 +116,18 @@ function renderWall() {
     card.dataset.theme = item.theme;
     const sealed = Boolean(item.openAt && item.openAt > Date.now());
     card.innerHTML = `
-      <span class="w-to"></span>
-      <span class="w-text"></span>
-      <span class="w-meta">
-        <span class="theme-badge"><span aria-hidden="true"></span><span class="t-name"></span></span>
-        <span class="w-date"></span>
+      <span class="w-head">
+        <span class="w-who">
+          <span class="w-to"></span>
+          <span class="theme-badge"><span aria-hidden="true"></span><span class="t-name"></span></span>
+        </span>
+        <span class="w-from"></span>
       </span>
+      <span class="w-text"></span>
+      <span class="w-meta"><span class="w-date"></span></span>
       <span class="w-links"><a></a><button type="button"></button></span>`;
-    card.querySelector('.w-to').textContent = `致 ${item.to}` + (item.from ? ` · 来自 ${item.from}` : '');
+    card.querySelector('.w-to').textContent = `致 ${item.to}`;
+    card.querySelector('.w-from').textContent = item.from ? `来自 ${item.from}` : '';
     card.querySelector('.w-text').textContent = item.text;
     const theme = themeOf(item.theme);
     const badge = card.querySelector('.theme-badge');
@@ -135,7 +139,7 @@ function renderWall() {
     link.href = `card.html#d=${item.code}`;
     const action = wallAction(item);
     link.textContent = action.text;
-    link.title = action.title;
+    link.title = link.ariaLabel = action.title;
     const remove = card.querySelector('button');
     remove.textContent = '移出我的墙';
     remove.title = remove.ariaLabel = '从这台设备的寄语墙移除';
@@ -170,7 +174,7 @@ $('import-form').addEventListener('submit', (event) => {
   addToWall(wish);
   $('import-input').value = '';
   renderWall();
-  showToast('已收进我的寄语墙');
+  showToast('已收进我的墙');
 });
 
 /* ---------- 小提示 ---------- */

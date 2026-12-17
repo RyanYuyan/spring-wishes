@@ -5,7 +5,7 @@
  */
 
 import {
-  addToWall, copyText, formatDate, parseWishHash, revealState, themeOf, untilText,
+  addToWall, copyText, formatDate, parseWishHash, revealState, themeOfWish, untilText,
 } from './common.js';
 import { bindEnvelope, fillEnvelope, startFireworks } from './envelope.js';
 
@@ -53,10 +53,10 @@ if (!wish) {
     bindEnvelope(envelope, { onOpen: startFireworks });
   }
 
-  const theme = themeOf(wish.theme);
+  const theme = themeOfWish(wish);
   document.getElementById('save-wall').addEventListener('click', () => {
     addToWall(wish);
-    showToast('已收进寄语墙');
+    showToast('已收进我的墙');
   });
   document.getElementById('copy-link').addEventListener('click', async () => {
     showToast((await copyText(location.href)) ? '链接已复制' : '复制失败，请手动复制地址栏');
