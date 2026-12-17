@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>春节寄语 · 把祝福封进红包，春节当天揭晓</title>
+  <meta name="description" content="免费的春节寄语网站：写一句新年祝福，封进惊喜祝福红包，选好揭晓的日子，发给朋友和家人。无需注册，无需下载。">
+  <meta name="theme-color" content="#7a0d12">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧧</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <main id="main" class="wrap">
+    <header class="hero">
+      <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
+      <p class="kicker">新春 · 寄语</p>
+      <h1>惊喜祝福红包</h1>
+      <p id="countdown" class="countdown">正在数着日子……</p>
+      <p class="lede">写一句话给朋友或家人，封进红包，选好揭晓的日子。对方春节当天点开，才看见你的心意。免费、不用注册、手机上就能用。</p>
+      <div class="actions">
+        <a class="btn" href="#write">✍️ 写一条寄语</a>
+        <a class="btn btn--ghost" href="#wall">🧱 我的寄语墙</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="pockets-title">
+      <h2 id="pockets-title" class="section-title">九只福袋</h2>
+      <p class="section-note">从除夕到元宵，一天一只。点一只福袋，就按那天的口吻开始写。</p>
+      <div id="pockets" class="pockets"></div>
+    </section>
+
+    <section id="write" class="panel" aria-labelledby="write-title">
+      <h2 id="write-title">写一条寄语</h2>
+      <form id="wish-form" novalidate>
+        <div class="row-2">
+          <div class="field">
+            <label for="to">称呼 <span class="opt">（对方的名字或昵称，必填）</span></label>
+            <input id="to" name="to" type="text" maxlength="20" autocomplete="off" placeholder="例如：妈妈 / 阿杰 / 小满" required>
+          </div>
+          <div class="field">
+            <label for="from">署名 <span class="opt">（可选）</span></label>
+            <input id="from" name="from" type="text" maxlength="20" autocomplete="off" placeholder="例如：想你的小周">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="text">寄语 <span class="opt">（必填，最多 160 字）</span></label>
+          <textarea id="text" name="text" maxlength="160" placeholder="新年好！愿你这一年……" required></textarea>
+          <div id="counter" class="counter">0 / 160</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="rel">关系 <span class="opt">（可选）</span></label>
+            <select id="rel" name="rel">
+              <option value="朋友">朋友</option>
+              <option value="家人">家人</option>
+              <option value="长辈">长辈</option>
+              <option value="孩子">孩子</option>
+              <option value="同事">同事</option>
+              <option value="恋人">恋人</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="open-date">揭晓日期 <span class="opt">（到那天才看得到）</span></label>
+            <input id="open-date" name="openAt" type="date">
+            <p class="hint">默认春节当天揭晓；留空则立即可以开启。</p>
+          </div>
+        </div>
+
+        <fieldset class="theme-picker">
+          <legend>红包主题</legend>
+          <!-- 主题选项由 js/home.js 根据 THEMES 生成 -->
+        </fieldset>
+
+        <p id="form-error" class="error" role="alert"></p>
+
+        <div class="fieldset-row">
+          <button class="btn" type="submit">🧧 封存祝福，生成红包链接</button>
+          <button class="btn btn--ghost" type="reset" style="--fg:#7a0d12;border-color:#e3c9a8">清空</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="wall" aria-labelledby="wall-title">
+      <h2 id="wall-title" class="section-title">我的寄语墙</h2>
+      <p class="section-note">收下的寄语只存在这台设备的浏览器里，换设备或清缓存就没了。想长期保存，把链接或文字自己收藏好。</p>
+      <div id="wall-list" class="wall"></div>
+
+      <div class="panel" style="margin-top:1rem">
+        <h3>收下别人的寄语</h3>
+        <p class="hint" style="margin-bottom:0.7rem">粘贴朋友发来的红包链接或短码，就能把它收进你的寄语墙。</p>
+        <form id="import-form">
+          <div class="field">
+            <label for="import-input">寄语链接或短码</label>
+            <input id="import-input" type="text" autocomplete="off" placeholder="https://…/card.html#d=…">
+          </div>
+          <p id="import-error" class="error" role="alert"></p>
+          <button class="btn btn--small" type="submit" style="--bg:#b3141b;--fg:#fff6e6">收进寄语墙</button>
+        </form>
+      </div>
+    </section>
+
+    <details class="help">
+      <summary>怎么用 / 常见问题</summary>
+      <ul>
+        <li>红包封存到你选的那天，到日子之前只显示“祝福已封存”，看不到内容。</li>
+        <li>寄语全部编码在链接里，没有服务器，也没有数据库，所以不花钱、不用注册。</li>
+        <li>链接很长是正常的，发微信时可以整段粘贴；部分 App 会截断链接，建议用「复制链接」按钮。</li>
+        <li>寄语墙保存在浏览器本地（localStorage），换手机或清理浏览器数据后需要重新导入。</li>
+        <li>请勿在寄语里填写密码、身份证号等敏感信息，拿到链接的人最终都能看到。</li>
+      </ul>
+    </details>
+
+    <footer class="foot">
+      <p class="knot" aria-hidden="true">🏮 ✦ 🧧 ✦ 🏮</p>
+      <p>春节寄语 · 免费开源的小工具 · 祝你新春快乐，万事顺意</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

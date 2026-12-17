@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>你的惊喜祝福红包 · 春节寄语</title>
+  <meta name="description" content="有人给你送来一个春节惊喜祝福红包，到日子再揭晓。">
+  <meta name="theme-color" content="#7a0d12">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧧</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div id="fireworks" class="fireworks" aria-hidden="true"></div>
+
+  <main id="main" class="stage">
+    <div id="envelope" class="envelope" data-theme="fu" hidden>
+      <div class="packet">
+        <div class="seal" data-env="seal" aria-hidden="true">福</div>
+        <div class="env-face">
+          <p class="env-to" data-env="to">致 你</p>
+          <p class="env-theme" data-env="theme">🧧 福气</p>
+          <p id="seal-note" class="env-theme" hidden></p>
+          <button class="btn" data-env="open" type="button" aria-expanded="false" aria-controls="wish-card">开启祝福</button>
+        </div>
+        <article id="wish-card" class="wish-card" tabindex="-1" aria-label="寄语内容">
+          <p class="card-to" data-env="card-to"></p>
+          <p class="card-text" data-env="text"></p>
+          <div class="card-sign">
+            <span class="from" data-env="from"></span>
+            <span class="rel" data-env="rel"></span>
+          </div>
+        </article>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn--small" id="save-wall" type="button">🧱 收进寄语墙</button>
+        <button class="btn btn--small btn--ghost" id="copy-link" type="button">🔗 复制链接</button>
+        <a class="btn btn--small btn--ghost" id="back-home" href="index.html#write">🧧 我也送一条</a>
+      </div>
+    </div>
+
+    <div id="missing" class="missing panel" hidden>
+      <h1>红包里是空的</h1>
+      <p>这个链接里没有寄语，可能被截断了。</p>
+      <p><a class="btn" href="index.html">回首页</a></p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/card.js"></script>
+</body>
+</html>

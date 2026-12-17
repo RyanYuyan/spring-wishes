@@ -1,0 +1,238 @@
+/**
+ * 春节寄语 · 共享逻辑
+ * 做什么：寄语链接的编码/解码、本地寄语墙存取、春节日期与主题配置、复制文本。
+ * 怎么用：浏览器中以 <script type="module"> 引入；Node 中可直接 import（纯逻辑，无 DOM 依赖）。
+ * 数据：所有寄语都编码在链接 #d=... 里，或存在 localStorage，不上传服务器。
+ */
+
+export const WALL_KEY = 'spring-wishes.v1';
+export const MAX_TEXT = 160;
+export const MAX_NAME = 20;
+
+// 除夕日期表。ponytail: 只写到 2032 年，过期后按农历补表即可。
+const EVE_DATES = [
+  '2026-02-16', '2027-02-05', '2028-01-25', '2029-02-12',
+  '2030-02-02', '2031-01-22', '2032-02-10',
+];
+const DAY = 86400000;
+
+// 除夕到元宵的九只福袋
+export const SPRING_DAYS = [
+  { day: '除夕', emoji: '🧧', hint: '守岁团圆，辞旧迎新。今晚的红包，记得留一只给明年。' },
+  { day: '初一', emoji: '🏮', hint: '拜年问好，开门大吉。第一句话，要说给最想见的人。' },
+  { day: '初二', emoji: '🍊', hint: '回娘家，走亲戚。橘子要成双，祝福要成串。' },
+  { day: '初三', emoji: '🌸', hint: '小年朝，宜睡到自然醒。把去年的疲惫留在昨天。' },
+  { day: '初四', emoji: '🥟', hint: '灶神回人间。饺子下锅，好事上桌。' },
+  { day: '初五', emoji: '🪙', hint: '迎财神。愿你新的一年，忙有所得，钱包有余。' },
+  { day: '初六', emoji: '🎆', hint: '送穷日。把不顺心的事，都放成一场烟花。' },
+  { day: '初七', emoji: '🍡', hint: '人日，人人过生日。祝你健康，也祝你被爱。' },
+  { day: '元宵', emoji: '🏮', hint: '花灯如昼，汤圆正甜。年过完了，团圆还要继续。' },
+];
+
+export const THEMES = {
+  fu: { name: '福气', emoji: '🧧', seal: '福' },
+  chun: { name: '迎春', emoji: '🌸', seal: '春' },
+  yuan: { name: '团圆', emoji: '🏮', seal: '圆' },
+  ping: { name: '平安', emoji: '🍊', seal: '安' },
+  cai: { name: '发财', emoji: '🪙', seal: '财' },
+};
+
+export const RELATIONS = ['朋友', '家人', '长辈', '孩子', '同事', '恋人', '其他'];
+
+function midnight(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function parseISO(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** 春节状态：eve 为参照除夕；days 为距下一个除夕的天数（春节期间为 0）；inSpring 表示除夕到元宵之间。 */
+export function springStatus(now = new Date()) {
+  const today = midnight(now);
+  let prev = null;
+  let next = null;
+  for (const iso of EVE_DATES) {
+    const eve = parseISO(iso);
+    if (eve <= today) prev = eve;
+    else { next = eve; break; }
+  }
+  if (prev && Math.round((today - prev) / DAY) <= 14) return { eve: prev, days: 0, inSpring: true };
+  if (next) return { eve: next, days: Math.round((next - today) / DAY), inSpring: false };
+  return { eve: null, days: null, inSpring: false };
+}
+
+/** 校验并补齐一条寄语；无效返回 null。openAt 为揭晓时间戳（毫秒），0 表示立即可揭晓。 */
+export function normalizeWish(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const to = String(raw.to ?? '').trim().slice(0, MAX_NAME);
+  const text = String(raw.text ?? '').trim().slice(0, MAX_TEXT);
+  if (!to || !text) return null;
+  return {
+    v: 1,
+    to,
+    text,
+    from: String(raw.from ?? '').trim().slice(0, MAX_NAME),
+    rel: RELATIONS.includes(raw.rel) ? raw.rel : '朋友',
+    theme: THEMES[raw.theme] ? raw.theme : 'fu',
+    openAt: Number.isFinite(raw.openAt) && raw.openAt > 0 ? raw.openAt : 0,
+    ts: Number.isFinite(raw.ts) ? raw.ts : Date.now(),
+  };
+}
+
+/** 下次春节（初一）的日期；已过元宵则取下一年的除夕次日。 */
+export function nextSpringDate(now = new Date()) {
+  const today = midnight(now);
+  for (const iso of EVE_DATES) {
+    const firstDay = new Date(parseISO(iso).getTime() + DAY);
+    if (firstDay >= today) return firstDay;
+  }
+  return null;
+}
+
+/** 揭晓状态：sealed（未到）/ ready（可揭晓）/ immediate（无封存）。 */
+export function revealState(wish, now = Date.now()) {
+  if (!wish?.openAt) return 'immediate';
+  return now < wish.openAt ? 'sealed' : 'ready';
+}
+
+/** “还有 3 天 4 小时”式的倒计时文案。 */
+export function untilText(openAt, now = Date.now()) {
+  let ms = Math.max(0, openAt - now);
+  const days = Math.floor(ms / DAY);
+  ms -= days * DAY;
+  const hours = Math.floor(ms / 3600000);
+  const mins = Math.floor((ms % 3600000) / 60000);
+  if (days > 0) return `${days} 天 ${hours} 小时`;
+  if (hours > 0) return `${hours} 小时 ${mins} 分钟`;
+  return `${Math.max(1, mins)} 分钟`;
+}
+
+/** 时间戳 → 中文日期，如 2027年2月6日。 */
+export function formatDate(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+function bytesToB64url(bytes) {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64urlToBytes(code) {
+  const b64 = code.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+/** 寄语对象 → 可放进链接的短码（UTF-8 JSON 的 base64url）。 */
+export function encodeWish(wish) {
+  const w = normalizeWish(wish);
+  if (!w) return '';
+  return bytesToB64url(new TextEncoder().encode(JSON.stringify(w)));
+}
+
+/** 短码 → 寄语对象；损坏或缺失返回 null。 */
+export function decodeWish(code) {
+  if (typeof code !== 'string' || !code) return null;
+  try {
+    return normalizeWish(JSON.parse(new TextDecoder().decode(b64urlToBytes(code))));
+  } catch {
+    return null;
+  }
+}
+
+/** 从 #d=xxx 这样的 hash 中取出寄语。 */
+export function parseWishHash(hash = '') {
+  const m = /(?:^#?|&)d=([A-Za-z0-9_-]+)/.exec(hash);
+  return m ? decodeWish(m[1]) : null;
+}
+
+/** 用户粘贴的完整链接、裸 hash 或短码都尽量解析。 */
+export function wishFromInput(value = '') {
+  const s = String(value).trim();
+  if (!s) return null;
+  try {
+    const url = new URL(s);
+    if (url.hash) return parseWishHash(url.hash);
+  } catch {
+    /* 不是完整 URL，继续按短码解析 */
+  }
+  return parseWishHash(s) || decodeWish(s);
+}
+
+/** 生成分享链接：card.html#d=... */
+export function wishLink(wish, base = location.href) {
+  const code = encodeWish(wish);
+  if (!code) return '';
+  const url = new URL('card.html', base);
+  url.hash = 'd=' + code;
+  return url.toString();
+}
+
+export function loadWall() {
+  try {
+    const list = JSON.parse(localStorage.getItem(WALL_KEY));
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveWall(list) {
+  try {
+    localStorage.setItem(WALL_KEY, JSON.stringify(list.slice(0, 100)));
+    return true;
+  } catch {
+    return false; // 隐私模式或空间已满
+  }
+}
+
+/** 收进寄语墙（同一链接不会重复收藏），返回最新列表。 */
+export function addToWall(wish) {
+  const w = normalizeWish(wish);
+  if (!w) return loadWall();
+  const code = encodeWish(w);
+  const list = loadWall().filter((item) => item.code !== code);
+  list.unshift({ ...w, code, savedAt: Date.now() });
+  saveWall(list);
+  return list;
+}
+
+export function removeFromWall(code) {
+  const list = loadWall().filter((item) => item.code !== code);
+  saveWall(list);
+  return list;
+}
+
+/** 复制文本：优先 Clipboard API，失败时退回 execCommand。 */
+export async function copyText(text) {
+  try {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* 继续走兜底方案 */
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
+
+export function themeOf(key) {
+  return THEMES[key] || THEMES.fu;
+}
