@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import {
   addToWall, decodeWish, encodeWish, loadWall, nextSpringDate, normalizeWish,
-  parseWishHash, revealState, saveWall, springStatus, untilText, wishFromInput, wishLink,
+  parseWishHash, revealState, saveWall, springStatus, themeOf, untilText, wallAction, wishFromInput, wishLink,
 } from '../js/common.js';
 
 // localStorage 的最小替身，只为在 Node 里跑通寄语墙逻辑
@@ -91,5 +91,12 @@ assert.equal(loadWall().length, 1, '重复寄语只保留一条');
 addToWall(normalizeWish({ to: '朋友', text: '恭喜发财' }));
 assert.equal(loadWall().length, 2);
 assert.equal(loadWall()[0].to, '朋友', '最新收下的排最前');
+
+// 寄语墙卡片按钮文案：封存中 → 锁定文案；已到期/无封存 → 喜庆的开启文案
+assert.equal(wallAction(sealed).text, '🔒 查看封存红包');
+assert.equal(wallAction(sealed, sealed.openAt + 1).text, '🧧 开启祝福');
+assert.equal(wallAction({ openAt: 0 }).text, '🧧 开启祝福');
+assert.equal(themeOf('cai').emoji + themeOf('cai').name, '🪙发财', '主题徽章 = emoji + 名称');
+assert.equal(themeOf('hack').name, '福气', '未知主题回退福气');
 
 console.log('✅ self-check 全部通过');

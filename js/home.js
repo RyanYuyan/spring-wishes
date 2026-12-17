@@ -6,7 +6,7 @@
 
 import {
   SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate, normalizeWish,
-  parseWishHash, removeFromWall, springStatus, themeOf, wishFromInput, wishLink,
+  parseWishHash, removeFromWall, springStatus, themeOf, wallAction, wishFromInput, wishLink,
 } from './common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -106,29 +106,40 @@ function renderWall() {
   if (!list.length) {
     const p = document.createElement('p');
     p.className = 'empty';
-    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「收进寄语墙」，就会出现在这里。';
+    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「🧱 收进我的寄语墙」，就会出现在这里。';
     wallList.append(p);
     return;
   }
   for (const item of list) {
     const card = document.createElement('article');
     card.className = 'wall-item';
-    card.style.borderLeftColor = item.theme === 'cai' ? '#9c6b0a' : item.theme === 'ping' ? '#c76a12' : '';
-    const meta = item.openAt && item.openAt > Date.now()
-      ? `封存至 ${formatDate(item.openAt)}`
-      : themeOf(item.theme).name;
+    card.dataset.theme = item.theme;
+    const sealed = Boolean(item.openAt && item.openAt > Date.now());
     card.innerHTML = `
       <span class="w-to"></span>
       <span class="w-text"></span>
-      <span class="w-meta"><span></span></span>
-      <span class="w-links"><a>打开红包</a><button type="button">移出</button></span>`;
+      <span class="w-meta">
+        <span class="theme-badge"><span aria-hidden="true"></span><span class="t-name"></span></span>
+        <span class="w-date"></span>
+      </span>
+      <span class="w-links"><a></a><button type="button"></button></span>`;
     card.querySelector('.w-to').textContent = `致 ${item.to}` + (item.from ? ` · 来自 ${item.from}` : '');
     card.querySelector('.w-text').textContent = item.text;
-    const [m1] = card.querySelectorAll('.w-meta span');
-    m1.textContent = meta;
-    card.querySelector('a').href = `card.html#d=${item.code}`;
-    card.querySelector('a').textContent = item.openAt && item.openAt > Date.now() ? '查看封存的红包' : '打开红包';
-    card.querySelector('button').addEventListener('click', () => {
+    const theme = themeOf(item.theme);
+    const badge = card.querySelector('.theme-badge');
+    badge.dataset.theme = item.theme;
+    badge.querySelector('span[aria-hidden]').textContent = theme.emoji;
+    badge.querySelector('.t-name').textContent = theme.name;
+    card.querySelector('.w-date').textContent = sealed ? `封存至 ${formatDate(item.openAt)}` : '';
+    const link = card.querySelector('a');
+    link.href = `card.html#d=${item.code}`;
+    const action = wallAction(item);
+    link.textContent = action.text;
+    link.title = action.title;
+    const remove = card.querySelector('button');
+    remove.textContent = '移出我的墙';
+    remove.title = remove.ariaLabel = '从这台设备的寄语墙移除';
+    remove.addEventListener('click', () => {
       removeFromWall(item.code);
       renderWall();
     });
@@ -140,7 +151,7 @@ renderWall();
 $('copy-import').addEventListener('click', async () => {
   const value = $('import-input').value.trim();
   if (!value) {
-    $('import-error').textContent = '先粘贴朋友发来的链接或短码。';
+    $('import-error').textContent = '先粘贴朋友发来的红包链接或短码。';
     $('import-input').focus();
     return;
   }
@@ -159,7 +170,7 @@ $('import-form').addEventListener('submit', (event) => {
   addToWall(wish);
   $('import-input').value = '';
   renderWall();
-  showToast('已收进寄语墙');
+  showToast('已收进我的寄语墙');
 });
 
 /* ---------- 小提示 ---------- */

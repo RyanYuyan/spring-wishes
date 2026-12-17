@@ -238,3 +238,10 @@ export async function copyText(text) {
 export function themeOf(key) {
   return THEMES[key] || THEMES.fu;
 }
+
+/** 寄语墙卡片上「打开」按钮的文案与提示；封存中的红包先给封存日期。 */
+export function wallAction(wish, now = Date.now()) {
+  return wish?.openAt && wish.openAt > now
+    ? { text: '🔒 查看封存红包', title: '祝福还没到日子，先看看封存日期' }
+    : { text: '🧧 开启祝福', title: '打开红包，再看一眼这份祝福' };
+}

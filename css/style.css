@@ -337,6 +337,10 @@ textarea { min-height: 6.5rem; resize: vertical; }
   gap: 0.35rem;
 }
 .wall-item .w-to { font-family: var(--serif); font-weight: 700; color: var(--red-deep); }
+.wall-item[data-theme="chun"] { border-left-color: #c2462f; }
+.wall-item[data-theme="yuan"] { border-left-color: #a3221c; }
+.wall-item[data-theme="ping"] { border-left-color: #c76a12; }
+.wall-item[data-theme="cai"] { border-left-color: #9c6b0a; }
 .wall-item .w-text {
   font-size: 0.92rem;
   display: -webkit-box;
@@ -344,11 +348,34 @@ textarea { min-height: 6.5rem; resize: vertical; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.wall-item .w-meta { font-size: 0.78rem; color: #8a6a5a; display: flex; justify-content: space-between; gap: 0.5rem; }
-.wall-item .w-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.wall-item .w-links a, .wall-item .w-links button {
+.wall-item .w-meta { font-size: 0.78rem; color: #8a6a5a; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.wall-item .theme-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
   font-size: 0.8rem;
-  padding: 0.2rem 0.6rem;
+  font-weight: 700;
+  color: #fff6e6;
+  background: var(--red);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.wall-item .theme-badge[data-theme="chun"] { background: #c2462f; }
+.wall-item .theme-badge[data-theme="yuan"] { background: #a3221c; }
+.wall-item .theme-badge[data-theme="ping"] { background: #c76a12; }
+.wall-item .theme-badge[data-theme="cai"] { background: #9c6b0a; }
+.wall-item .w-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.wall-item .w-links a, .wall-item .w-links button {
+  /* 固定尺寸：两列等宽，无论文案长短，两个按钮一样大 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 2.15rem;
+  padding: 0 0.5rem;
+  overflow: hidden;
+  font-size: 0.8rem;
   border-radius: 999px;
   border: 1px solid #e3c9a8;
   background: #fffdf8;
@@ -356,7 +383,9 @@ textarea { min-height: 6.5rem; resize: vertical; }
   text-decoration: none;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
 }
+.wall-item .w-links a { background: var(--red); color: #fff6e6; border-color: var(--red); }
 .empty { color: rgba(255, 246, 230, 0.7); font-size: 0.92rem; }
 
 /* ---------- 寄语卡片页 ---------- */
