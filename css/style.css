@@ -319,11 +319,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .theme-picker input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .theme-picker label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
 .theme-picker label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-.theme-custom-label { order: 99; }
-.theme-custom { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; align-items: center; }
-.theme-custom input { flex: 1 1 7rem; width: auto; min-width: 0; font: inherit; color: var(--ink); border: 1.5px solid #e3c9a8; border-radius: 12px; padding: 0.55rem 0.7rem; background: #fffdf8; }
-.theme-custom input#theme-emoji { flex: 0 1 7.5rem; }
-.theme-custom .hint { flex-basis: 100%; }
+.theme-custom { flex: 1 1 100%; margin: 0.35rem 0 0; }
 
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }

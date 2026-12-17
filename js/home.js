@@ -5,9 +5,9 @@
  */
 
 import {
-  MAX_THEME_NAME, SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate,
+  SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate,
   normalizeTheme, normalizeWish, parseWishHash, removeFromWall, springStatus, themeKey, themeOfWish,
-  wallAction, wishFromInput, wishLink,
+  themeError, wallAction, wishFromInput, wishLink,
 } from './common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -60,20 +60,15 @@ Object.entries(THEMES).forEach(([key, theme], i) => {
   label.append(input, `${theme.emoji} ${theme.name}`);
   picker.appendChild(label);
 });
-// 自定义主题：emoji 用系统输入法输入，名称 ≤7 字；校验在提交时做。
-const customLabel = document.createElement('label');
-customLabel.className = 'theme-custom-label';
-customLabel.innerHTML = '<input type="radio" name="theme" value="custom"> 🎨 自定义';
-const customBox = document.createElement('div');
-customBox.className = 'theme-custom';
-customBox.innerHTML = `
-  <input id="theme-emoji" type="text" inputmode="text" autocomplete="off" aria-label="自定义主题 emoji" placeholder="😀 emoji" maxlength="8">
-  <input id="theme-name" type="text" autocomplete="off" aria-label="自定义主题名称，最多 7 个字" placeholder="主题名（≤7 字）" maxlength="14">
-  <span class="hint">例：🎂 生日、🌕 团圆夜</span>`;
-picker.append(customLabel, customBox);
-customBox.querySelectorAll('input').forEach((el) => el.addEventListener('focus', () => {
-  customLabel.querySelector('input').checked = true;
-}));
+// 自定义主题：一个输入框，手机输入法直接输入「emoji 空格 主题文字」，如「🎂 生日」。
+const customField = document.createElement('div');
+customField.className = 'field theme-custom';
+customField.innerHTML = `
+  <label for="theme-custom">🎨 自定义</label>
+  <input id="theme-custom" type="text" autocomplete="off" enterkeyhint="done" placeholder="支持emoji和最多8个字<例如：🎂 生日、🌕 团圆夜>">`;
+picker.append(customField);
+// 一碰自定义输入框就取消预设单选，避免“选了自定义又用了预设”的歧义。
+$('theme-custom').addEventListener('focus', () => picker.querySelectorAll('input[name="theme"]').forEach((el) => { el.checked = false; }));
 
 /* ---------- 字符计数 ---------- */
 const counter = $('counter');
@@ -95,13 +90,15 @@ dateInput.min = new Date().toISOString().slice(0, 10);
 $('wish-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const error = $('form-error');
-  const picked = document.querySelector('input[name="theme"]:checked')?.value;
-  const custom = picked === 'custom' ? normalizeTheme($('theme-emoji').value, $('theme-name').value) : null;
-  if (picked === 'custom' && !custom) {
-    error.textContent = '自定义主题需要一个 emoji 和 1–7 个字的名称。';
-    ($('theme-emoji').value.trim() ? $('theme-name') : $('theme-emoji')).focus();
+  // 自定义输入优先；留空则用选中的预设主题。
+  const customRaw = $('theme-custom').value;
+  const custom = customRaw.trim() ? normalizeTheme(customRaw) : null;
+  if (customRaw.trim() && !custom) {
+    error.textContent = themeError(customRaw);
+    $('theme-custom').focus();
     return;
   }
+  const picked = custom ? 'custom' : (document.querySelector('input[name="theme"]:checked')?.value || 'fu');
   const wish = normalizeWish({
     to: $('to').value,
     from: $('from').value,

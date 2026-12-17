@@ -26,7 +26,7 @@
 
 ### 必须有
 1. 首页：春节氛围、九只福袋（除夕→元宵）、写寄语表单。
-2. 表单字段：称呼（必填）、寄语正文（必填，≤1500 字）、署名、红包主题（五种预设，或自定义：emoji + ≤7 字名称）、**揭晓日期**。
+2. 表单字段：称呼（必填）、寄语正文（必填，≤1500 字）、署名、红包主题（五种预设，或一个输入框自定义：「emoji + 空格 + 主题文字」，主题文字 ≤8 字、emoji 不计入，label「🎨 自定义」）、**揭晓日期**。自定义留空时用选中的预设主题。
 3. 揭晓日期默认下一次春节初一；可改；留空则立即可揭晓。
 4. 生成分享链接（寄语编码在 URL hash，不经过后端存储）。
 5. 寄语页：未到期 → 只显示“祝福已封存 + 日期 + 倒计时”，按钮为锁定的“🔒 祝福已封存”。
@@ -45,7 +45,7 @@
 
 - 纯静态：原生 HTML/CSS/JS（ES Modules），无构建、无依赖。
 - 数据：寄语 → UTF-8 JSON → base64url → `card.html#d=…`；本地墙 → localStorage。
-- 主题：预设主题存 `theme` key（白名单，旧链接兼容）；自定义主题存 `theme: "custom"` + `themeEmoji` + `themeName`，名称 ≤7 个字素（`Intl.Segmenter` 切分，不拆坏肤色/ZWJ/旗帜 emoji），emoji 必须是一个 pictographic 字素。所有主题文本都用 `textContent` 写入 DOM。
+- 主题：预设主题存 `theme` key（白名单，旧链接兼容）；自定义主题存 `theme: "custom"` + `themeEmoji` + `themeName`，主题文字 ≤8 个字素（`Intl.Segmenter` 切分，不拆坏肤色/ZWJ/旗帜 emoji），输入开头必须是一个 pictographic 字素。解析时把两个字段拼回「emoji 空格 名称」，因此旧版（≤7 字）自定义链接仍能解码。所有主题文本都用 `textContent` 写入 DOM，不渲染 HTML。
 - 部署：Vercel 静态托管（`vercel.json` 指定 `outputDirectory: "."`）。
 
 ## 6. 验收标准

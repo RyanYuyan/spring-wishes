@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import {
   addToWall, decodeWish, encodeWish, loadWall, nextSpringDate, normalizeTheme, normalizeWish,
-  parseWishHash, revealState, saveWall, springStatus, themeKey, themeOf, themeOfWish, untilText, wallAction, wishFromInput, wishLink,
+  parseWishHash, revealState, saveWall, springStatus, themeError, themeKey, themeOf, themeOfWish, untilText, wallAction, wishFromInput, wishLink,
 } from '../js/common.js';
 
 // localStorage 的最小替身，只为在 Node 里跑通寄语墙逻辑
@@ -99,16 +99,20 @@ assert.equal(wallAction({ openAt: 0 }).text, '🧧 开启祝福');
 assert.equal(themeOf('cai').emoji + themeOf('cai').name, '🪙发财', '主题徽章 = emoji + 名称');
 assert.equal(themeOf('hack').name, '福气', '未知主题回退福气');
 
-// 自定义主题：emoji 必填、名称 1–7 字，按字素不拆 emoji
-assert.deepEqual(normalizeTheme('🎂', '生日'), { emoji: '🎂', name: '生日' });
-assert.deepEqual(normalizeTheme(' 👍🏽 ', '  长命 百岁 '), { emoji: '👍🏽', name: '长命百岁' }, '肤色组合与空白');
-assert.deepEqual(normalizeTheme('👨‍👩‍👧', '家'), { emoji: '👨‍👩‍👧', name: '家' }, 'ZWJ 家庭 emoji 不被拆');
-assert.deepEqual(normalizeTheme('🇨🇳', '中国'), { emoji: '🇨🇳', name: '中国' }, '旗帜是单个字素');
-assert.equal(normalizeTheme('', '生日'), null, '缺 emoji 无效');
-assert.equal(normalizeTheme('ab', '生日'), null, 'emoji 只能一个');
-assert.equal(normalizeTheme('🎂', ''), null, '名称必填');
-assert.equal(normalizeTheme('🎂', '一二三四五六七八'), null, '名称超过 7 字无效');
-assert.ok(normalizeTheme('🎂', '一二三四五六七'), '名称 7 字有效');
+// 自定义主题：单输入框「emoji + 空格 + 主题文字」，文字 1–8 字，emoji 不计入
+assert.deepEqual(normalizeTheme('🎂 生日'), { emoji: '🎂', name: '生日' });
+assert.deepEqual(normalizeTheme('🌕 团圆夜'), { emoji: '🌕', name: '团圆夜' });
+assert.deepEqual(normalizeTheme(' 👍🏽   长命 百岁 '), { emoji: '👍🏽', name: '长命百岁' }, '肤色组合、多空格');
+assert.deepEqual(normalizeTheme('👨‍👩‍👧 家'), { emoji: '👨‍👩‍👧', name: '家' }, 'ZWJ 家庭 emoji 不被拆');
+assert.deepEqual(normalizeTheme('🇨🇳中国'), { emoji: '🇨🇳', name: '中国' }, '无空格也认，旗帜是单个字素');
+assert.ok(normalizeTheme('🎂 一二三四五六七八'), '主题文字 8 字有效');
+assert.equal(normalizeTheme('🎂 一二三四五六七八九'), null, '主题文字超过 8 字无效');
+assert.equal(normalizeTheme('🎂🎉 生日'), null, 'emoji 只能一个');
+assert.equal(normalizeTheme('生日'), null, '开头必须是 emoji');
+assert.equal(normalizeTheme('🎂'), null, '主题文字必填');
+assert.equal(normalizeTheme(''), null, '空值无效');
+assert.match(themeError('🎂 一二三四五六七八九'), /最多 8 个字/, '超长给出友好错误');
+assert.equal(themeError('🎂 生日'), '', '合法值无错误');
 
 const customWish = normalizeWish({ to: '妈妈', text: '生日快乐', theme: 'custom', themeEmoji: '🎂', themeName: '生日' });
 assert.equal(customWish.theme, 'custom');
@@ -122,5 +126,11 @@ assert.equal(legacy.theme, 'ping');
 assert.equal(legacy.themeEmoji, undefined);
 assert.deepEqual(themeOfWish(legacy).name, '平安');
 assert.equal(normalizeWish({ to: 'a', text: 'b', theme: 'custom', themeEmoji: '🎂' }).theme, 'fu', '自定义主题缺名称回退福气');
+
+// 旧版自定义链接：themeEmoji/themeName 分开存的码仍能解码
+const legacyCustom = encodeWish({ to: '妈', text: '生日快乐', theme: 'custom', themeEmoji: '🎂', themeName: '生日' });
+const legacyDecoded = decodeWish(legacyCustom);
+assert.equal(legacyDecoded.theme, 'custom');
+assert.equal(themeOfWish(legacyDecoded).emoji + themeOfWish(legacyDecoded).name, '🎂生日', '旧自定义链接仍兼容');
 
 console.log('✅ self-check 全部通过');

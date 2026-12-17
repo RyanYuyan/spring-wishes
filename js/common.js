@@ -8,7 +8,7 @@
 export const WALL_KEY = 'spring-wishes.v1';
 export const MAX_TEXT = 1500;
 export const MAX_NAME = 20;
-export const MAX_THEME_NAME = 7;
+export const MAX_THEME_NAME = 8;
 
 // 除夕日期表。ponytail: 只写到 2032 年，过期后按农历补表即可。
 const EVE_DATES = [
@@ -74,18 +74,37 @@ function clip(value, max) {
   return graphemes(String(value ?? '').trim()).slice(0, max).join('');
 }
 
+const isEmoji = (g) => /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(g);
+const isBlank = (g) => /^\s+$/u.test(g);
+
 /**
- * 自定义主题：一个 emoji 字素 + 1–7 个字素名称；无效返回 null。
- * emoji 用现成分段 API 取整段，不会拆坏 👍🏽 / 👨‍👩‍👧 / 🇨🇳。
+ * 拆分「emoji + 空格 + 主题文字」，如「🎂 生日」。
+ * 开头必须是恰好一个 emoji 字素（Intl.Segmenter 取整段，不拆坏 👍🏽 / 👨‍👩‍👧 / 🇨🇳）；
+ * 主题文字忽略空白与 emoji。格式不对返回 null。
  */
-export function normalizeTheme(emoji, name) {
-  const parts = graphemes(String(emoji ?? '').trim());
-  if (parts.length !== 1) return null;
-  const glyph = parts[0];
-  if (!/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(glyph)) return null;
-  const nameParts = graphemes(String(name ?? '').replace(/\s+/g, ''));
-  if (!nameParts.length || nameParts.length > MAX_THEME_NAME) return null;
-  return { emoji: glyph, name: nameParts.join('') };
+function splitTheme(value) {
+  const parts = graphemes(String(value ?? '').trim());
+  let i = 0;
+  while (i < parts.length && isEmoji(parts[i])) i++;
+  if (i !== 1) return null;
+  return { emoji: parts[0], nameParts: parts.slice(1).filter((g) => !isBlank(g) && !isEmoji(g)) };
+}
+
+/** 自定义主题 → { emoji, name }；主题文字 1–8 字，无效或超长返回 null。 */
+export function normalizeTheme(value) {
+  const t = splitTheme(value);
+  if (!t || !t.nameParts.length || t.nameParts.length > MAX_THEME_NAME) return null;
+  return { emoji: t.emoji, name: t.nameParts.join('') };
+}
+
+/** 自定义主题输入框的友好错误文案；合法返回空串。 */
+export function themeError(value) {
+  if (!String(value ?? '').trim()) return '写个主题吧，例如「🎂 生日」。';
+  const t = splitTheme(value);
+  if (!t) return '开头先放一个 emoji，再空一格写主题，例如「🎂 生日」。';
+  if (!t.nameParts.length) return '再写点主题文字吧，例如「🎂 生日」。';
+  if (t.nameParts.length > MAX_THEME_NAME) return `主题文字最多 ${MAX_THEME_NAME} 个字，emoji 不算哦。`;
+  return '';
 }
 
 /** 校验并补齐一条寄语；无效返回 null。openAt 为揭晓时间戳（毫秒），0 表示立即可揭晓。 */
@@ -96,7 +115,8 @@ export function normalizeWish(raw) {
   if (!to || !text) return null;
   // 旧链接只有预设主题 key；白名单不认识就回退福气，保证旧链接永远能打开。
   const preset = THEMES[raw.theme];
-  const custom = preset ? null : normalizeTheme(raw.themeEmoji, raw.themeName);
+  // 自定义主题在链接里仍拆成 themeEmoji + themeName 两个字段，旧链接照常解码
+  const custom = preset ? null : normalizeTheme([raw.themeEmoji, raw.themeName].filter(Boolean).join(' '));
   return {
     v: 1,
     to,
@@ -268,7 +288,7 @@ export function themeOf(key) {
 /** 一条寄语的主题：自定义主题优先，旧链接仍走预设白名单。 */
 export function themeOfWish(wish) {
   if (wish?.theme === 'custom') {
-    const custom = normalizeTheme(wish.themeEmoji, wish.themeName);
+    const custom = normalizeTheme([wish.themeEmoji, wish.themeName].filter(Boolean).join(' '));
     if (custom) return { name: custom.name, emoji: custom.emoji, seal: graphemes(custom.name)[0] };
   }
   return themeOf(wish?.theme);
