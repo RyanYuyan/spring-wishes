@@ -64,8 +64,8 @@ Object.entries(THEMES).forEach(([key, theme], i) => {
 const counter = $('counter');
 function updateCounter() {
   const len = $('text').value.length;
-  counter.textContent = `${len} / 160`;
-  counter.classList.toggle('warn', len > 150);
+  counter.textContent = `${len} / 1500`;
+  counter.classList.toggle('warn', len > 1450);
 }
 $('text').addEventListener('input', updateCounter);
 

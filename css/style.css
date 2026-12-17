@@ -441,7 +441,8 @@ textarea { min-height: 6.5rem; resize: vertical; }
   text-align: left;
 }
 .envelope.is-open .wish-card {
-  max-height: 40rem;
+  /* 1500 字长文在 420px 宽下约 110rem，留足空间 */
+  max-height: 200rem;
   opacity: 1;
   padding: 1.4rem 1.2rem 1.2rem;
 }

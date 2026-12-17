@@ -6,7 +6,7 @@
  */
 
 export const WALL_KEY = 'spring-wishes.v1';
-export const MAX_TEXT = 160;
+export const MAX_TEXT = 1500;
 export const MAX_NAME = 20;
 
 // 除夕日期表。ponytail: 只写到 2032 年，过期后按农历补表即可。
@@ -63,17 +63,22 @@ export function springStatus(now = new Date()) {
   return { eve: null, days: null, inSpring: false };
 }
 
+/** 按 Unicode 码点截断，避免把 emoji 劈成半个。 */
+function clip(value, max) {
+  return [...String(value ?? '').trim()].slice(0, max).join('');
+}
+
 /** 校验并补齐一条寄语；无效返回 null。openAt 为揭晓时间戳（毫秒），0 表示立即可揭晓。 */
 export function normalizeWish(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const to = String(raw.to ?? '').trim().slice(0, MAX_NAME);
-  const text = String(raw.text ?? '').trim().slice(0, MAX_TEXT);
+  const to = clip(raw.to, MAX_NAME);
+  const text = clip(raw.text, MAX_TEXT);
   if (!to || !text) return null;
   return {
     v: 1,
     to,
     text,
-    from: String(raw.from ?? '').trim().slice(0, MAX_NAME),
+    from: clip(raw.from, MAX_NAME),
     rel: RELATIONS.includes(raw.rel) ? raw.rel : '朋友',
     theme: THEMES[raw.theme] ? raw.theme : 'fu',
     openAt: Number.isFinite(raw.openAt) && raw.openAt > 0 ? raw.openAt : 0,
