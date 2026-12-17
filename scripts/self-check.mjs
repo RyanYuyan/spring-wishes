@@ -6,8 +6,8 @@
 
 import assert from 'node:assert/strict';
 import {
-  addToWall, decodeWish, encodeWish, loadWall, nextSpringDate, normalizeWish,
-  parseWishHash, revealState, saveWall, springStatus, themeOf, untilText, wallAction, wishFromInput, wishLink,
+  addToWall, decodeWish, encodeWish, loadWall, nextSpringDate, normalizeTheme, normalizeWish,
+  parseWishHash, revealState, saveWall, springStatus, themeKey, themeOf, themeOfWish, untilText, wallAction, wishFromInput, wishLink,
 } from '../js/common.js';
 
 // localStorage 的最小替身，只为在 Node 里跑通寄语墙逻辑
@@ -98,5 +98,29 @@ assert.equal(wallAction(sealed, sealed.openAt + 1).text, '🧧 开启祝福');
 assert.equal(wallAction({ openAt: 0 }).text, '🧧 开启祝福');
 assert.equal(themeOf('cai').emoji + themeOf('cai').name, '🪙发财', '主题徽章 = emoji + 名称');
 assert.equal(themeOf('hack').name, '福气', '未知主题回退福气');
+
+// 自定义主题：emoji 必填、名称 1–7 字，按字素不拆 emoji
+assert.deepEqual(normalizeTheme('🎂', '生日'), { emoji: '🎂', name: '生日' });
+assert.deepEqual(normalizeTheme(' 👍🏽 ', '  长命 百岁 '), { emoji: '👍🏽', name: '长命百岁' }, '肤色组合与空白');
+assert.deepEqual(normalizeTheme('👨‍👩‍👧', '家'), { emoji: '👨‍👩‍👧', name: '家' }, 'ZWJ 家庭 emoji 不被拆');
+assert.deepEqual(normalizeTheme('🇨🇳', '中国'), { emoji: '🇨🇳', name: '中国' }, '旗帜是单个字素');
+assert.equal(normalizeTheme('', '生日'), null, '缺 emoji 无效');
+assert.equal(normalizeTheme('ab', '生日'), null, 'emoji 只能一个');
+assert.equal(normalizeTheme('🎂', ''), null, '名称必填');
+assert.equal(normalizeTheme('🎂', '一二三四五六七八'), null, '名称超过 7 字无效');
+assert.ok(normalizeTheme('🎂', '一二三四五六七'), '名称 7 字有效');
+
+const customWish = normalizeWish({ to: '妈妈', text: '生日快乐', theme: 'custom', themeEmoji: '🎂', themeName: '生日' });
+assert.equal(customWish.theme, 'custom');
+assert.equal(themeOfWish(customWish).emoji + themeOfWish(customWish).name, '🎂生日', '自定义徽章');
+assert.equal(themeKey(customWish), 'custom');
+assert.deepEqual(decodeWish(encodeWish(customWish)), customWish, '自定义主题随链接往返');
+
+// 旧链接兼容：只有预设 key 的链接仍按白名单解析
+const legacy = normalizeWish({ to: '爸', text: '新年好', theme: 'ping' });
+assert.equal(legacy.theme, 'ping');
+assert.equal(legacy.themeEmoji, undefined);
+assert.deepEqual(themeOfWish(legacy).name, '平安');
+assert.equal(normalizeWish({ to: 'a', text: 'b', theme: 'custom', themeEmoji: '🎂' }).theme, 'fu', '自定义主题缺名称回退福气');
 
 console.log('✅ self-check 全部通过');

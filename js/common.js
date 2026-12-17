@@ -83,7 +83,7 @@ export function normalizeTheme(emoji, name) {
   if (parts.length !== 1) return null;
   const glyph = parts[0];
   if (!/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(glyph)) return null;
-  const nameParts = graphemes(String(name ?? '').replace(/\s+/g, ' ').trim());
+  const nameParts = graphemes(String(name ?? '').replace(/\s+/g, ''));
   if (!nameParts.length || nameParts.length > MAX_THEME_NAME) return null;
   return { emoji: glyph, name: nameParts.join('') };
 }

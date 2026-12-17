@@ -5,8 +5,9 @@
  */
 
 import {
-  SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate, normalizeWish,
-  parseWishHash, removeFromWall, springStatus, themeOf, wallAction, wishFromInput, wishLink,
+  MAX_THEME_NAME, SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate,
+  normalizeTheme, normalizeWish, parseWishHash, removeFromWall, springStatus, themeKey, themeOfWish,
+  wallAction, wishFromInput, wishLink,
 } from './common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -59,6 +60,20 @@ Object.entries(THEMES).forEach(([key, theme], i) => {
   label.append(input, `${theme.emoji} ${theme.name}`);
   picker.appendChild(label);
 });
+// 自定义主题：emoji 用系统输入法输入，名称 ≤7 字；校验在提交时做。
+const customLabel = document.createElement('label');
+customLabel.className = 'theme-custom-label';
+customLabel.innerHTML = '<input type="radio" name="theme" value="custom"> 🎨 自定义';
+const customBox = document.createElement('div');
+customBox.className = 'theme-custom';
+customBox.innerHTML = `
+  <input id="theme-emoji" type="text" inputmode="text" autocomplete="off" aria-label="自定义主题 emoji" placeholder="😀 emoji" maxlength="8">
+  <input id="theme-name" type="text" autocomplete="off" aria-label="自定义主题名称，最多 7 个字" placeholder="主题名（≤7 字）" maxlength="14">
+  <span class="hint">例：🎂 生日、🌕 团圆夜</span>`;
+picker.append(customLabel, customBox);
+customBox.querySelectorAll('input').forEach((el) => el.addEventListener('focus', () => {
+  customLabel.querySelector('input').checked = true;
+}));
 
 /* ---------- 字符计数 ---------- */
 const counter = $('counter');
@@ -80,11 +95,20 @@ dateInput.min = new Date().toISOString().slice(0, 10);
 $('wish-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const error = $('form-error');
+  const picked = document.querySelector('input[name="theme"]:checked')?.value;
+  const custom = picked === 'custom' ? normalizeTheme($('theme-emoji').value, $('theme-name').value) : null;
+  if (picked === 'custom' && !custom) {
+    error.textContent = '自定义主题需要一个 emoji 和 1–7 个字的名称。';
+    ($('theme-emoji').value.trim() ? $('theme-name') : $('theme-emoji')).focus();
+    return;
+  }
   const wish = normalizeWish({
     to: $('to').value,
     from: $('from').value,
     text: $('text').value,
-    theme: document.querySelector('input[name="theme"]:checked')?.value,
+    theme: picked,
+    themeEmoji: custom?.emoji,
+    themeName: custom?.name,
     // ponytail: 按本地时区当天 0 点揭晓；精确到时刻属于过度设计
     openAt: dateInput.value ? new Date(dateInput.value + 'T00:00:00').getTime() : 0,
   });
@@ -113,7 +137,7 @@ function renderWall() {
   for (const item of list) {
     const card = document.createElement('article');
     card.className = 'wall-item';
-    card.dataset.theme = item.theme;
+    card.dataset.theme = themeKey(item);
     const sealed = Boolean(item.openAt && item.openAt > Date.now());
     card.innerHTML = `
       <span class="w-head">
@@ -129,9 +153,9 @@ function renderWall() {
     card.querySelector('.w-to').textContent = `致 ${item.to}`;
     card.querySelector('.w-from').textContent = item.from ? `来自 ${item.from}` : '';
     card.querySelector('.w-text').textContent = item.text;
-    const theme = themeOf(item.theme);
+    const theme = themeOfWish(item);
     const badge = card.querySelector('.theme-badge');
-    badge.dataset.theme = item.theme;
+    badge.dataset.theme = themeKey(item);
     badge.querySelector('span[aria-hidden]').textContent = theme.emoji;
     badge.querySelector('.t-name').textContent = theme.name;
     card.querySelector('.w-date').textContent = sealed ? `封存至 ${formatDate(item.openAt)}` : '';

@@ -18,7 +18,9 @@ export function fillEnvelope(root, wish) {
   root.querySelector('[data-env="theme"]').textContent = `${theme.emoji} ${theme.name}`;
   root.querySelector('[data-env="card-to"]').textContent = wish.to + ' 亲启';
   root.querySelector('[data-env="text"]').textContent = wish.text;
-  root.querySelector('[data-env="from"]').textContent = wish.from ? '—— ' + wish.from : '—— 一位朋友';
+  // ponytail: card.html 没有署名元素，有才填，避免 open 按钮绑定时整个脚本中断
+  const fromEl = root.querySelector('[data-env="from"]');
+  if (fromEl) fromEl.textContent = wish.from ? '—— ' + wish.from : '—— 一位朋友';
 }
 
 export function bindEnvelope(root, { onOpen } = {}) {
