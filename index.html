@@ -51,24 +51,9 @@
           <div id="counter" class="counter">0 / 1500</div>
         </div>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="rel">关系 <span class="opt">（可选）</span></label>
-            <select id="rel" name="rel">
-              <option value="朋友">朋友</option>
-              <option value="家人">家人</option>
-              <option value="长辈">长辈</option>
-              <option value="孩子">孩子</option>
-              <option value="同事">同事</option>
-              <option value="恋人">恋人</option>
-              <option value="其他">其他</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="open-date">揭晓日期 <span class="opt">（到那天才看得到）</span></label>
-            <input id="open-date" name="openAt" type="date">
-            <p class="hint">默认春节当天揭晓；留空则立即可以开启。</p>
-          </div>
+        <div class="field">
+          <label for="open-date">揭晓日期 <span class="opt">（到那天才看得到）</span></label>
+          <input id="open-date" name="openAt" type="date">
         </div>
 
         <fieldset class="theme-picker">
@@ -99,17 +84,20 @@
             <input id="import-input" type="text" autocomplete="off" placeholder="https://…/card.html#d=…">
           </div>
           <p id="import-error" class="error" role="alert"></p>
-          <button class="btn btn--small" type="submit" style="--bg:#b3141b;--fg:#fff6e6">收进寄语墙</button>
+          <div class="import-actions">
+            <button id="copy-import" class="btn btn--small" type="button" style="--bg:#b3141b;--fg:#fff6e6">🔗 复制链接</button>
+            <button class="btn btn--small btn--ghost" type="submit" style="--fg:#7a0d12;border-color:#e3c9a8">导入寄语墙</button>
+          </div>
         </form>
       </div>
     </section>
 
     <details class="help">
-      <summary>怎么用 / 常见问题</summary>
+      <summary>常见问题</summary>
       <ul>
         <li>红包封存到你选的那天，到日子之前只显示“祝福已封存”，看不到内容。</li>
         <li>寄语全部编码在链接里，没有服务器，也没有数据库，所以不花钱、不用注册。</li>
-        <li>链接很长是正常的，发微信时可以整段粘贴；部分 App 会截断链接，建议用「复制链接」按钮。</li>
+        <li>链接很长是正常的，发微信时请用「复制链接」按钮，不要手选地址栏。</li>
         <li>寄语墙保存在浏览器本地（localStorage），换手机或清理浏览器数据后需要重新导入。</li>
         <li>请勿在寄语里填写密码、身份证号等敏感信息，拿到链接的人最终都能看到。</li>
       </ul>

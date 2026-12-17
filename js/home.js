@@ -5,7 +5,7 @@
  */
 
 import {
-  SPRING_DAYS, THEMES, addToWall, formatDate, loadWall, normalizeWish,
+  SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate, normalizeWish,
   parseWishHash, removeFromWall, springStatus, themeOf, wishFromInput, wishLink,
 } from './common.js';
 
@@ -69,14 +69,12 @@ function updateCounter() {
 }
 $('text').addEventListener('input', updateCounter);
 
-/* ---------- 揭晓日期：默认春节当天 ---------- */
+/* ---------- 揭晓日期：默认下一次春节（初一） ---------- */
 const dateInput = $('open-date');
-if (status.eve) {
-  const firstDay = new Date(status.eve.getTime() + 86400000);
-  const pad = (n) => String(n).padStart(2, '0');
-  dateInput.value = `${firstDay.getFullYear()}-${pad(firstDay.getMonth() + 1)}-${pad(firstDay.getDate())}`;
-  dateInput.min = new Date().toISOString().slice(0, 10);
-}
+const pad = (n) => String(n).padStart(2, '0');
+const spring = nextSpringDate();
+if (spring) dateInput.value = `${spring.getFullYear()}-${pad(spring.getMonth() + 1)}-${pad(spring.getDate())}`;
+dateInput.min = new Date().toISOString().slice(0, 10);
 
 /* ---------- 表单提交 ---------- */
 $('wish-form').addEventListener('submit', (event) => {
@@ -86,7 +84,6 @@ $('wish-form').addEventListener('submit', (event) => {
     to: $('to').value,
     from: $('from').value,
     text: $('text').value,
-    rel: $('rel').value,
     theme: document.querySelector('input[name="theme"]:checked')?.value,
     // ponytail: 按本地时区当天 0 点揭晓；精确到时刻属于过度设计
     openAt: dateInput.value ? new Date(dateInput.value + 'T00:00:00').getTime() : 0,
@@ -123,13 +120,12 @@ function renderWall() {
     card.innerHTML = `
       <span class="w-to"></span>
       <span class="w-text"></span>
-      <span class="w-meta"><span></span><span></span></span>
+      <span class="w-meta"><span></span></span>
       <span class="w-links"><a>打开红包</a><button type="button">移出</button></span>`;
     card.querySelector('.w-to').textContent = `致 ${item.to}` + (item.from ? ` · 来自 ${item.from}` : '');
     card.querySelector('.w-text').textContent = item.text;
-    const [m1, m2] = card.querySelectorAll('.w-meta span');
+    const [m1] = card.querySelectorAll('.w-meta span');
     m1.textContent = meta;
-    m2.textContent = item.rel || '';
     card.querySelector('a').href = `card.html#d=${item.code}`;
     card.querySelector('a').textContent = item.openAt && item.openAt > Date.now() ? '查看封存的红包' : '打开红包';
     card.querySelector('button').addEventListener('click', () => {
@@ -140,6 +136,17 @@ function renderWall() {
   }
 }
 renderWall();
+
+$('copy-import').addEventListener('click', async () => {
+  const value = $('import-input').value.trim();
+  if (!value) {
+    $('import-error').textContent = '先粘贴朋友发来的链接或短码。';
+    $('import-input').focus();
+    return;
+  }
+  $('import-error').textContent = '';
+  showToast((await copyText(value)) ? '链接已复制' : '复制失败，请手动复制');
+});
 
 $('import-form').addEventListener('submit', (event) => {
   event.preventDefault();

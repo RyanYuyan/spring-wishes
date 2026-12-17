@@ -17,7 +17,6 @@ export function fillEnvelope(root, wish) {
   root.querySelector('[data-env="card-to"]').textContent = wish.to + ' 亲启';
   root.querySelector('[data-env="text"]').textContent = wish.text;
   root.querySelector('[data-env="from"]').textContent = wish.from ? '—— ' + wish.from : '—— 一位朋友';
-  root.querySelector('[data-env="rel"]').textContent = wish.rel || '';
 }
 
 export function bindEnvelope(root, { onOpen } = {}) {

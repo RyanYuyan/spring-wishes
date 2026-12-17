@@ -277,7 +277,7 @@ summary:focus-visible {
 .field label { font-weight: 700; font-size: 0.92rem; color: var(--red-deep); }
 .field .opt { font-weight: 400; color: #8a6a5a; font-size: 0.8rem; }
 
-input[type="text"], textarea, select {
+input[type="text"], input[type="date"], textarea, select {
   font: inherit;
   color: var(--ink);
   width: 100%;
@@ -287,6 +287,12 @@ input[type="text"], textarea, select {
   background: #fffdf8;
 }
 textarea { min-height: 6.5rem; resize: vertical; }
+#open-date {
+  min-height: 3.25rem;
+  font-size: 1.05rem;
+  padding-block: 0.8rem;
+  background: #fffdf8;
+}
 
 .row-2 { display: grid; gap: 0.95rem; }
 @media (min-width: 560px) { .row-2 { grid-template-columns: 1fr 1fr; } }
@@ -315,6 +321,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
 
 .fieldset-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 .fieldset-row .btn { flex: 1 1 auto; }
+.import-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* ---------- 寄语墙 ---------- */
 .wall { display: grid; gap: 0.7rem; margin-top: 1rem; }
@@ -464,12 +471,6 @@ textarea { min-height: 6.5rem; resize: vertical; }
   color: #7a3b2a;
 }
 .wish-card .card-sign .from { font-family: var(--serif); font-weight: 700; }
-.wish-card .card-sign .rel {
-  font-size: 0.75rem;
-  border: 1px solid #e3c9a8;
-  border-radius: 999px;
-  padding: 0.1rem 0.55rem;
-}
 .wish-card::after {
   content: "";
   display: block;

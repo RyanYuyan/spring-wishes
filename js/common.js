@@ -37,8 +37,6 @@ export const THEMES = {
   cai: { name: '发财', emoji: '🪙', seal: '财' },
 };
 
-export const RELATIONS = ['朋友', '家人', '长辈', '孩子', '同事', '恋人', '其他'];
-
 function midnight(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
@@ -79,7 +77,6 @@ export function normalizeWish(raw) {
     to,
     text,
     from: clip(raw.from, MAX_NAME),
-    rel: RELATIONS.includes(raw.rel) ? raw.rel : '朋友',
     theme: THEMES[raw.theme] ? raw.theme : 'fu',
     openAt: Number.isFinite(raw.openAt) && raw.openAt > 0 ? raw.openAt : 0,
     ts: Number.isFinite(raw.ts) ? raw.ts : Date.now(),
