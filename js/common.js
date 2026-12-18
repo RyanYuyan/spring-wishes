@@ -129,6 +129,16 @@ export function normalizeWish(raw) {
   };
 }
 
+/** 日期 → 春节第几天 { day, emoji, hint }；不在除夕到元宵之间返回 null。 */
+export function springDayOf(value) {
+  const d = value instanceof Date ? midnight(value) : parseISO(String(value).slice(0, 10));
+  for (const iso of EVE_DATES) {
+    const off = Math.round((d - parseISO(iso)) / DAY);
+    if (off >= 0 && off < SPRING_DAYS.length) return SPRING_DAYS[off];
+  }
+  return null;
+}
+
 /** 下次春节（初一）的日期；已过元宵则取下一年的除夕次日。 */
 export function nextSpringDate(now = new Date()) {
   const today = midnight(now);

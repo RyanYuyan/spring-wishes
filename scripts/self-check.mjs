@@ -133,4 +133,77 @@ const legacyDecoded = decodeWish(legacyCustom);
 assert.equal(legacyDecoded.theme, 'custom');
 assert.equal(themeOfWish(legacyDecoded).emoji + themeOfWish(legacyDecoded).name, '🎂生日', '旧自定义链接仍兼容');
 
+// ---------- 共享房间纯逻辑 ----------
+{
+  const {
+    checkRoomPayload, cleanBody, cleanNickname, dayEmoji, dayLabel, defaultDays, errorText,
+    parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, todayISO,
+  } = await import('../js/room-common.js');
+
+  const key = 'a'.repeat(32);
+  assert.deepEqual(parseRoomHash(`#r=${key}&o=1&t=%E6%88%91%E5%AE%B6`), { roomKey: key, owner: true, title: '我家' });
+  assert.deepEqual(parseRoomHash(`#r=${key.toUpperCase()}`), { roomKey: key, owner: false, title: '' }, '大写 key 归一');
+  assert.equal(parseRoomHash('#r=short'), null, '短 key 无效');
+  assert.equal(parseRoomHash('#r=' + 'g'.repeat(32)), null, '非十六进制无效');
+  assert.equal(parseRoomHash(''), null);
+
+  const link = roomLink(key, 'https://example.com/index.html', { title: '我家', owner: true });
+  assert.equal(link, `https://example.com/room.html#r=${key}&t=%E6%88%91%E5%AE%B6&o=1`);
+  assert.equal(parseRoomHash(new URL(link).hash).roomKey, key, '链接往返');
+  assert.equal(roomLink(key, 'https://example.com/').includes('#r=' + key), true);
+
+  // 随机 key：32 字节 → 64 位十六进制，两次不同
+  const k1 = randomKey();
+  assert.match(k1, /^[0-9a-f]{64}$/, '房间 key 是 256-bit');
+  assert.notEqual(k1, randomKey());
+  assert.match(randomUUID(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+
+  // 配置校验：缺配置 / 非 https / 形状不对 / 不是 anon
+  const jwt = (payload) => `eyJhbGciOiJIUzI1NiJ9.${btoa(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}.sig`;
+  assert.equal(roomConfig('').error, 'missing', '未配置时明确报错，不假装可用');
+  assert.equal(roomConfig('?supabase=http://x.test&anon=' + jwt({ role: 'anon' })).error, 'bad_url');
+  assert.equal(roomConfig('?supabase=http://localhost:54321&anon=' + jwt({ role: 'anon' })).error, '', '本地开发允许 http://localhost');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=nope').error, 'bad_key');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=' + jwt({ role: 'service_role' })).error, 'not_anon', '拒绝 service_role');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co/&anon=' + jwt({ role: 'anon' })).error, '');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=' + jwt({ role: 'anon' })).url, 'https://x.supabase.co', '去掉结尾斜杠');
+
+  // 昵称 / 正文清洗与长度
+  assert.equal(cleanNickname('  小周  '), '小周');
+  assert.equal(cleanNickname('a\u0000b'), 'ab', '去掉控制字符');
+  assert.equal([...cleanNickname('名'.repeat(30))].length, 20, '昵称截断到 20 字');
+  assert.equal(cleanBody('  你好\n世界  '), '你好\n世界', '保留换行');
+  assert.equal([...cleanBody('春'.repeat(1600))].length, 1500, '正文截断到 1500 字');
+
+  // payload 形状：封存日期带正文 = 服务器泄露，必须报错
+  const good = {
+    title: '我家', now: '2026-12-18T00:00:00Z', preview: false,
+    days: [
+      { day: '2027-02-05', opens_at: '2027-02-05T00:00:00Z', unlocked: false, wish_count: 2, claimed_by: '小王', wishes: null },
+      { day: '2027-02-06', opens_at: '2027-02-06T00:00:00Z', unlocked: true, wish_count: 1, claimed_by: null, wishes: [{ nickname: '小周', text: '新年好', at: 'x' }] },
+    ],
+  };
+  assert.deepEqual(checkRoomPayload(good), [], '合法 payload');
+  assert.match(checkRoomPayload({ ...good, days: [{ ...good.days[0], wishes: [{ nickname: 'x', text: '泄露' }] }] }).join(), /封存却返回了正文/);
+  assert.match(checkRoomPayload({ ...good, days: [{ ...good.days[1], unlocked: undefined }] }).join(), /缺少 unlocked/);
+  assert.match(checkRoomPayload({ ...good, days: [] }).join(), /days 为空/);
+  assert.match(checkRoomPayload(null).join(), /不是对象/);
+
+  // 错误码
+  assert.match(errorText('room_not_found'), /不存在或已过期/);
+  assert.match(errorText('rate_limited'), /太频繁/);
+  assert.match(errorText('weird_code'), /weird_code/);
+  assert.equal(rpcErrorCode({ message: 'rate_limited' }), 'rate_limited');
+  assert.equal(rpcErrorCode(new Error('boom')).startsWith('boom'), true);
+
+  // 日期展示与默认日期
+  assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');
+  assert.equal(dayLabel('2027-03-01'), '3月1日');
+  assert.equal(dayEmoji('2027-02-06'), '🏮');
+  const days = defaultDays(Date.parse('2026-12-18T00:00:00Z'));
+  assert.equal(days.length, 9);
+  assert.equal(new Set(days).size, 9, '默认日期不重复');
+  assert.match(todayISO(Date.parse('2026-12-18T00:00:00Z')), /^2026-12-18$/);
+}
+
 console.log('✅ self-check 全部通过');

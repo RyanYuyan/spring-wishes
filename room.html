@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>春节共享房间 · 多人一起写，到期一起看</title>
+  <meta name="description" content="一个链接，多人认领春节的每一天、写下祝福，跨设备同步，到期才揭晓。">
+  <meta name="theme-color" content="#7a0d12">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧧</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <main id="main" class="wrap">
+    <header class="hero">
+      <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
+      <p class="kicker">新春 · 共享房间</p>
+      <h1 id="room-title">春节共享房间</h1>
+      <p class="lede">一个链接发给所有人：认领日子、写祝福，到期前只看到「祝福已封存」，到期一起揭晓。</p>
+      <p><a href="index.html">← 回首页（单条红包）</a></p>
+    </header>
+
+    <div id="config-error" class="panel config-error" role="alert" hidden>
+      这个页面还没配置 Supabase：在 <code>js/room-config.js</code> 里填上项目地址和 anon key，或按
+      <code>README.md</code>「共享房间」一节部署。静态模式（index.html）不受影响，可以继续用。
+    </div>
+
+    <!-- 创建房间 -->
+    <section id="create-panel" class="panel" aria-labelledby="create-title" hidden>
+      <h2 id="create-title">开一个共享房间</h2>
+      <form id="create-form" novalidate>
+        <div class="field">
+          <label for="room-name">房间名</label>
+          <input id="room-name" type="text" maxlength="30" autocomplete="off" placeholder="我家的春晚祝福" required>
+        </div>
+        <fieldset class="day-picker-field">
+          <legend>选日期（1–9 天，可多选）</legend>
+          <div id="day-picker" class="chips"></div>
+        </fieldset>
+        <div class="fieldset-row">
+          <button id="create-btn" class="btn" type="submit">🏮 创建房间，生成链接</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 创建成功 -->
+    <section id="created-panel" class="panel" aria-labelledby="created-title" hidden>
+      <h2 id="created-title">房间建好了</h2>
+      <div class="field">
+        <label for="created-room-link">分享链接（发给所有人）</label>
+        <input id="created-room-link" type="text" readonly>
+      </div>
+      <div class="fieldset-row">
+        <button id="copy-created-room" class="btn btn--small" type="button">🔗 复制分享链接</button>
+        <button id="go-room" class="btn btn--small btn--ghost" type="button">进入房间</button>
+      </div>
+      <div class="field owner-only">
+        <label for="created-owner-link">房主链接（只给自己，能预览和删除）</label>
+        <input id="created-owner-link" type="text" readonly>
+      </div>
+      <div class="fieldset-row owner-only">
+        <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制房主链接</button>
+      </div>
+      <p class="hint">房主 key 只存在这台设备；清缓存或换设备就找不回了。分享链接里没有它。</p>
+    </section>
+
+    <!-- 房间视图 -->
+    <div id="room-view" hidden>
+      <section id="share-panel" class="panel" aria-labelledby="share-title" hidden>
+        <h2 id="share-title">分享这个房间</h2>
+        <div class="field">
+          <label for="share-link">房间链接</label>
+          <input id="share-link" type="text" readonly>
+        </div>
+        <div class="fieldset-row">
+          <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
+        </div>
+        <div id="owner-link-row" class="field owner-only" hidden>
+          <label for="owner-link">房主链接（预览 / 删除，别分享）</label>
+          <input id="owner-link" type="text" readonly>
+        </div>
+        <div class="fieldset-row">
+          <button id="copy-owner-link" class="btn btn--small btn--ghost" type="button" hidden>🔑 复制房主链接</button>
+        </div>
+      </section>
+
+      <section id="join-panel" class="panel" aria-labelledby="join-title" hidden>
+        <h2 id="join-title">留下你的名字</h2>
+        <div class="field">
+          <label for="nickname">昵称</label>
+          <input id="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="小周">
+        </div>
+        <p class="hint">昵称会显示在认领和祝福上，最多 20 字。存在本机，下次自动填。</p>
+      </section>
+
+      <section id="owner-panel" class="panel owner-only" aria-labelledby="owner-title-label" hidden>
+        <h2 id="owner-title-label">房主设置</h2>
+        <p id="owner-preview" class="hint"></p>
+        <div class="field">
+          <label for="owner-title">房间名</label>
+          <input id="owner-title" type="text" maxlength="30">
+        </div>
+        <fieldset class="day-picker-field">
+          <legend>保留的日期（有祝福或认领的日期不能取消）</legend>
+          <div id="owner-days" class="chips"></div>
+        </fieldset>
+        <div class="fieldset-row">
+          <button id="owner-save" class="btn btn--small" type="button">保存</button>
+          <button id="owner-delete" class="btn btn--small btn--danger" type="button">删除房间</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="days-title">
+        <h2 id="days-title" class="section-title">每一天</h2>
+        <p class="section-note">封存中的日期只显示条数；到期后自动显示所有人的祝福。一天可以写多条。</p>
+        <ul id="days" class="days"></ul>
+      </section>
+    </div>
+
+    <section id="room-error" class="panel" role="alert" hidden></section>
+
+    <details class="help">
+      <summary>常见问题与安全说明</summary>
+      <ul>
+        <li>到期前，祝福正文不会出现在任何接口响应里，不是页面藏起来了。</li>
+        <li>房间链接里有随机的房间 key（128-bit 以上），别人猜不到房间；拿到链接的人都能加入。</li>
+        <li>祝福在传输中由 HTTPS 保护；房间 key 放在链接的 # 片段里，不会发给服务器。运营商、Supabase 等中介仍可能看到明文内容。</li>
+        <li>请勿填写密码、身份证号等敏感信息；这是给家人朋友的惊喜，不是加密保险箱。</li>
+        <li>免费的 Supabase 项目长期不活跃会被暂停，届时链接需要等项目恢复。</li>
+      </ul>
+    </details>
+
+    <footer class="foot">
+      <p class="knot" aria-hidden="true">🏮 ✦ 🧧 ✦ 🏮</p>
+      <p>春节寄语 · 祝你新春快乐，万事顺意</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- 部署时填写 js/room-config.js；不要把任何密钥提交到仓库。 -->
+  <script src="js/room-config.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"
+    integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ"
+    crossorigin="anonymous"></script>
+  <script type="module" src="js/room.js"></script>
+</body>
+</html>

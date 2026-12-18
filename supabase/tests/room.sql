@@ -1,0 +1,180 @@
+-- 共享房间 · 数据库集成自检（L3）
+-- 做什么：在真实 PostgreSQL 上跑一遍 migration，以 anon 身份验证 RPC 与安全边界。
+-- 怎么用（本机没有 Supabase 项目时）：
+--   docker run -d --rm --name sw-pg-test -e POSTGRES_PASSWORD=test -p 54329:5432 \
+--     public.ecr.aws/supabase/postgres:17.6.1.155
+--   psql "postgres://postgres:test@127.0.0.1:54329/postgres" \
+--     -v ON_ERROR_STOP=1 -f supabase/migrations/20261218000100_shared_room.sql
+--   psql "postgres://postgres:test@127.0.0.1:54329/postgres" \
+--     -v ON_ERROR_STOP=1 -f supabase/tests/room.sql
+-- 全部通过时最后输出 ALL TESTS PASSED；任一断言失败则报错退出（ON_ERROR_STOP）。
+
+\set ON_ERROR_STOP on
+\set QUIET on
+set client_min_messages = warning;
+
+-- ---------- 断言工具 ----------
+create or replace function pg_temp.ok(cond boolean, label text) returns void
+language plpgsql as $$
+begin
+  if cond is not true then raise exception 'ASSERT FAILED: %', label; end if;
+end $$;
+
+create or replace function pg_temp.throws(stmt text, expect text, label text) returns void
+language plpgsql as $$
+begin
+  begin
+    execute stmt;
+  exception when others then
+    if sqlerrm <> expect then
+      raise exception 'ASSERT FAILED: % (want "%", got "%")', label, expect, sqlerrm;
+    end if;
+    return;
+  end;
+  raise exception 'ASSERT FAILED: % (expected error "%", statement succeeded)', label, expect;
+end $$;
+
+-- ---------- 清场 ----------
+delete from room.rooms;
+delete from room.rate;
+select set_config('request.jwt.claim.role', '', false);
+
+-- ---------- 以 anon 身份操作 ----------
+set role anon;
+select pg_temp.ok(current_user = 'anon', 'switched to anon');
+
+-- 表直接访问被拒（RLS deny-by-default + 无表权限）
+select pg_temp.throws('select count(*) from room.rooms', 'permission denied for schema room', 'anon cannot select room.rooms');
+select pg_temp.throws('insert into room.wishes (room_id, day, nickname, body) values (gen_random_uuid(), current_date, ''x'', ''y'')', 'permission denied for schema room', 'anon cannot insert wishes');
+select pg_temp.throws('select public.room_read(''x'')', 'room_not_found', 'bad key shape rejected');
+
+-- 创建房间
+select public.room_create('我家的春节房间', array['2027-02-06', '2027-02-05', '2027-02-05']::date[]) as created \gset
+select (:'created'::jsonb ->> 'room_key') as room_key, (:'created'::jsonb ->> 'owner_key') as owner_key \gset
+select pg_temp.ok(:'room_key' ~ '^[0-9a-f]{32}$', 'room key is 128-bit hex');
+select pg_temp.ok(:'owner_key' ~ '^[0-9a-f]{32}$', 'owner key is 128-bit hex');
+select pg_temp.ok((:'created'::jsonb -> 'days') = '["2027-02-05", "2027-02-06"]'::jsonb, 'days deduped and sorted');
+
+-- 参数校验
+select pg_temp.throws('select public.room_create('''' , array[current_date])', 'missing_title', 'empty title');
+select pg_temp.throws('select public.room_create(repeat(''长'', 31), array[current_date])', 'title_too_long', 'title > 30');
+select pg_temp.throws('select public.room_create(''t'', array[]::date[])', 'invalid_days', 'no days');
+select pg_temp.throws('select public.room_create(''t'', array(select current_date + i from generate_series(0, 9) i))', 'invalid_days', 'more than 9 days');
+select pg_temp.throws('select public.room_create(''t'', array[current_date + 900])', 'day_out_of_range', 'day too far');
+select pg_temp.throws('select public.room_create(''t'', array[current_date, current_date + 40])', 'days_span_too_wide', 'span > 31 days');
+
+-- 读取：封存中的日期不返回正文
+select public.room_add_wish(:'room_key', '2027-02-05', '小周', '除夕快乐，先封一封 future 祝福') as w1 \gset
+select public.room_add_wish(:'room_key', '2027-02-05', '小周', '第二条：同一天可以写多条') as w2 \gset
+select public.room_read(:'room_key') as rd \gset
+select pg_temp.ok((:'rd'::jsonb ->> 'preview')::boolean = false, 'not preview without owner key');
+select pg_temp.ok((:'rd'::jsonb #>> '{days,0,day}') = '2027-02-05', 'first day listed');
+select pg_temp.ok((:'rd'::jsonb #>> '{days,0,unlocked}')::boolean = false, 'future day locked');
+select pg_temp.ok((:'rd'::jsonb #> '{days,0,wishes}') = 'null'::jsonb, 'sealed day returns NO wish text');
+select pg_temp.ok((:'rd'::jsonb #>> '{days,0,wish_count}')::int = 2, 'sealed day shows count only');
+select position('future 祝福' in :'rd') = 0, pg_temp.ok(position('future 祝福' in :'rd') = 0, 'payload contains no sealed body');
+select pg_temp.ok(position(:'owner_key' in :'rd') = 0, 'owner key never echoed');
+
+-- 房主预览（owner key 才能看到封存内容）
+select public.room_read(:'room_key', :'owner_key') as own \gset
+select pg_temp.ok((:'own'::jsonb ->> 'preview')::boolean = true, 'owner preview');
+select pg_temp.ok((:'own'::jsonb #>> '{days,0,wishes,0,text}') like '%future 祝福%', 'owner sees sealed text');
+select public.room_read(:'room_key', repeat('0', 32)) as wrong \gset
+select pg_temp.ok((:'wrong'::jsonb ->> 'preview')::boolean = false, 'wrong owner key is not preview');
+
+-- 认领：先到先得，别人不能覆盖，同 client key 可改名
+select public.room_claim(:'room_key', '2027-02-06', '小王', '11111111-1111-1111-1111-111111111111') as c1 \gset
+select pg_temp.ok((:'c1'::jsonb ->> 'mine')::boolean = true, 'first claim wins');
+select public.room_claim(:'room_key', '2027-02-06', '抢位的人', '22222222-2222-2222-2222-222222222222') as c2 \gset
+select pg_temp.ok((:'c2'::jsonb ->> 'mine')::boolean = false, 'second claimer cannot take over');
+select pg_temp.ok((:'c2'::jsonb ->> 'claimed_by') = '小王', 'claim keeps original nickname');
+select public.room_claim(:'room_key', '2027-02-06', '小王改名', '11111111-1111-1111-1111-111111111111') as c3 \gset
+select pg_temp.ok((:'c3'::jsonb ->> 'claimed_by') = '小王改名', 'same client key can rename');
+
+-- 写入校验
+select pg_temp.throws(format('select public.room_add_wish(%L, ''2027-02-05'', '''', ''x'')', :'room_key'), 'missing_nickname', 'empty nickname');
+select pg_temp.throws(format('select public.room_add_wish(%L, ''2027-02-05'', %L, ''x'')', :'room_key', repeat('名', 21)), 'nickname_too_long', 'nickname > 20');
+select pg_temp.throws(format('select public.room_add_wish(%L, ''2027-02-05'', ''a'', %L)', :'room_key', repeat('春', 1501)), 'text_too_long', 'text > 1500');
+select pg_temp.throws(format('select public.room_add_wish(%L, ''2027-03-01'', ''a'', ''x'')', :'room_key'), 'day_not_in_room', 'day not in room');
+select pg_temp.throws(format('select public.room_add_wish(%L, null, ''a'', ''x'')', :'room_key'), 'day_not_in_room', 'null day');
+select pg_temp.throws(format('select public.room_add_wish(%L, ''2027-02-05'', null, ''x'')', :'room_key'), 'missing_nickname', 'null nickname');
+-- SQL injection 尝试：参数整体被当成普通文本，不执行
+select public.room_add_wish(:'room_key', '2027-02-05', 'a', 'x''); drop table room.wishes; --') as inj \gset
+select public.room_read(:'room_key', :'owner_key') as after_inj \gset
+select pg_temp.ok((:'after_inj'::jsonb #>> '{days,0,wish_count}')::int = 3, 'injection payload stored as text, table intact');
+
+-- 房主权限
+select pg_temp.throws(format('select public.room_owner_delete(%L, %L)', :'room_key', repeat('0', 32)), 'owner_denied', 'delete needs owner key');
+select pg_temp.throws(format('select public.room_owner_update(%L, %L, ''新标题'', array[''2027-02-05'']::date[])', :'room_key', :'owner_key'), 'days_in_use', 'cannot drop day with wishes');
+select public.room_owner_update(:'room_key', :'owner_key', '改名后的房间', array['2027-02-05', '2027-02-06', '2027-02-07']::date[]) as upd \gset
+select pg_temp.ok((:'upd'::jsonb ->> 'title') = '改名后的房间', 'owner renamed room');
+
+-- 限流：写入桶 20 次/分钟/IP（前面的写入已消耗一部分），超限必须是 rate_limited
+select set_config('test.room_key', :'room_key', false);
+do $$
+declare
+  k text := current_setting('test.room_key');
+  ok_count int := 0;
+  hit_limit boolean := false;
+begin
+  for i in 1..40 loop
+    begin
+      perform public.room_add_wish(k, '2027-02-07', '限流测试', 'x');
+      ok_count := ok_count + 1;
+    exception when others then
+      if sqlerrm not in ('rate_limited', 'day_full', 'room_full') then raise; end if;
+      hit_limit := true;
+      exit;
+    end;
+  end loop;
+  if not hit_limit then raise exception 'ASSERT FAILED: rate limit never triggered'; end if;
+  if ok_count > 20 then raise exception 'ASSERT FAILED: more than 20 writes in a minute (%)', ok_count; end if;
+end $$;
+
+-- 房间容量：每天最多 15 条
+reset role;
+delete from room.rate;
+set role anon;
+do $$
+declare
+  k text := current_setting('test.room_key');
+  hit boolean := false;
+begin
+  for i in 1..30 loop
+    begin
+      perform public.room_add_wish(k, '2027-02-07', '容量测试', 'x');
+    exception when others then
+      if sqlerrm <> 'day_full' then raise; end if;
+      hit := true;
+      exit;
+    end;
+  end loop;
+  if not hit then raise exception 'ASSERT FAILED: day cap (15) never hit'; end if;
+end $$;
+select pg_temp.ok(jsonb_array_length(public.room_read(current_setting('test.room_key')) -> 'days') = 3, 'read still works after caps');
+
+-- 到期解锁：今天（上海时间零点已过）的日期立即可见；昨天不能再写
+reset role;
+delete from room.rate;
+set role anon;
+select public.room_create('今天开的房间', array[current_date]) as today_room \gset
+select (:'today_room'::jsonb ->> 'room_key') as tkey \gset
+select public.room_add_wish(:'tkey', current_date, '今天的人', '今天就能看到') as tw \gset
+select public.room_read(:'tkey') as tr \gset
+select pg_temp.ok((:'tr'::jsonb #>> '{days,0,unlocked}')::boolean = true, 'today is unlocked');
+select pg_temp.ok((:'tr'::jsonb #>> '{days,0,wishes,0,text}') = '今天就能看到', 'unlocked day returns text');
+select pg_temp.throws(format('select public.room_add_wish(%L, current_date - 1, ''a'', ''x'')', :'tkey'), 'day_not_in_room', 'yesterday not in room');
+select public.room_owner_delete(:'tkey', :'today_room'::jsonb ->> 'owner_key') as tdel \gset
+select pg_temp.ok((:'tdel')::boolean, 'owner deleted today room');
+
+reset role;
+
+-- ---------- service_role：默认没有 room schema 权限（浏览器永远不该持这个 key，这里只是检查默认授权） ----------
+set role service_role;
+select pg_temp.ok(has_schema_privilege('service_role', 'room', 'USAGE') = false, 'service_role default has no room schema grant');
+reset role;
+
+-- ---------- 清理并报告 ----------
+delete from room.rooms;
+delete from room.rate;
+\echo ALL TESTS PASSED

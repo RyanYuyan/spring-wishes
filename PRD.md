@@ -114,3 +114,28 @@
 ### 7.6 本轮决定
 
 FAQ 四条文案已按要求修改并同步 README/PRD。是否实现房间模式需要用户先选择认证/数据库供应商（Supabase / Cloudflare D1 / Firebase）并同意放弃纯静态；在此之前不创建任何项目、不引入付费服务、不写入任何密钥。
+
+## 7.7 共享房间 MVP（2026-12-18 实现，用户已选 Supabase 免费层）
+
+用户确认选择 Supabase 免费层，并要求实现「一个房间链接，多人认领不同日期、填写多次祝福，跨设备同步，到期回看」。实现落在 `room.html` + `js/room*.js` + `supabase/migrations/20261218000100_shared_room.sql`，静态单条红包模式保持不变。
+
+### 设计决定
+
+- **每天多条留言，不锁定日期**：用户明确说「多个日期和多次寄语」，所以认领只是「谁负责这天」的展示，写祝福不需要先认领，一天最多 15 条、整个房间 120 条。
+- **owner key 有必要**：房主需要能预览封存内容、改标题/日期、删房间；owner key 只在创建时返回一次，本机 localStorage 保存，链接里带 `o=1` 时房主视图显示。参与者只有插入权。
+- **访问全部走 RPC**：表在私有 schema `room`，anon 无表权限，只有 6 个 `public.room_*` SECURITY DEFINER 函数可执行；`room_read` 一次返回整个房间状态，封存日期正文为 `null`。
+- **到期 gate 在 SQL**：按 `Asia/Shanghai` 零点判断，不依赖前端时间，也不只在前端隐藏。
+- **防枚举**：房间/owner key 均为 128-bit 随机十六进制，只存 sha256；key 格式错误、房间不存在、已过期都统一返回 `room_not_found`。
+- **注入**：参数化 RPC 调用 + 函数内 `btrim`/正则清洗/长度校验，`search_path = ''`，所有对象 schema 限定。
+- **限流与容量**：见 README「免费层限制与容量估算」；公开 anon 写入无法严格防滥用，靠 IP 限流（可被换 IP 绕过）+ 条数上限兜底。
+
+### 验证
+
+- L1：`node --check` 全部 JS；migration 在 PostgreSQL 17 上执行两次（幂等）。
+- L2：`node scripts/self-check.mjs`（payload 形状/配置/清洗/错误码/日期）。
+- L3：`supabase/tests/room.sql` 在真实 PostgreSQL 上以 `anon` 身份跑通 RPC、RLS 拒绝、注入载荷、认领互斥、限流、容量；另用 supabase-js UMD → PostgREST → Postgres 跑通端到端。
+- 未验证：真实 Supabase 项目与浏览器 UI（没有用户的项目与密钥，不伪造上线）。
+
+### 未决
+
+- 需要用户提供 Supabase 项目 URL 与 anon key 才能部署房间模式；在此之前 Vercel 上的房间页会显示配置提示。

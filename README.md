@@ -37,15 +37,71 @@ node scripts/self-check.mjs   # 纯逻辑：编解码往返、封存/揭晓、�
 ```
 index.html        首页：福袋 / 写寄语 / 寄语墙 / 导入
 card.html         红包页：#d= 解析 → 封存或揭晓
+room.html         共享房间页：创建 / 认领 / 多条祝福 / 到期揭晓 / 房主设置
 css/style.css     红金主题、动画（尊重 prefers-reduced-motion）
 js/common.js      编解码、寄语墙、春节日期、主题配置
 js/home.js        首页交互
 js/card.js        红包页交互
 js/envelope.js    红包揭晓组件 + 烟花
+js/room-common.js 共享房间纯逻辑（配置、校验、payload 检查、文案）
+js/room.js        共享房间页交互（Supabase RPC）
+js/room-config.js 共享房间的 Supabase 地址与 anon key（部署时填写，留空则房间页提示未配置）
+supabase/migrations/20261218000100_shared_room.sql  建表 + RPC + RLS（手工在 SQL Editor 执行）
+supabase/tests/room.sql  数据库集成自检（需本地临时 PostgreSQL，见 README）
 scripts/self-check.mjs  无框架自检
 vercel.json       静态部署配置
 DEPLOY.md         部署与域名说明
 ```
+
+## 共享房间（可选，多人一个链接）
+
+`room.html` 是「一个房间链接，多人认领不同日期、一天可写多条祝福，跨设备同步，到期回看」的模式。它需要你自己的 Supabase 免费项目；**没有配置时房间页只显示配置提示，不会假装能用**，`index.html` 的静态单条红包完全不受影响。
+
+### 一次性配置步骤（你来做，agent 不碰你的账号）
+
+1. 建项目：<https://supabase.com> → New project（免费层），记下 Project URL 与 `anon` public key（Project Settings → API）。**不要**把 `service_role` key 放到浏览器或仓库里。
+2. 建表：Supabase 控制台 → SQL Editor → 把 `supabase/migrations/20261218000100_shared_room.sql` 全文粘贴执行一次（可重复执行）。它只建私有 schema `room` 和 6 个 `public.room_*` 函数，不需要任何 extension。
+3. 填配置：在 `js/room-config.js` 里填 `url` 与 `anonKey`（环境变量名可对应 `PUBLIC_SUPABASE_URL` / `PUBLIC_SUPABASE_ANON_KEY`；本项目是纯静态托管，没有构建步骤，所以最终还是写进这个公开的配置文件）。
+4. 部署：照常部署到 Vercel（见 [DEPLOY.md](DEPLOY.md)）→ 打开 `/room.html` 创建房间。
+5. 可选：Database → Extensions 开 `pg_cron`，按 migration 末尾注释每小时清理过期房间。
+
+> anon key 本来就是公开的；真正的权限边界在 RLS 和 RPC 里。`room-config.js` 留空、填错或填了 `service_role` key 时，页面会明确报错并拒绝工作。
+
+### 数据模型与访问方式
+
+| 表（`room` schema） | 内容 |
+| --- | --- |
+| `rooms` | 房间：`key_hash` / `owner_hash`（只存 sha256）、标题、日期数组、过期时间 |
+| `wishes` | 祝福：房间、日期、昵称、正文 |
+| `claims` | 认领：每个房间每天一人，`client_key` 保证别人不能覆盖 |
+| `rate` | 限流窗口（只存哈希过的 IP 前缀，一天后清理） |
+
+前端**不能直接 SELECT 任何表**，只能用 SQL RPC（`room_create` / `room_read` / `room_claim` / `room_add_wish` / `room_owner_update` / `room_owner_delete`）：
+
+- `room_create(title, days)` → 一次返回 `room_key` 和 `owner_key`（均 128-bit 随机）。owner key 不落库明文，也没法找回。
+- `room_read(room_key, owner_key?)` → 一次查询返回全部日期：封存日期只有 `unlocked=false`、条数、认领人；**正文是 `null`**，到期（上海时间零点）后才返回。
+- `room_add_wish(room_key, day, nickname, text)` → 不需要先认领，一天可以写多条。
+- `room_claim(room_key, day, nickname, client_key)` → 先到先得，别人抢不走。
+- `room_owner_update` / `room_owner_delete` → 需要 owner key；有内容的日期不能删。
+
+### 安全边界（诚实版）
+
+- 房间 key 在链接的 `#` 片段里：128-bit 以上随机、不可枚举，且浏览器不会把 `#` 之后的片段发给服务器。
+- RLS 默认拒绝 + `room` schema 对 anon/authenticated 无任何表权限；`SECURITY DEFINER` 函数固定 `search_path = ''`，参数全部经校验，不存在 SQL 拼接。
+- **到期前的内容不是前端隐藏**：API 响应里就没有正文，靠 SQL 的服务器时间判断。
+- 传输由 HTTPS 保护，但内容在数据库里是明文：Supabase 管理员、以及能拿到房间链接的人，最终都能看到。**这是给家人朋友的惊喜，不是端到端加密保险箱，别写密码/身份证号。**
+- 公开 anon 写入无法做到严格防滥用：现有的是每 IP 每小时 5 个房间、每分钟 20 次写入、每房间 60 次/分钟、每房间 120 条、每天 15 条、正文 ≤1500 字、昵称 ≤20 字。刷量的人换个 IP 就绕过，真正的兜底是项目配额和事后删房间。
+
+### 免费层限制与容量估算
+
+Supabase 免费层常见额度：数据库约 500MB、文件存储 1GB、出站流量约 5GB/月；长期不活跃的项目会被暂停（链接届时打不开），额度用尽后要等下月或升级。
+
+一条祝福约 1–5KB（1500 个汉字约 4.5KB，加索引和行开销）。500MB 粗算可放**约 10 万条以上** 1500 字祝福，或几百万条短祝福——家庭/小群完全够用。8 亿人 × 10 条 × 1500 字的量级约 36–43TB，免费层装不下万分之一，那只作为理论上限参考，见 [PRD.md](PRD.md) 第 7.3 节。
+
+### 本地验证
+
+- `node scripts/self-check.mjs`：前端纯逻辑（payload 形状、配置校验、清洗、错误码）。
+- `supabase/tests/room.sql`：真实 PostgreSQL 上以 anon 身份跑 RPC、RLS、注入、限流、容量断言；文件头部有启动临时容器的完整命令。没有 Supabase 项目时这就是 L3 的替代；有真实项目后再用浏览器跑一遍真链路。
 
 ## 部署到 Vercel
 
