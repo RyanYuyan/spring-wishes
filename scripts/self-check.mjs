@@ -130,7 +130,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 // ---------- 共享房间纯逻辑 ----------
 {
   const {
-    checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel, defaultDays, errorText,
+    checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel, defaultDays, errorText, hasProfanity,
     normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, todayISO,
   } = await import('../js/room-common.js');
 
@@ -176,18 +176,18 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(cleanBody('  你好\n世界  '), '你好\n世界', '保留换行');
   assert.equal([...cleanBody('春'.repeat(1600))].length, 1500, '正文截断到 1500 字');
 
-  // payload 形状：封存日期带正文 = 服务器泄露，必须报错
+  // payload 形状：未揭晓条目整条不该出现；wishes 只放已揭晓的
   const good = {
-    title: '我家', now: '2026-12-18T00:00:00Z', preview: false,
-    days: [
-      { day: '2027-02-05', opens_at: '2027-02-05T00:00:00Z', unlocked: false, wish_count: 2, claimed_by: '小王', wishes: null },
-      { day: '2027-02-06', opens_at: '2027-02-06T00:00:00Z', unlocked: true, wish_count: 1, claimed_by: null, wishes: [{ nickname: '小周', text: '新年好', at: 'x' }] },
-    ],
+    title: '我家', now: '2026-12-18T00:00:00Z', owner: false, owner_public: false,
+    days: ['2027-02-05', '2027-02-06'],
+    wishes: [{ id: 1, day: '2027-02-06', nickname: '小周', text: '新年好', at: 'x', mine: false, writer_public: false }],
+    sealed: [{ day: '2027-02-05', at: 'x', mine: false }],
   };
   assert.deepEqual(checkRoomPayload(good), [], '合法 payload');
-  assert.match(checkRoomPayload({ ...good, days: [{ ...good.days[0], wishes: [{ nickname: 'x', text: '泄露' }] }] }).join(), /封存却返回了正文/);
-  assert.match(checkRoomPayload({ ...good, days: [{ ...good.days[1], unlocked: undefined }] }).join(), /缺少 unlocked/);
-  assert.match(checkRoomPayload({ ...good, days: [] }).join(), /days 为空/);
+  assert.match(checkRoomPayload({ ...good, wishes: [{ ...good.wishes[0], text: '' }] }).join(), /祝福正文缺失/);
+  assert.match(checkRoomPayload({ ...good, wishes: [{ ...good.wishes[0], writer_public: undefined }] }).join(), /缺少 writer_public/);
+  assert.match(checkRoomPayload({ ...good, sealed: [{ day: '2027-02-05', text: '泄露' }] }).join(), /未揭晓条目泄漏了正文/);
+  assert.match(checkRoomPayload({ ...good, wishes: null }).join(), /wishes 类型错误/);
   assert.match(checkRoomPayload(null).join(), /不是对象/);
 
   // 错误码
@@ -196,6 +196,15 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.match(errorText('weird_code'), /weird_code/);
   assert.equal(rpcErrorCode({ message: 'rate_limited' }), 'rate_limited');
   assert.equal(rpcErrorCode(new Error('boom')).startsWith('boom'), true);
+
+  // 脏话检测（与数据库 room.profanity_hit 同一套规则；启发式，只保证这些样例）
+  for (const bad of ['傻 逼', '傻逼', 'tmd', 'T.M.D', 'f.u.c.k', 'fuck', 'sh1t', 's h i t', '$hit']) {
+    assert.equal(hasProfanity(bad), true, `应命中：${bad}`);
+  }
+  for (const fine of ['草莓', 'hello', '新年快乐', 'shirt', 'classic', '']) {
+    assert.equal(hasProfanity(fine), false, `不应误伤：${fine}`);
+  }
+  assert.match(errorText('content_blocked'), /漏判或误判/);
 
   // 日期展示与默认日期
   assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');

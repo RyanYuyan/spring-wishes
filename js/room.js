@@ -1,15 +1,16 @@
 /**
- * 春节寄语 · 共享房间页
- * 做什么：一个房间链接，多人认领日期、写多条祝福，跨设备同步，到期回看。
- *   - 没有 #r=：创建房间（标题 + 1–9 个日期），生成分享链接和房主链接。
- *   - 有 #r=：显示日期列表；封存日期只显示「祝福已封存」和条数，到期后显示正文。
- *   - 房主（#r=...&o=1 且本机存着 owner key）：可预览封存内容、改标题/日期、删房间。
+ * 春节寄语 · 红包储藏阁页
+ * 做什么：一个储藏阁链接，多人写祝福红包，跨设备同步，到期回看。
+ *   - 没有 #r=：创建储藏阁（标题 + 1–9 个日期目录），生成分享链接和阁主链接。
+ *   - 有 #r=：平铺显示已揭晓的红包；未揭晓整条不显示（除非阁主且写帖人暴露了日期）。
+ *   - 主人（#r=...&o=1 或恢复码解锁）：可改标题/日期、删房间、开关公开；揭晓后能看到全部正文，
+ *     揭晓前同样被日期 gate 封存。确认码审批流程尚未实现（确认码只确认发送，不预览正文）。
  * 怎么用：room.html 自动加载。Supabase 地址与 anon key 配在 room.html 的 <head>。
  */
 
 import {
   MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel,
-  defaultDays, errorText, normalizeRecovery, parseRoomHash, randomUUID, roomConfig, roomLink, rpcErrorCode,
+  defaultDays, errorText, hasProfanity, normalizeRecovery, parseRoomHash, randomUUID, roomConfig, roomLink, rpcErrorCode,
 } from './room-common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -29,7 +30,7 @@ function writeStore(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    /* 隐私模式：房主 key 只在本次会话有效 */
+    /* 隐私模式：阁主 key 只在本次会话有效 */
   }
 }
 
@@ -111,36 +112,83 @@ function showConfigProblem() {
 }
 
 /* ---------- 渲染 ---------- */
+// 日期卡片的 DOM 结构/class 保持不变（大宽格），只按新规则决定里面显示什么。
+// 数据是平铺的：payload.wishes = 已揭晓且可见的红包；payload.sealed = 未揭晓但允许看到存在的条目。
 function renderDays(payload) {
   const list = $('days');
+  const ownerMode = Boolean(payload.owner);
   list.replaceChildren();
-  for (const day of payload.days) {
+
+  const byDay = new Map();
+  const bucket = (day) => {
+    if (!byDay.has(day)) byDay.set(day, { revealed: [], sealed: [] });
+    return byDay.get(day);
+  };
+  // rooms.days 只是历史兼容：目录里保留这些日期的写入入口。
+  for (const day of payload.days || []) bucket(day);
+  for (const w of payload.wishes || []) bucket(w.day).revealed.push(w);
+  for (const s of payload.sealed || []) bucket(s.day).sealed.push(s);
+
+  for (const [day, { revealed, sealed }] of [...byDay.entries()].sort()) {
     const item = el('li', 'day-card');
-    item.dataset.day = day.day;
-    item.dataset.unlocked = day.unlocked ? '1' : '0';
+    item.dataset.day = day;
+    item.dataset.unlocked = revealed.length ? '1' : '0';
 
     const head = el('div', 'day-head');
-    head.append(el('span', 'day-emoji', dayEmoji(day.day)), el('strong', 'day-name', dayLabel(day.day)));
+    head.append(el('span', 'day-emoji', dayEmoji(day)), el('strong', 'day-name', dayLabel(day)));
     const meta = el('span', 'day-meta');
-    meta.textContent = day.claimed_by ? `认领：${day.claimed_by}` : '还没人认领';
+    meta.textContent = sealed.length ? `待揭晓 ${sealed.length} 条` : '';
     head.append(meta);
     item.append(head);
 
-    if (!day.unlocked) {
-      const sealed = el('p', 'sealed');
-      sealed.append(el('span', '', '🔒 祝福已封存'), el('span', 'sealed-count', day.wish_count ? `已收 ${day.wish_count} 条` : '等你的祝福'));
-      item.append(sealed);
-      if (!payload.preview) item.append(writeForm(day.day));
-    } else {
+    // 未揭晓：只显示封存状态（阁主/写帖人可能看到条目存在，但没有正文）。
+    if (sealed.length) {
+      const box = el('p', 'sealed');
+      box.append(el('span', '', '🔒 红包已封存'), el('span', 'sealed-count', `已收 ${sealed.length} 条`));
+      const mineSealed = sealed.find((s) => s.mine);
+      if (mineSealed) {
+        const toggle = el('button', 'btn btn--small btn--ghost', '揭晓前不显示日期');
+        toggle.type = 'button';
+        toggle.addEventListener('click', async () => {
+          const token = myCreds()[mineSealed.id];
+          if (!token) return;
+          toggle.disabled = true;
+          try {
+            await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: mineSealed.id, p_token: token, p_date_public: false });
+            await loadRoom();
+          } catch (e) {
+            showToast(errorText(e.code || e.message));
+            toggle.disabled = false;
+          }
+        });
+        box.append(toggle);
+      }
+      item.append(box);
+    }
+
+    if (revealed.length) {
       const wishes = el('div', 'wishes');
-      if (!day.wishes.length) wishes.append(el('p', 'hint', '这一天还没人写。'));
-      for (const w of day.wishes) {
+      for (const w of revealed) {
         const card = el('article', 'wish');
-        const head = el('div', 'wish-head');
-        head.append(el('span', 'wish-who', w.nickname), el('span', 'wish-no', `#${w.id}`));
-        card.append(head, el('p', 'wish-text', w.text));
+        const whead = el('div', 'wish-head');
+        whead.append(el('span', 'wish-who', w.nickname), el('span', 'wish-no', `#${w.id}`));
+        if (w.writer_public) whead.append(el('span', 'wish-no', '公开'));
+        card.append(whead, el('p', 'wish-text', w.text));
         const token = myCreds()[w.id];
-        if (token) {
+        if (token && w.mine) {
+          const actions = el('div', 'claim-row');
+          const pub = el('button', 'btn btn--small btn--ghost', w.writer_public ? '改为只给自己看' : '允许其他人看');
+          pub.type = 'button';
+          pub.addEventListener('click', async () => {
+            pub.disabled = true;
+            try {
+              await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: w.id, p_token: token, p_public: !w.writer_public });
+              await loadRoom();
+            } catch (e) {
+              showToast(errorText(e.code || e.message));
+              pub.disabled = false;
+            }
+          });
           const del = el('button', 'btn btn--small btn--ghost', '🗑 删除我的这条');
           del.type = 'button';
           del.addEventListener('click', async () => {
@@ -156,54 +204,17 @@ function renderDays(payload) {
               del.disabled = false;
             }
           });
-          card.append(del);
+          actions.append(pub, del);
+          card.append(actions);
         }
         wishes.append(card);
       }
       item.append(wishes);
-      if (!payload.preview) item.append(writeForm(day.day));
     }
 
-    if (!payload.preview) {
-      item.append(claimRow(day));
-    }
+    if (!ownerMode) item.append(writeForm(day));
     list.append(item);
   }
-}
-
-function claimRow(day) {
-  const row = el('div', 'claim-row');
-  const mine = readStore(STORE_KEYS.mine, {})[roomKey]?.[day.day];
-  const btn = el('button', 'btn btn--small btn--ghost', mine ? '✋ 我已认领 · 改名' : '✋ 认领这一天');
-  btn.type = 'button';
-  btn.addEventListener('click', async () => {
-    const nickname = cleanNickname($('nickname').value);
-    if (!nickname) {
-      showToast('先在上面填一个昵称');
-      $('nickname').focus();
-      return;
-    }
-    const mineMap = readStore(STORE_KEYS.mine, {});
-    const clientKey = mineMap[roomKey]?.[day.day] || randomUUID();
-    btn.disabled = true;
-    try {
-      const res = await rpc('room_claim', { p_room_key: roomKey, p_day: day.day, p_nickname: nickname, p_client_key: clientKey });
-      if (res.mine) {
-        mineMap[roomKey] = { ...(mineMap[roomKey] || {}), [day.day]: clientKey };
-        writeStore(STORE_KEYS.mine, mineMap);
-        writeStore(STORE_KEYS.nick, nickname);
-        showToast('认领成功');
-      } else {
-        showToast(`${dayLabel(day.day)} 已被 ${res.claimed_by} 认领`);
-      }
-      await loadRoom();
-    } catch (e) {
-      showToast(errorText(e.code || e.message));
-      btn.disabled = false;
-    }
-  });
-  row.append(btn);
-  return row;
 }
 
 function writeForm(day) {
@@ -213,9 +224,24 @@ function writeForm(day) {
   textarea.maxLength = 1500;
   textarea.placeholder = '写一条祝福，可以写多条……';
   textarea.setAttribute('aria-label', `${dayLabel(day)} 的祝福`);
+  const warn = el('p', 'hint', '');
+  warn.hidden = true;
+  const pubLabel = el('label', 'chip');
+  const pub = document.createElement('input');
+  pub.type = 'checkbox';
+  pubLabel.append(pub, ' 到期后允许其他人看（阁主也同意时）');
+  const dateLabel = el('label', 'chip');
+  const datePub = document.createElement('input');
+  datePub.type = 'checkbox';
+  dateLabel.append(datePub, ' 揭晓前把日期告诉阁主（正文仍然看不到）');
   const send = el('button', 'btn btn--small', '🧧 送出祝福');
   send.type = 'submit';
-  form.append(textarea, send);
+  form.append(textarea, warn, pubLabel, dateLabel, send);
+  textarea.addEventListener('input', () => {
+    const hit = hasProfanity(textarea.value);
+    warn.hidden = !hit;
+    warn.textContent = hit ? '可能含有不适宜的词（自动检测，可能漏判或误判）' : '';
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const nickname = cleanNickname($('nickname').value);
@@ -230,14 +256,21 @@ function writeForm(day) {
       textarea.focus();
       return;
     }
+    if (hasProfanity(nickname) || hasProfanity(body)) {
+      showToast('内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试');
+      return;
+    }
     send.disabled = true;
     try {
-      const res = await rpc('room_add_wish', { p_room_key: roomKey, p_day: day, p_nickname: nickname, p_text: body });
+      const res = await rpc('room_add_wish', { p_room_key: roomKey, p_day: day, p_nickname: nickname, p_text: body, p_public: pub.checked, p_date_public: datePub.checked });
       writeStore(STORE_KEYS.nick, nickname);
       if (res?.id && res?.token) saveCred(res.id, res.token);
       textarea.value = '';
-      // 删除凭证只返回这一次：给用户一个可保存的私密链接 + 凭证。
-      showToast('祝福已送达，到期揭晓；删除凭证已存本机');
+      pub.checked = false;
+      datePub.checked = false;
+      warn.hidden = true;
+      // 私密凭证只返回这一次：它同时是「看自己的」和「删除」凭证，泄漏后别人也能删。
+      showToast('祝福已送达，到期揭晓；私密凭证已存本机');
       if (res?.id && res?.token) {
         $('delete-id').value = res.id;
         $('delete-token').value = res.token;
@@ -255,33 +288,36 @@ function writeForm(day) {
 
 function renderOwner(payload) {
   const panel = $('owner-panel');
-  panel.hidden = !payload.preview;
-  if (!payload.preview) return;
+  const ownerMode = Boolean(payload.owner);
+  panel.hidden = !ownerMode;
+  if (!ownerMode) return;
   $('owner-title').value = payload.title;
   const chips = $('owner-days');
   chips.replaceChildren();
-  for (const day of payload.days) {
+  for (const day of payload.days || []) {
     const label = el('label', 'chip');
     const cb = document.createElement('input');
     cb.type = 'checkbox';
-    cb.value = day.day;
+    cb.value = day;
     cb.checked = true;
-    cb.disabled = day.wish_count > 0 || Boolean(day.claimed_by);
-    label.append(cb, ` ${dayLabel(day.day)}${cb.disabled ? '（有内容）' : ''}`);
+    label.append(cb, ` ${dayLabel(day)}`);
     chips.append(label);
   }
-  $('owner-preview').textContent = payload.preview ? '👁 房主预览：封存中的内容也可见' : '';
+  $('owner-preview').textContent = '主人可管理房间并在揭晓后看到全部祝福；确认码只用于确认发送，不能预览未揭晓正文。';
+  const pub = $('owner-public');
+  if (pub) pub.checked = Boolean(payload.owner_public);
 }
 
 /* ---------- 数据加载 ---------- */
 async function loadRoom() {
   if (!roomKey) return;
   try {
-    const data = await rpc('room_read', { p_room_key: roomKey, p_owner_key: ownerSecret || null });
+    const tokens = Object.values(myCreds());
+    const data = await rpc('room_read', { p_room_key: roomKey, p_owner_key: ownerSecret || null, p_view_tokens: tokens.length ? tokens : null });
     const problems = checkRoomPayload(data);
     if (problems.length) throw new Error(problems.join('；'));
     $('room-title').textContent = data.title;
-    document.title = `${data.title} · 春节共享房间`;
+    document.title = `${data.title} · 红包储藏阁`;
     renderDays(data);
     renderOwner(data);
     $('share-panel').hidden = false;
@@ -289,8 +325,8 @@ async function loadRoom() {
     $('owner-link').value = ownerKey ? roomLink(roomKey, location.href, { owner: true, title: data.title }) : '';
     $('owner-link-row').hidden = !ownerKey;
     $('copy-owner-link').hidden = !ownerKey;
-    $('recover-panel').hidden = data.preview;
-    $('join-owner-hint').hidden = !data.preview;
+    $('recover-panel').hidden = data.owner;
+    $('join-owner-hint').hidden = !data.owner;
     $('join-panel').hidden = false;
     $('room-view').hidden = false;
     $('create-panel').hidden = true;
@@ -319,7 +355,7 @@ if (!route) {
     event.preventDefault();
     const title = $('room-name').value.trim().slice(0, MAX_TITLE);
     const days = [...daysBox.querySelectorAll('input:checked')].map((i) => i.value).sort();
-    if (!title) return showToast('给房间起个名字');
+    if (!title) return showToast('给储藏阁起个名字');
     if (days.length < 1 || days.length > MAX_DAYS) return showToast(`选 1–${MAX_DAYS} 个日期`);
     const btn = $('create-btn');
     btn.disabled = true;
@@ -341,11 +377,11 @@ if (!route) {
   });
 }
 
-/* ---------- 分享与房主操作 ---------- */
-$('copy-room-link')?.addEventListener('click', () => copy($('share-link').value, '房间链接已复制'));
-$('copy-owner-link')?.addEventListener('click', () => copy($('owner-link').value, '房主链接已复制，别分享给别人'));
-$('copy-created-room')?.addEventListener('click', () => copy($('created-room-link').value, '房间链接已复制'));
-$('copy-created-owner')?.addEventListener('click', () => copy($('created-owner-link').value, '房主链接已复制，自己收好'));
+/* ---------- 分享与阁主操作 ---------- */
+$('copy-room-link')?.addEventListener('click', () => copy($('share-link').value, '储藏阁链接已复制'));
+$('copy-owner-link')?.addEventListener('click', () => copy($('owner-link').value, '阁主链接已复制，别分享给别人'));
+$('copy-created-room')?.addEventListener('click', () => copy($('created-room-link').value, '储藏阁链接已复制'));
+$('copy-created-owner')?.addEventListener('click', () => copy($('created-owner-link').value, '阁主链接已复制，自己收好'));
 $('copy-created-recovery')?.addEventListener('click', () => copy($('created-recovery').value, '恢复码已复制，自己收好'));
 $('go-room')?.addEventListener('click', () => { location.href = $('created-room-link').value; });
 
@@ -353,14 +389,14 @@ $('go-room')?.addEventListener('click', () => { location.href = $('created-room-
 $('recover-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const phrase = normalizeRecovery($('recover-input').value);
-  if (!phrase) return showToast('先输入主人恢复码');
+  if (!phrase) return showToast('先输入阁主恢复码');
   const btn = event.target.querySelector('button[type="submit"]');
   btn.disabled = true;
   try {
     await rpc('room_owner_recover', { p_room_key: roomKey, p_recovery: phrase });
     ownerSecret = phrase;
     $('recover-input').value = '';
-    showToast('已解锁主人视图');
+    showToast('已解锁阁主视图');
     await loadRoom();
   } catch (e) {
     showToast(errorText(e.code || e.message));
@@ -393,7 +429,7 @@ $('owner-save')?.addEventListener('click', async () => {
   if (!ownerSecret) return;
   const title = $('owner-title').value.trim().slice(0, MAX_TITLE);
   const days = [...$('owner-days').querySelectorAll('input:checked')].map((i) => i.value).sort();
-  if (!title) return showToast('房间名不能为空');
+  if (!title) return showToast('储藏阁名不能为空');
   if (!days.length) return showToast('至少留一天');
   try {
     await rpc('room_owner_update', { p_room_key: roomKey, p_owner_key: ownerSecret, p_title: title, p_days: days });
@@ -405,15 +441,30 @@ $('owner-save')?.addEventListener('click', async () => {
 });
 
 $('owner-delete')?.addEventListener('click', async () => {
-  if (!ownerSecret || !confirm('删除整个房间？所有祝福都会一起删除，不能恢复。')) return;
+  if (!ownerSecret || !confirm('删除整个储藏阁？所有祝福红包都会一起删除，不能恢复。')) return;
   try {
     await rpc('room_owner_delete', { p_room_key: roomKey, p_owner_key: ownerSecret });
     const owners = readStore(STORE_KEYS.owner, {});
     delete owners[roomKey];
     writeStore(STORE_KEYS.owner, owners);
-    showToast('房间已删除');
+    showToast('储藏阁已删除');
     setTimeout(() => { location.href = 'index.html'; }, 900);
   } catch (e) {
+    showToast(errorText(e.code || e.message));
+  }
+});
+
+$('owner-public')?.addEventListener('change', async (event) => {
+  if (!ownerSecret) return;
+  const box = event.target;
+  box.disabled = true;
+  try {
+    await rpc('room_owner_set_public', { p_room_key: roomKey, p_owner_key: ownerSecret, p_public: box.checked });
+    showToast(box.checked ? '已允许：其他访客可看双方都公开的祝福' : '已关闭：其他访客看不到任何正文');
+    await loadRoom();
+  } catch (e) {
+    box.checked = !box.checked;
+    box.disabled = false;
     showToast(errorText(e.code || e.message));
   }
 });

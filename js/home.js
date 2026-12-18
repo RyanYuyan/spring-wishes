@@ -1,6 +1,6 @@
 /**
  * 春节寄语 · 首页
- * 做什么：渲染九只福袋与倒计时、主题选择；校验并生成分享链接；显示共享房间配置状态。
+ * 做什么：渲染九只福袋与倒计时、主题选择；校验并生成分享链接；显示红包储藏阁配置状态。
  * 怎么用：index.html 自动加载，无需参数。
  */
 
@@ -130,10 +130,10 @@ $('wish-form').addEventListener('submit', (event) => {
 });
 $('wish-form').addEventListener('reset', () => setTimeout(updateCounter));
 
-/* ---------- 共享房间入口状态：未配置就说未配置，不把本机功能说成云端 ---------- */
+/* ---------- 红包储藏阁入口状态：未配置就说未配置，不把本机功能说成云端 ---------- */
 const sharedStatus = $('shared-status');
 sharedStatus.textContent = config.error === 'missing'
-  ? '共享房间未配置：需要先填 Supabase 地址与 anon key（见 README）。单条红包链接不受影响。'
+  ? '红包储藏阁未配置：需要先填 Supabase 地址与 anon key（见 README）。单条红包链接不受影响。'
   : config.error
-    ? '共享房间配置有误：检查 Supabase 地址与 anon key。单条红包链接不受影响。'
-    : '共享房间已配置：多人一个链接，跨设备同步，到期一起揭晓。';
+    ? '红包储藏阁配置有误：检查 Supabase 地址与 anon key。单条红包链接不受影响。'
+    : '红包储藏阁已配置：多人一个链接，跨设备同步，到期一起揭晓。';

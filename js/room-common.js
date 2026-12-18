@@ -1,6 +1,6 @@
 /**
- * 春节寄语 · 共享房间纯逻辑
- * 做什么：房间配置读取、URL/本地存储、昵称与祝福校验、提示文案、payload 形状检查。
+ * 春节寄语 · 红包储藏阁纯逻辑
+ * 做什么：储藏阁配置读取、URL/本地存储、昵称与祝福校验、提示文案、payload 形状检查。
  * 怎么用：room.html 通过 js/room.js 引入；Node 可直接 import（无 DOM 依赖，localStorage 需自备）。
  */
 
@@ -16,7 +16,7 @@ export const SUPABASE_ANON_KEY = globalThis.SPRING_WISHES_SUPABASE?.anonKey || '
 const ANON_KEY_SHAPE = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
 export const STORE_KEYS = {
-  owner: 'spring-wishes.room.owner.v1', // 房主 key（本机）
+  owner: 'spring-wishes.room.owner.v1', // 阁主 key（本机）
   nick: 'spring-wishes.room.nick.v1',   // 参与者昵称（本机）
   mine: 'spring-wishes.room.mine.v1',   // 我的认领 { roomKey: { day: clientKey } }
   creds: 'spring-wishes.room.creds.v1', // 我的删除凭证 { roomKey: { wishId: token } }
@@ -57,14 +57,14 @@ export function roomConfig(search = '') {
   return { url, anonKey, error: '' };
 }
 
-/** 房间链接：#r=<roomKey>&t=<标题>（&o=1 表示房主视图）。标题只是提示，以服务器为准。 */
+/** 储藏阁链接：#r=<roomKey>&t=<标题>（&o=1 表示阁主视图）。标题只是提示，以服务器为准。 */
 export function roomLink(roomKey, base = location.href, { owner = false, title = '' } = {}) {
   const url = new URL('room.html', base);
   url.hash = new URLSearchParams({ r: roomKey, ...(title ? { t: title } : {}), ...(owner ? { o: '1' } : {}) }).toString();
   return url.toString();
 }
 
-/** 解析 #r=...&o=1；房间 key 必须是 32 位十六进制。 */
+/** 解析 #r=...&o=1；储藏阁 key 必须是 32 位十六进制。 */
 export function parseRoomHash(hash = '') {
   const q = new URLSearchParams(String(hash).replace(/^#/, ''));
   const roomKey = (q.get('r') || '').toLowerCase();
@@ -102,27 +102,27 @@ export function cleanBody(value) {
 /** 服务器错误码 → 中文提示。 */
 export function errorText(code) {
   const map = {
-    room_not_found: '房间不存在或已过期，检查链接是否完整。',
-    invalid_key: '房间链接格式不对。',
-    owner_denied: '主人凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的房间的链接。',
+    room_not_found: '储藏阁不存在或已过期，检查链接是否完整。',
+    invalid_key: '储藏阁链接格式不对。',
+    owner_denied: '阁主凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的储藏阁链接。',
     invalid_token: '删除凭证格式不对，请粘贴完整的凭证。',
     delete_denied: '删除凭证不对，或这条祝福已经被删了。',
-    day_not_in_room: '这个日期不在房间里。',
+    missing_day: '先选一个日期。',
     day_passed: '这一天已经过去了，不能再写。',
     day_full: '这一天已经写满 15 条了，换一天吧。',
-    room_full: '这个房间已经写满 120 条了。',
+    room_full: '这个储藏阁已经写满 120 条了。',
     rate_limited: '操作太频繁了，等一分钟再试。',
     missing_nickname: '先填一个昵称。',
     nickname_too_long: `昵称最多 ${MAX_NAME} 个字。`,
     missing_text: '祝福不能为空。',
     text_too_long: `祝福最多 ${MAX_TEXT} 个字。`,
-    missing_title: '给房间起个名字。',
-    title_too_long: `房间名最多 ${MAX_TITLE} 个字。`,
+    missing_title: '给储藏阁起个名字。',
+    title_too_long: `储藏阁名最多 ${MAX_TITLE} 个字。`,
     invalid_days: `选 1–${MAX_DAYS} 个日期。`,
     day_out_of_range: '日期范围不对。',
     days_span_too_wide: '日期跨度最多 31 天。',
-    days_in_use: '选的日期里已经有祝福或认领，不能删。',
-    missing_client_key: '认领信息缺失，刷新页面再试。',
+    days_in_use: '选的日期里已经有红包，不能删。',
+        content_blocked: '内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试。',
     failed_to_fetch: '连不上服务器：检查网络，或 Supabase 项目是否已暂停。',
   };
   const key = String(code || '').trim();
@@ -133,34 +133,51 @@ export function errorText(code) {
 export function rpcErrorCode(error) {
   const message = String(error?.message || error || '');
   const known = [
-    'room_not_found', 'invalid_key', 'owner_denied', 'invalid_token', 'delete_denied', 'day_not_in_room', 'day_passed', 'day_full',
+    'room_not_found', 'invalid_key', 'owner_denied', 'invalid_token', 'delete_denied', 'missing_day', 'day_passed', 'day_full',
     'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text',
     'text_too_long', 'missing_title', 'title_too_long', 'invalid_days', 'day_out_of_range',
-    'days_span_too_wide', 'days_in_use', 'missing_client_key', 'failed_to_fetch',
+    'days_span_too_wide', 'days_in_use', 'content_blocked', 'failed_to_fetch',
   ];
   return known.find((k) => message.includes(k)) || message.slice(0, 80);
 }
 
 /**
- * 检查 room_read 的返回形状；封存日期带正文就是服务器泄露，直接报错。
- * 到期与否一律以服务器返回的 unlocked 为准，不看本机时间。
+ * 检查 room_read 的返回形状；未揭晓的红包整条不应出现在 wishes 里。
+ * 到期与否一律以服务器返回为准，不看本机时间。
  */
 export function checkRoomPayload(data) {
   const problems = [];
   if (!data || typeof data !== 'object') return ['payload 不是对象'];
   if (typeof data.title !== 'string' || !data.title) problems.push('title 缺失');
-  if (!Array.isArray(data.days) || !data.days.length) problems.push('days 为空');
-  for (const d of data.days || []) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d?.day || '')) problems.push(`日期格式错误：${d?.day}`);
-    if (typeof d?.unlocked !== 'boolean') problems.push(`${d?.day} 缺少 unlocked`);
-    if (!Number.isInteger(d?.wish_count)) problems.push(`${d?.day} 缺少 wish_count`);
-    if (!Array.isArray(d?.wishes) && d?.wishes !== null) problems.push(`${d?.day} wishes 类型错误`);
-    if (!d.unlocked && Array.isArray(d.wishes) && d.wishes.length) problems.push(`${d.day} 封存却返回了正文`);
-    for (const w of Array.isArray(d.wishes) ? d.wishes : []) {
-      if (typeof w?.text !== 'string' || !w.text) problems.push(`${d.day} 祝福正文缺失`);
-    }
+  if (data.owner !== undefined && typeof data.owner !== 'boolean') problems.push('owner 类型错误');
+  if (!Array.isArray(data.days)) problems.push('days 类型错误');
+  if (!Array.isArray(data.wishes)) problems.push('wishes 类型错误');
+  for (const w of Array.isArray(data.wishes) ? data.wishes : []) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(w?.day || '')) problems.push(`日期格式错误：${w?.day}`);
+    if (typeof w?.text !== 'string' || !w.text) problems.push(`${w?.day} 祝福正文缺失`);
+    if (typeof w?.writer_public !== 'boolean') problems.push(`${w?.day} 缺少 writer_public`);
+    if (typeof w?.mine !== 'boolean') problems.push(`${w?.day} 缺少 mine`);
+  }
+  for (const s of Array.isArray(data.sealed) ? data.sealed : []) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s?.day || '')) problems.push(`封存条目日期格式错误：${s?.day}`);
+    if ('text' in (s || {})) problems.push(`${s?.day} 未揭晓条目泄漏了正文`);
   }
   return problems;
+}
+
+/**
+ * 脏话检测（前端即时提示，服务端仍是权威）：小写 → leetspeak 还原 → 去掉非字母数字，
+ * 再匹配词表。与数据库 room.profanity_hit 保持同一套规则。
+ * ponytail: 启发式，必然漏判/误判；词表是唯一扩展点。
+ */
+const PROFANITY_WORDS = /(fuck|shit|bitch|cunt|pussy|asshole|bastard|slut|whore|nigger|faggot|retard|tmd|nmsl|cnm|nmb|傻逼|煞笔|沙比|操你妈|草泥马|你妈的|妈的|卧槽|尼玛|贱人|婊子|鸡巴)/;
+const LEET_MAP = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
+export function hasProfanity(text) {
+  const flat = String(text ?? '')
+    .toLowerCase()
+    .replace(/[013457@$!]/g, (c) => LEET_MAP[c])
+    .replace(/[^\p{L}\p{N}]/gu, '');
+  return PROFANITY_WORDS.test(flat);
 }
 
 /** 日期 → 「2月5日 · 除夕」。 */

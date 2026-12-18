@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>春节共享房间 · 多人一起写，到期一起看</title>
-  <meta name="description" content="一个链接，多人认领春节的每一天、写下祝福，跨设备同步，到期才揭晓。">
+  <title>红包储藏阁 · 多人一起写，到期一起看</title>
+  <meta name="description" content="一个链接，多人写祝福红包，跨设备同步，到期才揭晓。">
   <meta name="theme-color" content="#7a0d12">
   <meta name="robots" content="noindex">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧧</text></svg>">
@@ -16,23 +16,23 @@
   <main id="main" class="wrap">
     <header class="hero">
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
-      <p class="kicker">新春 · 共享房间</p>
-      <h1 id="room-title">春节共享房间</h1>
-      <p class="lede">一个链接发给所有人：认领日子、写祝福，到期前只看到「祝福已封存」，到期一起揭晓。</p>
+      <p class="kicker">新春 · 红包储藏阁</p>
+      <h1 id="room-title">红包储藏阁</h1>
+      <p class="lede">一个链接发给所有人：写祝福红包，到期前只看到「红包已封存」，到期一起揭晓。</p>
       <p><a href="index.html">← 回首页（单条红包）</a></p>
     </header>
 
     <div id="config-error" class="panel config-error" role="alert" hidden>
       这个页面还没配置 Supabase：在 <code>js/room-config.js</code> 里填上项目地址和 anon key，或按
-      <code>README.md</code>「共享房间」一节部署。静态模式（index.html）不受影响，可以继续用。
+      <code>README.md</code>「红包储藏阁」一节部署。静态模式（index.html）不受影响，可以继续用。
     </div>
 
-    <!-- 创建房间 -->
+    <!-- 创建储藏阁 -->
     <section id="create-panel" class="panel" aria-labelledby="create-title" hidden>
-      <h2 id="create-title">开一个共享房间</h2>
+      <h2 id="create-title">开一个红包储藏阁</h2>
       <form id="create-form" novalidate>
         <div class="field">
-          <label for="room-name">房间名</label>
+          <label for="room-name">储藏阁名</label>
           <input id="room-name" type="text" maxlength="30" autocomplete="off" placeholder="我家的春晚祝福" required>
         </div>
         <fieldset class="day-picker-field">
@@ -40,121 +40,122 @@
           <div id="day-picker" class="chips"></div>
         </fieldset>
         <div class="fieldset-row">
-          <button id="create-btn" class="btn" type="submit">🏮 创建房间，生成链接</button>
+          <button id="create-btn" class="btn" type="submit">🏮 创建储藏阁，生成链接</button>
         </div>
       </form>
     </section>
 
     <!-- 创建成功 -->
     <section id="created-panel" class="panel" aria-labelledby="created-title" hidden>
-      <h2 id="created-title">房间建好了</h2>
+      <h2 id="created-title">储藏阁建好了</h2>
       <div class="field">
         <label for="created-room-link">分享链接（发给所有人）</label>
         <input id="created-room-link" type="text" readonly>
       </div>
       <div class="fieldset-row">
         <button id="copy-created-room" class="btn btn--small" type="button">🔗 复制分享链接</button>
-        <button id="go-room" class="btn btn--small btn--ghost" type="button">进入房间</button>
+        <button id="go-room" class="btn btn--small btn--ghost" type="button">进入储藏阁</button>
       </div>
       <div class="field owner-only">
-        <label for="created-owner-link">房主链接（只给自己，能预览和删除）</label>
+        <label for="created-owner-link">阁主链接（只给自己，能管理储藏阁和删除）</label>
         <input id="created-owner-link" type="text" readonly>
       </div>
       <div class="fieldset-row owner-only">
-        <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制房主链接</button>
+        <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制阁主链接</button>
       </div>
       <div class="field recovery-box">
-        <label for="created-recovery">主人恢复码（跨设备找回，只显示这一次）</label>
+        <label for="created-recovery">阁主恢复码（跨设备找回，只显示这一次）</label>
         <input id="created-recovery" type="text" readonly>
         <div class="fieldset-row">
           <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">🗝 复制恢复码</button>
         </div>
-        <p class="hint">换设备或清缓存后，用这串恢复码（如 snowy-bell-42）解锁主人视图。请自己抄好，丢了就找不回。分享链接里没有它。</p>
+        <p class="hint">换设备或清缓存后，用这串恢复码（如 snowy-bell-42）解锁阁主视图。请自己抄好，丢了就找不回。分享链接里没有它。</p>
       </div>
     </section>
 
-    <!-- 房间视图 -->
+    <!-- 储藏阁视图 -->
     <div id="room-view" hidden>
       <section id="share-panel" class="panel" aria-labelledby="share-title" hidden>
-        <h2 id="share-title">分享这个房间</h2>
+        <h2 id="share-title">分享这个储藏阁</h2>
         <div class="field">
-          <label for="share-link">房间链接</label>
+          <label for="share-link">储藏阁链接</label>
           <input id="share-link" type="text" readonly>
         </div>
         <div class="fieldset-row">
           <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
         </div>
         <div id="owner-link-row" class="field owner-only" hidden>
-          <label for="owner-link">房主链接（预览 / 删除，别分享）</label>
+          <label for="owner-link">阁主链接（管理 / 删除，别分享）</label>
           <input id="owner-link" type="text" readonly>
         </div>
         <div class="fieldset-row">
-          <button id="copy-owner-link" class="btn btn--small btn--ghost" type="button" hidden>🔑 复制房主链接</button>
+          <button id="copy-owner-link" class="btn btn--small btn--ghost" type="button" hidden>🔑 复制阁主链接</button>
         </div>
       </section>
 
       <section id="recover-panel" class="panel" aria-labelledby="recover-title">
-        <h2 id="recover-title">我是主人</h2>
-        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建房间时拿到的主人恢复码（如 snowy-bell-42）解锁预览和删除，不用设备指纹。</p>
+        <h2 id="recover-title">我是阁主</h2>
+        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建储藏阁时拿到的阁主恢复码（如 snowy-bell-42）解锁管理和删除，不用设备指纹。阁主只在揭晓后能看全部正文；确认码只确认发送。</p>
         <form id="recover-form">
           <div class="field">
-            <label for="recover-input">主人恢复码</label>
+            <label for="recover-input">阁主恢复码</label>
             <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="snowy-bell-42">
           </div>
           <div class="fieldset-row">
-            <button class="btn btn--small" type="submit">🔓 解锁主人视图</button>
+            <button class="btn btn--small" type="submit">🔓 解锁阁主视图</button>
           </div>
         </form>
       </section>
 
       <section id="delete-panel" class="panel" aria-labelledby="delete-title">
-        <h2 id="delete-title">删除我的一条祝福</h2>
-        <p class="hint" style="margin-bottom:0.6rem">本机会自动记住你写过的祝福，可一键删除；换设备时粘贴当时保存的删除凭证也能删。</p>
+        <h2 id="delete-title">删除我的一个祝福红包</h2>
+        <p class="hint" style="margin-bottom:0.6rem">本机会自动记住你写过的红包，可一键删除；换设备时粘贴当时保存的私密凭证也能删（凭证同时用于看自己写的内容）。</p>
         <form id="delete-form">
           <div class="field">
-            <label for="delete-id">祝福编号</label>
+            <label for="delete-id">红包编号</label>
             <input id="delete-id" type="text" inputmode="numeric" autocomplete="off" placeholder="如 42">
           </div>
           <div class="field">
-            <label for="delete-token">删除凭证</label>
+            <label for="delete-token">私密凭证</label>
             <input id="delete-token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="32 位凭证，如 a1b2…">
           </div>
           <div class="fieldset-row">
-            <button class="btn btn--small btn--danger" type="submit">删除这条祝福</button>
+            <button class="btn btn--small btn--danger" type="submit">删除这个红包</button>
           </div>
         </form>
       </section>
 
       <section id="join-panel" class="panel" aria-labelledby="join-title" hidden>
         <h2 id="join-title">留下你的名字</h2>
-        <p id="join-owner-hint" class="hint" hidden>主人视图已解锁：封存内容也能预览，可以改标题/日期或删房间。</p>
+        <p id="join-owner-hint" class="hint" hidden>阁主视图已解锁：可以改标题/日期、设置是否公开或删除储藏阁。揭晓后阁主能看到全部正文；确认码只确认发送，不能预览未揭晓正文。</p>
         <div class="field">
           <label for="nickname">昵称</label>
           <input id="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="小周">
         </div>
-        <p class="hint">昵称会显示在认领和祝福上，最多 20 字。存在本机，下次自动填。</p>
+        <p class="hint">昵称会显示在祝福上，最多 20 字。存在本机，下次自动填。</p>
       </section>
 
       <section id="owner-panel" class="panel owner-only" aria-labelledby="owner-title-label" hidden>
-        <h2 id="owner-title-label">房主设置</h2>
+        <h2 id="owner-title-label">阁主设置</h2>
         <p id="owner-preview" class="hint"></p>
         <div class="field">
-          <label for="owner-title">房间名</label>
+          <label for="owner-title">储藏阁名</label>
           <input id="owner-title" type="text" maxlength="30">
         </div>
         <fieldset class="day-picker-field">
-          <legend>保留的日期（有祝福或认领的日期不能取消）</legend>
+          <legend>日期目录（历史兼容；日期属于每个红包）</legend>
           <div id="owner-days" class="chips"></div>
         </fieldset>
         <div class="fieldset-row">
           <button id="owner-save" class="btn btn--small" type="button">保存</button>
-          <button id="owner-delete" class="btn btn--small btn--danger" type="button">删除房间</button>
+          <button id="owner-delete" class="btn btn--small btn--danger" type="button">删除储藏阁</button>
         </div>
+        <label class="chip"><input id="owner-public" type="checkbox"> 到期后允许其他访客看公开的祝福（双方都同意才可见）</label>
       </section>
 
       <section aria-labelledby="days-title">
-        <h2 id="days-title" class="section-title">每一天</h2>
-        <p class="section-note">封存中的日期只显示条数；到期后自动显示所有人的祝福。一天可以写多条。</p>
+        <h2 id="days-title" class="section-title">红包与日期</h2>
+        <p class="section-note">未揭晓的红包不显示内容；到期后按身份显示。日期属于每个红包，一天可以写多个。</p>
         <ul id="days" class="days"></ul>
       </section>
     </div>
@@ -164,10 +165,13 @@
     <details class="help">
       <summary>常见问题与安全说明</summary>
       <ul>
-        <li>到期前，祝福正文不会出现在任何接口响应里，不是页面藏起来了。</li>
-        <li>房间链接里有随机的房间 key（128-bit 以上），别人猜不到房间；拿到链接的人都能加入。</li>
-        <li>主人恢复码和每条祝福的删除凭证都只存哈希；恢复码请自己保存，输错太多次会被限速。</li>
-        <li>祝福在传输中由 HTTPS 保护；房间 key 放在链接的 # 片段里，不会发给服务器。运营商、Supabase 等中介仍可能看到明文内容。</li>
+        <li>到期前，祝福正文不会出现在任何接口响应里（阁主也一样），不是页面藏起来了。</li>
+        <li>到期后：阁主能看到全部；写帖人凭自己的私密凭证能看到自己写的；其他访客只能看到「写帖人同意公开 且 阁主同意公开」的。任何一方改回不公开，其他人立刻看不到。</li>
+        <li>私密凭证同时用于查看自己写的内容和删除，请自己保存，泄漏后别人也能删。</li>
+        <li>中英文脏话只是自动检测（前后端都会查），可能漏判或误判，不是 100%。</li>
+        <li>储藏阁链接里有随机的 key（128-bit 以上），别人猜不到；拿到链接的人都能加入。</li>
+        <li>阁主恢复码和每个红包的私密凭证都只存哈希；恢复码请自己保存，输错太多次会被限速。</li>
+        <li>祝福在传输中由 HTTPS 保护；储藏阁 key 放在链接的 # 片段里，不会发给服务器。运营商、Supabase 等中介仍可能看到明文内容。</li>
         <li>请勿填写密码、身份证号等敏感信息；这是给家人朋友的惊喜，不是加密保险箱。</li>
         <li>免费的 Supabase 项目长期不活跃会被暂停，届时链接需要等项目恢复。</li>
       </ul>
