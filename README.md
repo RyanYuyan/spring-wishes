@@ -70,18 +70,20 @@ DEPLOY.md         部署与域名说明
 
 | 表（`room` schema） | 内容 |
 | --- | --- |
-| `rooms` | 房间：`key_hash` / `owner_hash`（只存 sha256）、标题、日期数组、过期时间 |
-| `wishes` | 祝福：房间、日期、昵称、正文 |
+| `rooms` | 房间：`key_hash` / `owner_hash` / `owner_recovery_hash`（只存 sha256）、标题、日期数组、过期时间 |
+| `wishes` | 祝福：房间、日期、昵称、正文、`delete_hash`（删除凭证的 sha256） |
 | `claims` | 认领：每个房间每天一人，`client_key` 保证别人不能覆盖 |
 | `rate` | 限流窗口（只存哈希过的 IP 前缀，一天后清理） |
 
-前端**不能直接 SELECT 任何表**，只能用 SQL RPC（`room_create` / `room_read` / `room_claim` / `room_add_wish` / `room_owner_update` / `room_owner_delete`）：
+前端**不能直接 SELECT 任何表**，只能用 SQL RPC（`room_create` / `room_read` / `room_claim` / `room_add_wish` / `room_delete_wish` / `room_owner_recover` / `room_owner_update` / `room_owner_delete`）：
 
-- `room_create(title, days)` → 一次返回 `room_key` 和 `owner_key`（均 128-bit 随机）。owner key 不落库明文，也没法找回。
-- `room_read(room_key, owner_key?)` → 一次查询返回全部日期：封存日期只有 `unlocked=false`、条数、认领人；**正文是 `null`**，到期（上海时间零点）后才返回。
-- `room_add_wish(room_key, day, nickname, text)` → 不需要先认领，一天可以写多条。
+- `room_create(title, days)` → 一次返回 `room_key`、`owner_key` 和 `recovery_phrase`（如 `snowy-bell-42`，均只显示一次）。owner key 与恢复短语都不落库明文，恢复短语只存 sha256。
+- `room_read(room_key, owner_key?)` → 一次查询返回全部日期：封存日期只有 `unlocked=false`、条数、认领人；**正文是 `null`**，到期（上海时间零点）后才返回。`owner_key` 参数也接受恢复短语，可预览封存内容。
+- `room_add_wish(room_key, day, nickname, text)` → 不需要先认领，一天可以写多条；返回 `id` 和一次性的 `token`（128-bit 删除凭证）。
+- `room_delete_wish(room_key, wish_id, token)` → 参与者凭删除凭证删除自己的祝福，不靠设备指纹；数据库只存 token 的 sha256。
 - `room_claim(room_key, day, nickname, client_key)` → 先到先得，别人抢不走。
-- `room_owner_update` / `room_owner_delete` → 需要 owner key；有内容的日期不能删。
+- `room_owner_recover(room_key, recovery)` → 用恢复短语解锁主人视图；失败计入限速（每 IP 10 次/10 分钟、每房间 30 次/小时）。
+- `room_owner_update` / `room_owner_delete` → 需要 owner key 或恢复短语；有内容的日期不能删。
 
 ### 安全边界（诚实版）
 
@@ -101,6 +103,12 @@ Supabase 免费层常见额度：数据库约 500MB、文件存储 1GB、出站�
 
 - `node scripts/self-check.mjs`：前端纯逻辑（payload 形状、配置校验、清洗、错误码）。
 - `supabase/tests/room.sql`：真实 PostgreSQL 上以 anon 身份跑 RPC、RLS、注入、限流、容量断言；文件头部有启动临时容器的完整命令。没有 Supabase 项目时这就是 L3 的替代；有真实项目后再用浏览器跑一遍真链路。
+
+### 主人恢复码与删除凭证（2026-12-18 用户决策）
+
+- 纯匿名：不用注册/邮箱登录；主人身份靠创建时一次性显示的恢复短语（`adjective-noun-number`，如 `snowy-bell-42`），数据库只存哈希，换设备输入即可解锁主人视图。
+- 参与者删除：写祝福时生成 128-bit 随机删除凭证，页面提示保存；本机自动记住可一键删除，换设备凭凭证仍可删。数据库只存 token 哈希，不使用任何设备指纹。
+- 旧数据兼容：已有的 `owner_hash`（旧房主 key）继续有效，旧房间的房主链接不受影响。
 
 ## 部署到 Vercel
 
