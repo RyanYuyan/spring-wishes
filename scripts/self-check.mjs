@@ -1,23 +1,15 @@
 /**
  * 春节寄语 · 纯逻辑自检
- * 做什么：验证链接编码/解码往返、损坏输入、封存揭晓状态、春节日期计算、寄语墙去重。
+ * 做什么：验证链接编码/解码往返、损坏输入、封存揭晓状态、春节日期计算、主题解析。
  * 怎么用：node scripts/self-check.mjs（不依赖测试框架，失败即非零退出）。
  */
 
 import assert from 'node:assert/strict';
 import {
-  addToWall, decodeWish, encodeWish, hasUnsafeMarkup, loadWall, nextSpringDate, normalizeTheme,
-  normalizeWish, parseWishHash, revealState, saveWall, springStatus, stripUnsafeMarkup, themeError,
-  themeKey, themeOf, themeOfWish, untilText, wallAction, wishFromInput, wishLink,
+  decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
+  normalizeWish, parseWishHash, revealState, springStatus, stripUnsafeMarkup, themeError,
+  themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink,
 } from '../js/common.js';
-
-// localStorage 的最小替身，只为在 Node 里跑通寄语墙逻辑
-const store = new Map();
-globalThis.localStorage = {
-  getItem: (k) => (store.has(k) ? store.get(k) : null),
-  setItem: (k, v) => store.set(k, String(v)),
-  removeItem: (k) => store.delete(k),
-};
 
 const wish = normalizeWish({
   to: '妈妈',
@@ -84,19 +76,6 @@ assert.equal([...over.text].length, 1500, '超长截断为 1500 字');
 assert.equal(over.text.endsWith('🧧'), false, '不会留下半个 emoji');
 assert.equal(over.text.at(-1), '春');
 
-// 寄语墙：追加、去重、移出
-saveWall([]);
-addToWall(wish);
-addToWall(wish); // 同一链接不重复
-assert.equal(loadWall().length, 1, '重复寄语只保留一条');
-addToWall(normalizeWish({ to: '朋友', text: '恭喜发财' }));
-assert.equal(loadWall().length, 2);
-assert.equal(loadWall()[0].to, '朋友', '最新收下的排最前');
-
-// 寄语墙卡片按钮文案：封存中 → 锁定文案；已到期/无封存 → 喜庆的开启文案
-assert.equal(wallAction(sealed).text, '🔒 红包封存中');
-assert.equal(wallAction(sealed, sealed.openAt + 1).text, '🧧 开启祝福');
-assert.equal(wallAction({ openAt: 0 }).text, '🧧 开启祝福');
 assert.equal(themeOf('cai').emoji + themeOf('cai').name, '🪙发财', '主题徽章 = emoji + 名称');
 assert.equal(themeOf('hack').name, '福气', '未知主题回退福气');
 
@@ -151,9 +130,16 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 // ---------- 共享房间纯逻辑 ----------
 {
   const {
-    checkRoomPayload, cleanBody, cleanNickname, dayEmoji, dayLabel, defaultDays, errorText,
-    parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, todayISO,
+    checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel, defaultDays, errorText,
+    normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, todayISO,
   } = await import('../js/room-common.js');
+
+  // 删除凭证与恢复码归一化（与数据库 room.recovery_norm 一致）
+  assert.equal(cleanToken('  A1B2' + 'C'.repeat(28) + ' '), 'a1b2' + 'c'.repeat(28), 'token 去空白转小写');
+  assert.equal(cleanToken('xyz'), '', 'token 形状不对');
+  assert.equal(normalizeRecovery('  Snowy_Bell--42 '), 'snowy-bell-42', '恢复码归一化');
+  assert.equal(errorText('delete_denied'), '删除凭证不对，或这条祝福已经被删了。');
+  assert.equal(rpcErrorCode({ message: 'invalid_token' }), 'invalid_token');
 
   const key = 'a'.repeat(32);
   assert.deepEqual(parseRoomHash(`#r=${key}&o=1&t=%E6%88%91%E5%AE%B6`), { roomKey: key, owner: true, title: '我家' });

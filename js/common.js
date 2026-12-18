@@ -1,11 +1,10 @@
 /**
  * 春节寄语 · 共享逻辑
- * 做什么：寄语链接的编码/解码、本地寄语墙存取、春节日期与主题配置、复制文本。
+ * 做什么：寄语链接的编码/解码、春节日期与主题配置、复制文本。
  * 怎么用：浏览器中以 <script type="module"> 引入；Node 中可直接 import（纯逻辑，无 DOM 依赖）。
- * 数据：所有寄语都编码在链接 #d=... 里，或存在 localStorage，不上传服务器。
+ * 数据：所有寄语都编码在链接 #d=... 里，不上传服务器。
  */
 
-export const WALL_KEY = 'spring-wishes.v1';
 export const MAX_TEXT = 1500;
 export const MAX_NAME = 20;
 export const MAX_THEME_NAME = 8;
@@ -247,41 +246,6 @@ export function wishLink(wish, base = location.href) {
   return url.toString();
 }
 
-export function loadWall() {
-  try {
-    const list = JSON.parse(localStorage.getItem(WALL_KEY));
-    return Array.isArray(list) ? list : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveWall(list) {
-  try {
-    localStorage.setItem(WALL_KEY, JSON.stringify(list.slice(0, 100)));
-    return true;
-  } catch {
-    return false; // 隐私模式或空间已满
-  }
-}
-
-/** 收进寄语墙（同一链接不会重复收藏），返回最新列表。 */
-export function addToWall(wish) {
-  const w = normalizeWish(wish);
-  if (!w) return loadWall();
-  const code = encodeWish(w);
-  const list = loadWall().filter((item) => item.code !== code);
-  list.unshift({ ...w, code, savedAt: Date.now() });
-  saveWall(list);
-  return list;
-}
-
-export function removeFromWall(code) {
-  const list = loadWall().filter((item) => item.code !== code);
-  saveWall(list);
-  return list;
-}
-
 /** 复制文本：优先 Clipboard API，失败时退回 execCommand。 */
 export async function copyText(text) {
   try {
@@ -324,11 +288,4 @@ export function themeOfWish(wish) {
 /** 给 [data-theme] 用的主题 key。 */
 export function themeKey(wish) {
   return wish?.theme === 'custom' ? 'custom' : THEMES[wish?.theme] ? wish.theme : 'fu';
-}
-
-/** 寄语墙卡片上「打开」按钮的文案与提示；封存中的红包先给封存日期。 */
-export function wallAction(wish, now = Date.now()) {
-  return wish?.openAt && wish.openAt > now
-    ? { text: '🔒 红包封存中', title: '祝福还没到日子，先看看封存日期' }
-    : { text: '🧧 开启祝福', title: '打开红包，再看一眼这份祝福' };
 }

@@ -4,9 +4,7 @@
  * 怎么用：card.html 自动加载；不传参数时显示“红包里是空的”。
  */
 
-import {
-  addToWall, copyText, formatDate, parseWishHash, revealState, themeOfWish, untilText,
-} from './common.js';
+import { copyText, formatDate, parseWishHash, revealState, themeOfWish, untilText } from './common.js';
 import { bindEnvelope, fillEnvelope, startFireworks } from './envelope.js';
 
 const wish = parseWishHash(location.hash);
@@ -54,10 +52,6 @@ if (!wish) {
   }
 
   const theme = themeOfWish(wish);
-  document.getElementById('save-wall').addEventListener('click', () => {
-    addToWall(wish);
-    showToast('已收进我的墙');
-  });
   document.getElementById('copy-link').addEventListener('click', async () => {
     showToast((await copyText(location.href)) ? '链接已复制' : '复制失败，请手动复制地址栏');
   });
