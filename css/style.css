@@ -319,37 +319,50 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .theme-picker input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .theme-picker label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
 .theme-picker label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-/* 自定义主题：标题区 + 输入区同一个外框卡片，内部分隔线；label 和 input 不再各自带框 */
+/* 自定义主题：整组只有一条外边界；内部一行「小 emoji + 自定义」标签和输入框，
+   label 只轻微着色、不带边框，input 也不带自己的框；聚焦时只高亮外框。 */
 .theme-custom {
   flex: 1 1 100%;
   margin: 0.35rem 0 0;
+  display: flex;
+  align-items: center;
   gap: 0;
+  padding: 0;
   border: 1.5px solid #e3c9a8;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fffdf8;
   overflow: hidden;
 }
 .theme-custom label {
-  display: block;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
   min-height: 0;
-  padding: 0.5rem 0.85rem;
-  border: 0;
-  border-bottom: 1px solid #e3c9a8;
-  border-radius: 0;
-  background: rgba(242, 193, 78, 0.12);
-  cursor: text;
-  font-size: 0.92rem;
-}
-.theme-custom input[type="text"] {
+  padding: 0.55rem 0 0.55rem 0.85rem;
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: 0.7rem 0.85rem;
+  color: #a0522d;
+  font-weight: 600;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  cursor: text;
 }
-.theme-custom input[type="text"]:focus-visible {
-  outline: 3px solid var(--red-soft);
-  outline-offset: -3px;
+.theme-custom input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0.7rem 0.85rem 0.7rem 0.4rem;
 }
+.theme-custom:focus-within {
+  border-color: var(--red-soft);
+  box-shadow: 0 0 0 3px rgba(212, 54, 47, 0.18);
+}
+.theme-custom input[type="text"]:focus-visible { outline: none; }
 
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }
@@ -365,6 +378,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
 @media (min-width: 640px) { .wall { grid-template-columns: 1fr 1fr; } }
 
 .wall-item {
+  min-width: 0;
   background: rgba(255, 246, 230, 0.95);
   color: var(--ink);
   border-radius: 14px;
@@ -432,7 +446,18 @@ textarea { min-height: 6.5rem; resize: vertical; }
   white-space: nowrap;
 }
 .wall-item .w-links a { background: var(--red); color: #fff6e6; border-color: var(--red); }
-.empty { color: rgba(255, 246, 230, 0.7); font-size: 0.92rem; }
+/* 空状态说明：占满整行（桌面双列时也跨列），不被挤进窄列；无横向溢出。 */
+.empty {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  color: rgba(255, 246, 230, 0.7);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 
 /* ---------- 寄语卡片页 ---------- */
 .stage {

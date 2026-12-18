@@ -65,7 +65,7 @@ const customField = document.createElement('div');
 customField.className = 'field theme-custom';
 customField.innerHTML = `
   <label for="theme-custom">🎨 自定义</label>
-  <input id="theme-custom" type="text" autocomplete="off" enterkeyhint="done" placeholder="支持emoji和最多8个字<例如：🎂 生日、🌕 团圆夜>">`;
+  <input id="theme-custom" type="text" autocomplete="off" enterkeyhint="done" placeholder="🎂 生日快乐、🌕 团圆夜">`;
 picker.append(customField);
 // 一碰自定义输入框就取消预设单选，避免“选了自定义又用了预设”的歧义。
 $('theme-custom').addEventListener('focus', () => picker.querySelectorAll('input[name="theme"]').forEach((el) => { el.checked = false; }));
