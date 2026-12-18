@@ -319,44 +319,37 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .theme-picker input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .theme-picker label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
 .theme-picker label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-/* 自定义主题：整组只有一条外边界；内部一行「小 emoji + 自定义」标签和输入框，
-   label 只轻微着色、不带边框，input 也不带自己的框；聚焦时只高亮外框。 */
+/* 自定义主题：整组只有一个柔和圆角异形外框，输入框是主视觉。
+   label 只是一行小字，不带边框；input 也不带自己的框；聚焦时只高亮外框。 */
 .theme-custom {
   flex: 1 1 100%;
   margin: 0.35rem 0 0;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  padding: 0;
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 0.15rem;
+  padding: 0.55rem 0.9rem 0.4rem;
   border: 1.5px solid #e3c9a8;
-  border-radius: 16px;
+  border-radius: 22px 22px 22px 8px / 22px 8px 22px 22px;
   background: #fffdf8;
-  overflow: hidden;
 }
 .theme-custom label {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
   min-height: 0;
-  padding: 0.55rem 0 0.55rem 0.85rem;
+  padding: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   color: #a0522d;
   font-weight: 600;
-  font-size: 0.86rem;
-  white-space: nowrap;
+  font-size: 0.8rem;
   cursor: text;
 }
 .theme-custom input[type="text"] {
-  flex: 1 1 auto;
   min-width: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  padding: 0.7rem 0.85rem 0.7rem 0.4rem;
+  padding: 0 0 0.25rem;
+  font-size: 1.02rem;
 }
 .theme-custom:focus-within {
   border-color: var(--red-soft);
@@ -371,93 +364,6 @@ textarea { min-height: 6.5rem; resize: vertical; }
 
 .fieldset-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 .fieldset-row .btn { flex: 1 1 auto; }
-.import-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-/* ---------- 寄语墙 ---------- */
-.wall { display: grid; gap: 0.7rem; margin-top: 1rem; }
-@media (min-width: 640px) { .wall { grid-template-columns: 1fr 1fr; } }
-
-.wall-item {
-  min-width: 0;
-  background: rgba(255, 246, 230, 0.95);
-  color: var(--ink);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
-  border-left: 6px solid var(--red);
-  display: grid;
-  gap: 0.35rem;
-}
-.wall-item .w-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
-.wall-item .w-who { display: flex; align-items: center; gap: 0.4rem; min-width: 0; flex-wrap: nowrap; }
-.wall-item .w-to {
-  font-family: var(--serif);
-  font-weight: 700;
-  color: var(--red-deep);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.wall-item .w-from { font-size: 0.78rem; color: #8a6a5a; white-space: nowrap; text-align: right; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; }
-.wall-item .w-text {
-  font-size: 0.92rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.wall-item .w-meta { font-size: 0.78rem; color: #8a6a5a; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-.wall-item .w-meta:empty, .wall-item .w-date:empty { display: none; }
-.wall-item .theme-badge {
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  white-space: nowrap;
-  gap: 0.25rem;
-  padding: 0.12rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #fff6e6;
-  background: var(--red);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-}
-.wall-item .theme-badge[data-theme="chun"] { background: #c2462f; }
-.wall-item .theme-badge[data-theme="yuan"] { background: #a3221c; }
-.wall-item .theme-badge[data-theme="ping"] { background: #c76a12; }
-.wall-item .theme-badge[data-theme="cai"] { background: #9c6b0a; }
-.wall-item .w-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
-.wall-item .w-links a, .wall-item .w-links button {
-  /* 固定尺寸：两列等宽，无论文案长短，两个按钮一样大 */
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  height: 2.75rem;
-  padding: 0 0.5rem;
-  overflow: hidden;
-  font-size: 0.8rem;
-  border-radius: 999px;
-  border: 1px solid #e3c9a8;
-  background: #fffdf8;
-  color: var(--red-deep);
-  text-decoration: none;
-  cursor: pointer;
-  font-family: inherit;
-  white-space: nowrap;
-}
-.wall-item .w-links a { background: var(--red); color: #fff6e6; border-color: var(--red); }
-/* 空状态说明：占满整行（桌面双列时也跨列），不被挤进窄列；无横向溢出。 */
-.empty {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  margin: 0;
-  color: rgba(255, 246, 230, 0.7);
-  font-size: 0.92rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
 
 /* ---------- 寄语卡片页 ---------- */
 .stage {
@@ -724,8 +630,11 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .sealed-count { font-weight: 400; font-size: 0.82rem; }
 
 .wishes { display: grid; gap: 0.5rem; }
-.wish { background: #fffaf0; border: 1px solid rgba(179, 20, 27, 0.25); border-radius: 10px; padding: 0.6rem 0.8rem; }
+.wish { background: #fffaf0; border: 1px solid rgba(179, 20, 27, 0.25); border-radius: 10px; padding: 0.6rem 0.8rem; display: grid; gap: 0.3rem; }
+.wish-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .wish-who { font-size: 0.8rem; font-weight: 700; color: var(--red-deep); }
+.wish-no { font-size: 0.72rem; color: #8a6a5a; flex: none; }
+.wish .btn { justify-self: start; }
 .wish-text { margin: 0.2rem 0 0; white-space: pre-wrap; word-break: break-word; font-size: 0.95rem; line-height: 1.75; }
 
 .write-form { display: grid; gap: 0.45rem; }
@@ -734,5 +643,7 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .claim-row .btn { flex: 1 1 auto; }
 
 .btn--danger { --bg: #7a0d12; --fg: #fff4d6; }
+.recovery-box { border: 1px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.8rem; margin-top: 0.9rem; }
+.recovery-box input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
 .owner-only { border: 1px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.8rem; margin-top: 0.9rem; }
 .panel.owner-only { border-style: dashed; }

@@ -1,18 +1,15 @@
 /**
  * 春节寄语 · 首页
- * 做什么：渲染九只福袋与倒计时、主题选择；校验并生成分享链接；管理本地寄语墙与导入。
+ * 做什么：渲染九只福袋与倒计时、主题选择；校验并生成分享链接；显示共享房间配置状态。
  * 怎么用：index.html 自动加载，无需参数。
  */
 
-import {
-  SPRING_DAYS, THEMES, addToWall, copyText, formatDate, hasUnsafeMarkup, loadWall, nextSpringDate,
-  normalizeTheme, normalizeWish, parseWishHash, removeFromWall, springStatus, stripUnsafeMarkup,
-  themeKey, themeOfWish, themeError, wallAction, wishFromInput, wishLink,
-} from './common.js';
+import { SPRING_DAYS, THEMES, hasUnsafeMarkup, nextSpringDate, normalizeTheme, normalizeWish, springStatus, themeError, wishLink } from './common.js';
+import { roomConfig } from './room-common.js';
 
 const $ = (id) => document.getElementById(id);
-const toast = $('toast');
 const status = springStatus();
+const config = roomConfig(location.search);
 
 /* ---------- 倒计时 ---------- */
 if (status.days === 0 || status.inSpring) {
@@ -133,100 +130,10 @@ $('wish-form').addEventListener('submit', (event) => {
 });
 $('wish-form').addEventListener('reset', () => setTimeout(updateCounter));
 
-/* ---------- 寄语墙 ---------- */
-const wallList = $('wall-list');
-function renderWall() {
-  const list = loadWall();
-  wallList.replaceChildren();
-  if (!list.length) {
-    const p = document.createElement('p');
-    p.className = 'empty';
-    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「🧱 保存到本机寄语墙」，就会出现在这里。';
-    wallList.append(p);
-    return;
-  }
-  for (const item of list) {
-    const card = document.createElement('article');
-    card.className = 'wall-item';
-    card.dataset.theme = themeKey(item);
-    const sealed = Boolean(item.openAt && item.openAt > Date.now());
-    card.innerHTML = `
-      <span class="w-head">
-        <span class="w-who">
-          <span class="w-to"></span>
-          <span class="theme-badge"><span aria-hidden="true"></span><span class="t-name"></span></span>
-        </span>
-        <span class="w-from"></span>
-      </span>
-      <span class="w-text"></span>
-      <span class="w-meta"><span class="w-date"></span></span>
-      <span class="w-links"><a></a><button type="button"></button></span>`;
-    // 旧版本存进墙里的数据可能带着 <b> 之类标签片段，显示时再清一遍（仍用 textContent）。
-    card.querySelector('.w-to').textContent = `致 ${stripUnsafeMarkup(item.to)}`;
-    card.querySelector('.w-from').textContent = item.from ? `来自 ${stripUnsafeMarkup(item.from)}` : '';
-    card.querySelector('.w-text').textContent = item.text;
-    const theme = themeOfWish(item);
-    const badge = card.querySelector('.theme-badge');
-    badge.dataset.theme = themeKey(item);
-    badge.querySelector('span[aria-hidden]').textContent = theme.emoji;
-    badge.querySelector('.t-name').textContent = theme.name;
-    card.querySelector('.w-date').textContent = sealed ? `封存至 ${formatDate(item.openAt)}` : '';
-    const link = card.querySelector('a');
-    link.href = `card.html#d=${item.code}`;
-    const action = wallAction(item);
-    link.textContent = action.text;
-    link.title = link.ariaLabel = action.title;
-    const remove = card.querySelector('button');
-    remove.textContent = '移出我的墙';
-    remove.title = remove.ariaLabel = '从这台设备的寄语墙移除';
-    remove.addEventListener('click', () => {
-      removeFromWall(item.code);
-      renderWall();
-    });
-    wallList.append(card);
-  }
-}
-renderWall();
-
-$('copy-import').addEventListener('click', async () => {
-  const value = $('import-input').value.trim();
-  if (!value) {
-    $('import-error').textContent = '先粘贴朋友发来的红包链接或短码。';
-    $('import-input').focus();
-    return;
-  }
-  $('import-error').textContent = '';
-  showToast((await copyText(value)) ? '链接已复制' : '复制失败，请手动复制');
-});
-
-$('import-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const wish = wishFromInput($('import-input').value);
-  if (!wish) {
-    $('import-error').textContent = '没认出这条寄语，请检查链接是否完整。';
-    return;
-  }
-  $('import-error').textContent = '';
-  addToWall(wish);
-  $('import-input').value = '';
-  renderWall();
-  showToast('已收进我的墙');
-});
-
-/* ---------- 小提示 ---------- */
-let toastTimer;
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-}
-
-/* ---------- 如果地址里带着寄语，直接收下 ---------- */
-const incoming = parseWishHash(location.hash);
-if (incoming) {
-  addToWall(incoming);
-  renderWall();
-  showToast('已收下一条寄语');
-  history.replaceState(null, '', location.pathname);
-}
+/* ---------- 共享房间入口状态：未配置就说未配置，不把本机功能说成云端 ---------- */
+const sharedStatus = $('shared-status');
+sharedStatus.textContent = config.error === 'missing'
+  ? '共享房间未配置：需要先填 Supabase 地址与 anon key（见 README）。单条红包链接不受影响。'
+  : config.error
+    ? '共享房间配置有误：检查 Supabase 地址与 anon key。单条红包链接不受影响。'
+    : '共享房间已配置：多人一个链接，跨设备同步，到期一起揭晓。';

@@ -21,8 +21,7 @@
       <p class="lede">写一句祝福和愿望给朋友、给家人、给自己，装进红包，选好日子揭晓。</p>
       <div class="actions">
         <a class="btn" href="#write">✍️ 写一条寄语</a>
-        <a class="btn" href="room.html">🏮 共享房间（Supabase）</a>
-        <a class="btn btn--ghost" href="#wall">🧱 本机收件箱（仅此设备）</a>
+        <a class="btn btn--ghost" href="room.html">🏮 共享房间</a>
       </div>
       <p id="shared-status" class="mode-note" role="status"></p>
     </header>
@@ -72,35 +71,12 @@
       </form>
     </section>
 
-    <section id="wall" aria-labelledby="wall-title">
-      <h2 id="wall-title" class="section-title">我的寄语墙</h2>
-      <p class="section-note">收下的寄语只存在这台设备的浏览器里，换设备或清缓存就没了。想长期保存，把链接或文字自己收藏好。</p>
-      <div id="wall-list" class="wall"></div>
-
-      <div class="panel" style="margin-top:1rem">
-        <h3>收下别人的寄语</h3>
-        <p class="hint" style="margin-bottom:0.7rem">粘贴朋友发来的红包链接或短码，收进你这台设备的寄语墙。只存本机浏览器，不会上传，也不会转发给别人。</p>
-        <form id="import-form">
-          <div class="field">
-            <label for="import-input">别人的红包链接或短码</label>
-            <input id="import-input" type="text" autocomplete="off" placeholder="粘贴红包链接或短码，如 https://…/card.html#d=…">
-          </div>
-          <p id="import-error" class="error" role="alert"></p>
-          <div class="import-actions">
-            <button id="copy-import" class="btn btn--small" type="button" style="--bg:#b3141b;--fg:#fff6e6">🔗 复制链接</button>
-            <button class="btn btn--small btn--ghost" type="submit" style="--fg:#7a0d12;border-color:#e3c9a8">🧱 保存到本机寄语墙</button>
-          </div>
-          <p class="hint" style="margin-top:0.5rem">收到别人发来的红包链接？粘贴到上方，收进这台设备的寄语墙，之后方便回看。</p>
-        </form>
-      </div>
-    </section>
-
     <details class="help">
       <summary>常见问题</summary>
       <ul>
         <li>红包封存到你选的那天，到日子之前只显示“祝福已封存”，看不到内容。</li>
         <li>链接很长是正常的，转发时请用「复制链接」按钮，不要手选地址栏。</li>
-        <li>寄语墙保存在浏览器本地（localStorage），换手机或清理浏览器数据后需要重新导入。</li>
+        <li>想长期保存，请自己收藏红包链接；本站不提供本机寄语墙。共享房间需要部署者先配置 Supabase。</li>
         <li>请勿在寄语里填写密码、身份证号等敏感信息，拿到链接的人最终都能看到。</li>
       </ul>
     </details>
