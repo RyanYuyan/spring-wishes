@@ -5,9 +5,9 @@
  */
 
 import {
-  SPRING_DAYS, THEMES, addToWall, copyText, formatDate, loadWall, nextSpringDate,
-  normalizeTheme, normalizeWish, parseWishHash, removeFromWall, springStatus, themeKey, themeOfWish,
-  themeError, wallAction, wishFromInput, wishLink,
+  SPRING_DAYS, THEMES, addToWall, copyText, formatDate, hasUnsafeMarkup, loadWall, nextSpringDate,
+  normalizeTheme, normalizeWish, parseWishHash, removeFromWall, springStatus, stripUnsafeMarkup,
+  themeKey, themeOfWish, themeError, wallAction, wishFromInput, wishLink,
 } from './common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -92,6 +92,12 @@ $('wish-form').addEventListener('submit', (event) => {
   const error = $('form-error');
   // 自定义输入优先；留空则用选中的预设主题。
   const customRaw = $('theme-custom').value;
+  // 主题名也是标题文字：先拒绝 <...> 标签片段，再校验格式。
+  if (hasUnsafeMarkup(customRaw)) {
+    error.textContent = themeError(customRaw);
+    $('theme-custom').focus();
+    return;
+  }
   const custom = customRaw.trim() ? normalizeTheme(customRaw) : null;
   if (customRaw.trim() && !custom) {
     error.textContent = themeError(customRaw);
@@ -99,6 +105,14 @@ $('wish-form').addEventListener('submit', (event) => {
     return;
   }
   const picked = custom ? 'custom' : (document.querySelector('input[name="theme"]:checked')?.value || 'fu');
+  // 称呼/署名只是标题文字，不认 HTML；发现 <...> 标签片段就提示改写，别让它进分享链接。
+  for (const [id, label] of [['to', '称呼'], ['from', '署名']]) {
+    if (hasUnsafeMarkup($(id).value)) {
+      error.textContent = `${label}里不能写 <...> 这类标签符号，直接写文字就好。`;
+      $(id).focus();
+      return;
+    }
+  }
   const wish = normalizeWish({
     to: $('to').value,
     from: $('from').value,
@@ -127,7 +141,7 @@ function renderWall() {
   if (!list.length) {
     const p = document.createElement('p');
     p.className = 'empty';
-    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「🧱 收进我的墙」，就会出现在这里。';
+    p.textContent = '还没有收下的寄语。打开别人的红包链接，点「🧱 保存到本机寄语墙」，就会出现在这里。';
     wallList.append(p);
     return;
   }
@@ -147,8 +161,9 @@ function renderWall() {
       <span class="w-text"></span>
       <span class="w-meta"><span class="w-date"></span></span>
       <span class="w-links"><a></a><button type="button"></button></span>`;
-    card.querySelector('.w-to').textContent = `致 ${item.to}`;
-    card.querySelector('.w-from').textContent = item.from ? `来自 ${item.from}` : '';
+    // 旧版本存进墙里的数据可能带着 <b> 之类标签片段，显示时再清一遍（仍用 textContent）。
+    card.querySelector('.w-to').textContent = `致 ${stripUnsafeMarkup(item.to)}`;
+    card.querySelector('.w-from').textContent = item.from ? `来自 ${stripUnsafeMarkup(item.from)}` : '';
     card.querySelector('.w-text').textContent = item.text;
     const theme = themeOfWish(item);
     const badge = card.querySelector('.theme-badge');

@@ -6,8 +6,9 @@
 
 import assert from 'node:assert/strict';
 import {
-  addToWall, decodeWish, encodeWish, loadWall, nextSpringDate, normalizeTheme, normalizeWish,
-  parseWishHash, revealState, saveWall, springStatus, themeError, themeKey, themeOf, themeOfWish, untilText, wallAction, wishFromInput, wishLink,
+  addToWall, decodeWish, encodeWish, hasUnsafeMarkup, loadWall, nextSpringDate, normalizeTheme,
+  normalizeWish, parseWishHash, revealState, saveWall, springStatus, stripUnsafeMarkup, themeError,
+  themeKey, themeOf, themeOfWish, untilText, wallAction, wishFromInput, wishLink,
 } from '../js/common.js';
 
 // localStorage 的最小替身，只为在 Node 里跑通寄语墙逻辑
@@ -132,6 +133,20 @@ const legacyCustom = encodeWish({ to: '妈', text: '生日快乐', theme: 'custo
 const legacyDecoded = decodeWish(legacyCustom);
 assert.equal(legacyDecoded.theme, 'custom');
 assert.equal(themeOfWish(legacyDecoded).emoji + themeOfWish(legacyDecoded).name, '🎂生日', '旧自定义链接仍兼容');
+
+// 标题字段清理：只去像 HTML 标签的 <...>，正常比较/emoji 文本不动；正文保留原文
+assert.equal(stripUnsafeMarkup('朋友 <b>x</b>'), '朋友 x');
+assert.equal(stripUnsafeMarkup('<img src=x onerror=alert(1)>坏人'), '坏人');
+assert.equal(stripUnsafeMarkup('2 < 3 且 a > b'), '2 < 3 且 a > b', '比较符不是标签');
+assert.equal(stripUnsafeMarkup('<3 爱你'), '<3 爱你', '心形不被误伤');
+assert.equal(hasUnsafeMarkup('妈妈<b>'), true);
+assert.equal(hasUnsafeMarkup('妈妈'), false);
+const tagged = normalizeWish({ to: '<b>朋友</b> 😀', from: '<b>坏人</b>', text: '祝福 <b>正文</b> 保留 2 < 3', theme: 'fu' });
+assert.equal(tagged.to, '朋友 😀');
+assert.equal(tagged.from, '坏人');
+assert.equal(tagged.text, '祝福 <b>正文</b> 保留 2 < 3', '正文不改写语义');
+assert.deepEqual(decodeWish(encodeWish(tagged)), tagged, '清理后的标题随链接往返');
+assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标签给出友好提示');
 
 // ---------- 共享房间纯逻辑 ----------
 {

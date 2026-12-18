@@ -74,6 +74,20 @@ function clip(value, max) {
   return graphemes(String(value ?? '').trim()).slice(0, max).join('');
 }
 
+/**
+ * 去掉像 HTML 标签的 `<...>` 片段：`<b>`、`</b>`、`<img src=x>`。
+ * 只匹配「< + 字母」开头的完整标签，`2 < 3`、`<3`、`a > b` 这类正常文本原样保留。
+ * 只用于称呼/署名/主题名等标题短字段；显示仍一律走 textContent，本函数不替代转义。
+ */
+export function stripUnsafeMarkup(value) {
+  return String(value ?? '').replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?\/?>/g, '');
+}
+
+/** 标题字段里是否含有明显 HTML 标签片段（用于提交前给友好提示）。 */
+export function hasUnsafeMarkup(value) {
+  return stripUnsafeMarkup(value) !== String(value ?? '');
+}
+
 const isEmoji = (g) => /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(g);
 const isBlank = (g) => /^\s+$/u.test(g);
 
@@ -83,7 +97,7 @@ const isBlank = (g) => /^\s+$/u.test(g);
  * 主题文字忽略空白与 emoji。格式不对返回 null。
  */
 function splitTheme(value) {
-  const parts = graphemes(String(value ?? '').trim());
+  const parts = graphemes(stripUnsafeMarkup(String(value ?? '')).trim());
   let i = 0;
   while (i < parts.length && isEmoji(parts[i])) i++;
   if (i !== 1) return null;
@@ -100,6 +114,7 @@ export function normalizeTheme(value) {
 /** 自定义主题输入框的友好错误文案；合法返回空串。 */
 export function themeError(value) {
   if (!String(value ?? '').trim()) return '写个主题吧，例如「🎂 生日」。';
+  if (hasUnsafeMarkup(value)) return '主题里不能写 <...> 这类标签符号，直接写文字就好。';
   const t = splitTheme(value);
   if (!t) return '开头先放一个 emoji，再空一格写主题，例如「🎂 生日」。';
   if (!t.nameParts.length) return '再写点主题文字吧，例如「🎂 生日」。';
@@ -110,7 +125,9 @@ export function themeError(value) {
 /** 校验并补齐一条寄语；无效返回 null。openAt 为揭晓时间戳（毫秒），0 表示立即可揭晓。 */
 export function normalizeWish(raw) {
   if (!raw || typeof raw !== 'object') return null;
-  const to = clip(raw.to, MAX_NAME);
+  // 称呼/署名是标题短字段：历史链接里残留的 <b> 之类标签片段在这里一次性清掉。
+  // 祝福正文保留原字符（仍以 textContent 显示），避免误改 2 < 3 这类语义。
+  const to = clip(stripUnsafeMarkup(raw.to), MAX_NAME);
   const text = clip(raw.text, MAX_TEXT);
   if (!to || !text) return null;
   // 旧链接只有预设主题 key；白名单不认识就回退福气，保证旧链接永远能打开。
@@ -121,7 +138,7 @@ export function normalizeWish(raw) {
     v: 1,
     to,
     text,
-    from: clip(raw.from, MAX_NAME),
+    from: clip(stripUnsafeMarkup(raw.from), MAX_NAME),
     theme: preset ? raw.theme : custom ? 'custom' : 'fu',
     ...(custom ? { themeEmoji: custom.emoji, themeName: custom.name } : {}),
     openAt: Number.isFinite(raw.openAt) && raw.openAt > 0 ? raw.openAt : 0,
