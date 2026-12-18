@@ -70,18 +70,17 @@ DEPLOY.md         部署与域名说明
 
 | 表（`room` schema） | 内容 |
 | --- | --- |
-| `rooms` | 房间：`key_hash` / `owner_hash` / `owner_recovery_hash`（只存 sha256）、标题、日期数组、过期时间 |
-| `wishes` | 祝福：房间、日期、昵称、正文、`delete_hash`（删除凭证的 sha256） |
+| `rooms` | 储藏阁：`key_hash` / `owner_hash` / `owner_recovery_hash`（只存 sha256）、标题、日期数组、过期时间 |
+| `wishes` | 祝福红包：储藏阁、日期、昵称、正文、`delete_hash`（一次性回执的哈希） |
 | `claims` | 认领：每个房间每天一人，`client_key` 保证别人不能覆盖 |
 | `rate` | 限流窗口（只存哈希过的 IP 前缀，一天后清理） |
 
-前端**不能直接 SELECT 任何表**，只能用 SQL RPC（`room_create` / `room_read` / `room_claim` / `room_add_wish` / `room_delete_wish` / `room_owner_recover` / `room_owner_update` / `room_owner_delete`）：
+前端**不能直接 SELECT 任何表**，只能用 SQL RPC（`room_create` / `room_read` / `room_claim` / `room_add_wish` / `room_owner_recover` / `room_owner_update` / `room_owner_delete` / `room_owner_set_public`）：
 
 - `room_create(title, days)` → 一次返回 `room_key`、`owner_key` 和 `recovery_phrase`（如 `snowy-bell-42`，均只显示一次）。owner key 与恢复短语都不落库明文，恢复短语只存 sha256。
-- `room_read(room_key, owner_key?, view_tokens?)` → 返回平铺的**已揭晓红包列表**（`wishes`）和允许看到的**未揭晓条目**（`sealed`，只有日期/时间，没有正文）。未到日期（上海时间零点）时正文一律不返回；到期后按身份：阁主（owner key 或恢复码）全部；写帖人凭自己的私密凭证看自己那条；其他访客只看 `writer_public AND owner_public` 同时为 true 的（两个 flag 默认 false，可随时改回）。
-- `room_add_wish(room_key, day, nickname, text, public?, date_public?)` → 日期属于每个红包，不要求在储藏阁日期目录里；返回 `id` 和一次性的 `token`（私密凭证：看自己的 + 删除，泄漏后别人也能删）。`public=true` 表示同意到期后给其他访客看（仍需阁主也公开）；`date_public=true` 表示揭晓前把日期告诉阁主（正文仍然不可见）。
-- `room_writer_set_public(room_key, wish_id, token, public?, date_public?)` / `room_owner_set_public(room_key, owner_key, public)` → 双方各自随时开关；不设不可逆。
-- `room_delete_wish(room_key, wish_id, token)` → 参与者凭删除凭证删除自己的祝福，不靠设备指纹；数据库只存 token 的 sha256。
+- `room_read(room_key, owner_key?, view_tokens?)` → 返回平铺的**已揭晓红包列表**（`wishes`）和未揭晓计数（`sealed`，阁主看到总数或按日期数量，其他访客为 null）。未到日期（上海时间零点）时正文整条不返回，连写帖人也看不到；到期后按身份：阁主（owner key 或恢复码）全部；写帖人凭本机回执看自己那条。公开默认关闭，全局匿名推送暂缓。
+- `room_add_wish(room_key, day, nickname, text, public?, date_public?)` → 日期属于每个红包，不要求在储藏阁日期目录里；返回 `id` 和一次性 `token`（本机回执）。发出后不可改、不可删；`date_public` 默认 true，表示揭晓前向阁主暴露日期但绝不暴露正文。
+- `room_owner_set_public(room_key, owner_key, public)` → 只有阁主可设置储藏阁公开开关；写帖人发出后不能修改。
 - `room_claim(room_key, day, nickname, client_key)` → 先到先得，别人抢不走。
 - `room_owner_recover(room_key, recovery)` → 用恢复短语解锁阁主视图；失败计入限速（每 IP 10 次/10 分钟、每储藏阁 30 次/小时）。
 - `room_owner_update` / `room_owner_delete` → 需要 owner key 或恢复短语；有内容的日期不能删。
@@ -92,7 +91,7 @@ DEPLOY.md         部署与域名说明
 - 房间 key 在链接的 `#` 片段里：128-bit 以上随机、不可枚举，且浏览器不会把 `#` 之后的片段发给服务器。
 - RLS 默认拒绝 + `room` schema 对 anon/authenticated 无任何表权限；`SECURITY DEFINER` 函数固定 `search_path = ''`，参数全部经校验，不存在 SQL 拼接。
 - **到期前的内容不是前端隐藏**：API 响应里就没有正文，靠 SQL 的服务器时间判断。
-- 传输由 HTTPS 保护，但内容在数据库里是明文：Supabase 管理员、以及能拿到房间链接的人，最终都能看到。**这是给家人朋友的惊喜，不是端到端加密保险箱，别写密码/身份证号。**
+- 传输由 HTTPS 保护，但内容在数据库里是明文：Supabase 管理员、以及能拿到储藏阁链接的人，最终都能看到。**这是给家人朋友的惊喜，不是端到端加密保险箱，别写密码/身份证号。**
 - 公开 anon 写入无法做到严格防滥用：现有的是每 IP 每小时 5 个房间、每分钟 20 次写入、每房间 60 次/分钟、每房间 120 条、每天 15 条、正文 ≤1500 字、昵称 ≤20 字。刷量的人换个 IP 就绕过，真正的兜底是项目配额和事后删房间。
 
 ### 免费层限制与容量估算
@@ -109,7 +108,7 @@ Supabase 免费层常见额度：数据库约 500MB、文件存储 1GB、出站�
 ### 阁主恢复码与私密凭证（2026-12-18 用户决策）
 
 - 纯匿名：不用注册/邮箱登录；阁主身份靠创建时一次性显示的恢复短语（`adjective-noun-number`，如 `snowy-bell-42`），数据库只存哈希，换设备输入即可解锁阁主视图。
-- 参与者删除：写祝福时生成 128-bit 随机删除凭证，页面提示保存；本机自动记住可一键删除，换设备凭凭证仍可删。数据库只存 token 哈希，不使用任何设备指纹。
+- 发出后的红包：写帖人不可改、不可删，揭晓前看不到正文；没有阁码时被拒红包只存在本机 localStorage，清缓存就没了。
 - 旧数据兼容：已有的 `owner_hash`（旧阁主 key）继续有效，旧链接不受影响；`rooms.days` 保留为历史字段，新逻辑以每个红包自己的日期为准。
 
 ## 部署到 Vercel
