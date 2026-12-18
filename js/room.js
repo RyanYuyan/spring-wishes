@@ -113,7 +113,7 @@ function showConfigProblem() {
 
 /* ---------- 渲染 ---------- */
 // 日期卡片的 DOM 结构/class 保持不变（大宽格），只按新规则决定里面显示什么。
-// 数据是平铺的：payload.wishes = 已揭晓且可见的红包；payload.sealed = 未揭晓但允许看到存在的条目。
+// 数据是平铺的：payload.wishes = 已揭晓且可见的红包；payload.sealed = 阁主可见的未揭晓计数。
 function renderDays(payload) {
   const list = $('days');
   const ownerMode = Boolean(payload.owner);
@@ -121,15 +121,18 @@ function renderDays(payload) {
 
   const byDay = new Map();
   const bucket = (day) => {
-    if (!byDay.has(day)) byDay.set(day, { revealed: [], sealed: [] });
+    if (!byDay.has(day)) byDay.set(day, { revealed: [], sealed: 0 });
     return byDay.get(day);
   };
   // rooms.days 只是历史兼容：目录里保留这些日期的写入入口。
   for (const day of payload.days || []) bucket(day);
   for (const w of payload.wishes || []) bucket(w.day).revealed.push(w);
-  for (const s of payload.sealed || []) bucket(s.day).sealed.push(s);
+  // 未揭晓数量按天数展示；by_day 是阁主可见的「已暴露日期」数量，count 是总待揭晓数。
+  const sealed = payload.sealed || {};
+  for (const [day, count] of Object.entries(sealed.by_day || {})) bucket(day).sealed = Number(count) || 0;
+  const totalSealed = Number(sealed.count || 0);
 
-  for (const [day, { revealed, sealed }] of [...byDay.entries()].sort()) {
+  for (const [day, { revealed, sealed: sealedCount }] of [...byDay.entries()].sort()) {
     const item = el('li', 'day-card');
     item.dataset.day = day;
     item.dataset.unlocked = revealed.length ? '1' : '0';
@@ -137,32 +140,13 @@ function renderDays(payload) {
     const head = el('div', 'day-head');
     head.append(el('span', 'day-emoji', dayEmoji(day)), el('strong', 'day-name', dayLabel(day)));
     const meta = el('span', 'day-meta');
-    meta.textContent = sealed.length ? `待揭晓 ${sealed.length} 条` : '';
+    meta.textContent = sealedCount ? `待揭晓 ${sealedCount} 条` : '';
     head.append(meta);
     item.append(head);
 
-    // 未揭晓：只显示封存状态（阁主/写帖人可能看到条目存在，但没有正文）。
-    if (sealed.length) {
+    if (sealedCount) {
       const box = el('p', 'sealed');
-      box.append(el('span', '', '🔒 红包已封存'), el('span', 'sealed-count', `已收 ${sealed.length} 条`));
-      const mineSealed = sealed.find((s) => s.mine);
-      if (mineSealed) {
-        const toggle = el('button', 'btn btn--small btn--ghost', '揭晓前不显示日期');
-        toggle.type = 'button';
-        toggle.addEventListener('click', async () => {
-          const token = myCreds()[mineSealed.id];
-          if (!token) return;
-          toggle.disabled = true;
-          try {
-            await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: mineSealed.id, p_token: token, p_date_public: false });
-            await loadRoom();
-          } catch (e) {
-            showToast(errorText(e.code || e.message));
-            toggle.disabled = false;
-          }
-        });
-        box.append(toggle);
-      }
+      box.append(el('span', '', '🔒 红包已封存'), el('span', 'sealed-count', `已暴露 ${sealedCount} 条`));
       item.append(box);
     }
 
@@ -174,45 +158,20 @@ function renderDays(payload) {
         whead.append(el('span', 'wish-who', w.nickname), el('span', 'wish-no', `#${w.id}`));
         if (w.writer_public) whead.append(el('span', 'wish-no', '公开'));
         card.append(whead, el('p', 'wish-text', w.text));
-        const token = myCreds()[w.id];
-        if (token && w.mine) {
-          const actions = el('div', 'claim-row');
-          const pub = el('button', 'btn btn--small btn--ghost', w.writer_public ? '改为只给自己看' : '允许其他人看');
-          pub.type = 'button';
-          pub.addEventListener('click', async () => {
-            pub.disabled = true;
-            try {
-              await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: w.id, p_token: token, p_public: !w.writer_public });
-              await loadRoom();
-            } catch (e) {
-              showToast(errorText(e.code || e.message));
-              pub.disabled = false;
-            }
-          });
-          const del = el('button', 'btn btn--small btn--ghost', '🗑 删除我的这条');
-          del.type = 'button';
-          del.addEventListener('click', async () => {
-            if (!confirm('删除这条祝福？不能恢复。')) return;
-            del.disabled = true;
-            try {
-              await rpc('room_delete_wish', { p_room_key: roomKey, p_wish_id: w.id, p_token: token });
-              dropCred(w.id);
-              showToast('已删除');
-              await loadRoom();
-            } catch (e) {
-              showToast(errorText(e.code || e.message));
-              del.disabled = false;
-            }
-          });
-          actions.append(pub, del);
-          card.append(actions);
-        }
+        // ponytail: 发出后的公开决定不可改；私密回执只用于本机识别，不提供修改入口。
         wishes.append(card);
       }
       item.append(wishes);
     }
 
     if (!ownerMode) item.append(writeForm(day));
+    list.append(item);
+  }
+  if (ownerMode && totalSealed) {
+    const item = el('li', 'day-card');
+    const box = el('p', 'sealed');
+    box.append(el('span', '', '🔒 还有红包待揭晓'), el('span', 'sealed-count', `共 ${totalSealed} 条（日期未公开）`));
+    item.append(box);
     list.append(item);
   }
 }
@@ -234,6 +193,7 @@ function writeForm(day) {
   const datePub = document.createElement('input');
   datePub.type = 'checkbox';
   dateLabel.append(datePub, ' 揭晓前把日期告诉阁主（正文仍然看不到）');
+  datePub.checked = true;
   const send = el('button', 'btn btn--small', '🧧 送出祝福');
   send.type = 'submit';
   form.append(textarea, warn, pubLabel, dateLabel, send);
@@ -267,16 +227,10 @@ function writeForm(day) {
       if (res?.id && res?.token) saveCred(res.id, res.token);
       textarea.value = '';
       pub.checked = false;
-      datePub.checked = false;
+      datePub.checked = true;
       warn.hidden = true;
-      // 私密凭证只返回这一次：它同时是「看自己的」和「删除」凭证，泄漏后别人也能删。
-      showToast('祝福已送达，到期揭晓；私密凭证已存本机');
-      if (res?.id && res?.token) {
-        $('delete-id').value = res.id;
-        $('delete-token').value = res.token;
-        $('delete-panel').hidden = false;
-        $('delete-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      // 私密回执只返回这一次；发出后不可改、不可删，揭晓前连自己也不能看正文。
+      showToast('祝福已送达，揭晓前不可查看；回执只存本机');
       await loadRoom();
     } catch (e) {
       showToast(errorText(e.code || e.message));
@@ -405,25 +359,7 @@ $('recover-form')?.addEventListener('submit', async (event) => {
   }
 });
 
-/* ---------- 删除我的一条祝福：本机凭证自动记住，换设备粘贴凭证也行 ---------- */
-$('delete-form')?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const wishId = $('delete-id').value.trim();
-  const token = cleanToken($('delete-token').value);
-  if (!/^\d+$/.test(wishId)) return showToast('祝福编号是数字，如 42');
-  if (!token) return showToast('删除凭证是 32 位十六进制，请检查');
-  if (!confirm('删除这条祝福？不能恢复。')) return;
-  try {
-    await rpc('room_delete_wish', { p_room_key: roomKey, p_wish_id: Number(wishId), p_token: token });
-    dropCred(wishId);
-    $('delete-id').value = '';
-    $('delete-token').value = '';
-    showToast('已删除');
-    await loadRoom();
-  } catch (e) {
-    showToast(errorText(e.code || e.message));
-  }
-});
+/* ponytail: 发出后的红包不可删除，写帖人删除入口已按 PRD 移除。 */
 
 $('owner-save')?.addEventListener('click', async () => {
   if (!ownerSecret) return;

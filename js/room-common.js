@@ -18,11 +18,11 @@ const ANON_KEY_SHAPE = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 export const STORE_KEYS = {
   owner: 'spring-wishes.room.owner.v1', // 阁主 key（本机）
   nick: 'spring-wishes.room.nick.v1',   // 参与者昵称（本机）
-  mine: 'spring-wishes.room.mine.v1',   // 我的认领 { roomKey: { day: clientKey } }
-  creds: 'spring-wishes.room.creds.v1', // 我的删除凭证 { roomKey: { wishId: token } }
+  drafts: 'spring-wishes.room.drafts.v1', // 被拒红包草稿（本机；没有阁码时只在这里）
+  creds: 'spring-wishes.room.creds.v1', // 本机记住的回执 { roomKey: { wishId: token } }
 };
 
-/** 删除凭证（128-bit hex）：去空白、小写；形状不对返回空串。 */
+/** 私密回执（128-bit hex）：去空白、小写；形状不对返回空串。 */
 export function cleanToken(value) {
   const v = String(value ?? '').trim().toLowerCase();
   return /^[0-9a-f]{32}$/.test(v) ? v : '';
@@ -105,8 +105,10 @@ export function errorText(code) {
     room_not_found: '储藏阁不存在或已过期，检查链接是否完整。',
     invalid_key: '储藏阁链接格式不对。',
     owner_denied: '阁主凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的储藏阁链接。',
-    invalid_token: '删除凭证格式不对，请粘贴完整的凭证。',
-    delete_denied: '删除凭证不对，或这条祝福已经被删了。',
+    invalid_token: '私密回执格式不对，请检查。',
+    delete_denied: '这条红包不能这样操作。',
+    wish_rejected: '这条红包被阁主拒绝了，可以修改后重新送。',
+    send_denied: '这个储藏阁需要阁主确认后才能写入。',
     missing_day: '先选一个日期。',
     day_passed: '这一天已经过去了，不能再写。',
     day_full: '这一天已经写满 15 条了，换一天吧。',
@@ -136,13 +138,13 @@ export function rpcErrorCode(error) {
     'room_not_found', 'invalid_key', 'owner_denied', 'invalid_token', 'delete_denied', 'missing_day', 'day_passed', 'day_full',
     'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text',
     'text_too_long', 'missing_title', 'title_too_long', 'invalid_days', 'day_out_of_range',
-    'days_span_too_wide', 'days_in_use', 'content_blocked', 'failed_to_fetch',
+    'days_span_too_wide', 'days_in_use', 'content_blocked', 'wish_rejected', 'send_denied', 'failed_to_fetch',
   ];
   return known.find((k) => message.includes(k)) || message.slice(0, 80);
 }
 
 /**
- * 检查 room_read 的返回形状；未揭晓的红包整条不应出现在 wishes 里。
+ * 检查 room_read 的返回形状；未揭晓红包只可返回计数/日期数量，不能返回正文。
  * 到期与否一律以服务器返回为准，不看本机时间。
  */
 export function checkRoomPayload(data) {
@@ -158,9 +160,10 @@ export function checkRoomPayload(data) {
     if (typeof w?.writer_public !== 'boolean') problems.push(`${w?.day} 缺少 writer_public`);
     if (typeof w?.mine !== 'boolean') problems.push(`${w?.day} 缺少 mine`);
   }
-  for (const s of Array.isArray(data.sealed) ? data.sealed : []) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(s?.day || '')) problems.push(`封存条目日期格式错误：${s?.day}`);
-    if ('text' in (s || {})) problems.push(`${s?.day} 未揭晓条目泄漏了正文`);
+  if (data.sealed != null && typeof data.sealed !== 'object') problems.push('sealed 类型错误');
+  if (data.sealed != null) {
+    if ('text' in data.sealed) problems.push('未揭晓条目泄漏了正文');
+    if (data.sealed.count !== undefined && typeof data.sealed.count !== 'number') problems.push('sealed 计数类型错误');
   }
   return problems;
 }

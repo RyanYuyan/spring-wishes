@@ -71,7 +71,7 @@ select (:'w1'::jsonb ->> 'token') as w1token, (:'w2'::jsonb ->> 'token') as w2to
 select public.room_read(:'room_key') as rd \gset
 select pg_temp.ok((:'rd'::jsonb ->> 'owner')::boolean = false, 'not owner mode without owner key');
 select pg_temp.ok((:'rd'::jsonb -> 'wishes') = '[]'::jsonb, 'sealed wishes are not in the revealed list');
-select pg_temp.ok((:'rd'::jsonb -> 'sealed') = '[]'::jsonb, 'visitor sees no sealed entries even if date_public');
+select pg_temp.ok((:'rd'::jsonb -> 'sealed') = 'null'::jsonb, 'visitor sealed is null');
 select position('future 祝福' in :'rd') = 0, pg_temp.ok(position('future 祝福' in :'rd') = 0, 'payload contains no sealed body');
 select pg_temp.ok(position(:'owner_key' in :'rd') = 0, 'owner key never echoed');
 
@@ -81,14 +81,14 @@ select pg_temp.ok((:'own'::jsonb ->> 'owner')::boolean = true, 'owner mode with 
 select pg_temp.ok((:'own'::jsonb -> 'wishes') = '[]'::jsonb, 'owner gets NO text before date');
 select pg_temp.ok(position('future 祝福' in :'own') = 0, 'owner payload contains no sealed body');
 select pg_temp.ok(position(:'owner_key' in :'own') = 0, 'owner mode never echoes owner key');
-select pg_temp.ok(jsonb_array_length(:'own'::jsonb -> 'sealed') = 1, 'owner sees only the date-exposed sealed wish');
-select pg_temp.ok((:'own'::jsonb #>> '{sealed,0,day}') = '2027-02-05', 'sealed entry shows day');
+select pg_temp.ok((:'own'::jsonb #>> '{sealed,by_day,2027-02-05}') is not null, 'owner sealed by_day has exposed date');
+select pg_temp.ok(position('"text"' in :'own') = 0, 'owner sealed payload has no text key');
 select public.room_read(:'room_key', null, array[:'w1token']) as wr \gset
-select pg_temp.ok(jsonb_array_length(:'wr'::jsonb -> 'sealed') = 1, 'writer sees own sealed wish');
-select pg_temp.ok((:'wr'::jsonb #>> '{sealed,0,mine}')::boolean, 'sealed entry marks mine for writer');
+select pg_temp.ok((:'wr'::jsonb -> 'sealed') = 'null'::jsonb, 'writer gets no sealed body before reveal');
+select pg_temp.ok(position('future 祝福' in :'wr') = 0, 'writer cannot see own sealed body');
 select public.room_read(:'room_key', repeat('0', 32)) as wrong \gset
 select pg_temp.ok((:'wrong'::jsonb ->> 'owner')::boolean = false, 'wrong owner key is not owner mode');
-select pg_temp.ok((:'wrong'::jsonb -> 'sealed') = '[]'::jsonb, 'wrong owner key sees no sealed entries');
+select pg_temp.ok((:'wrong'::jsonb -> 'sealed') = 'null'::jsonb, 'wrong owner key sees no sealed entries');
 
 -- 认领：先到先得，别人不能覆盖，同 client key 可改名
 select public.room_claim(:'room_key', '2027-02-06', '小王', '11111111-1111-1111-1111-111111111111') as c1 \gset
@@ -220,30 +220,11 @@ select pg_temp.ok((:'vrd'::jsonb -> 'wishes') = '[]'::jsonb, 'other visitor sees
 select public.room_read(:'rkey', null, array[repeat('0', 32)]) as vrd2 \gset
 select pg_temp.ok((:'vrd2'::jsonb -> 'wishes') = '[]'::jsonb, 'wrong token sees nothing');
 
--- 四种组合矩阵：other 访客只有 writer_public AND owner_public 同时为 true 才可见
-select public.room_writer_set_public(:'rkey', :'wid', :'wtoken', true) as _ \gset
-select public.room_read(:'rkey') as m1 \gset
-select pg_temp.ok((:'m1'::jsonb -> 'wishes') = '[]'::jsonb, 'writer public + owner private = hidden');
-select public.room_owner_set_public(:'rkey', :'rphrase', true) as _ \gset
-select public.room_read(:'rkey') as m2 \gset
-select pg_temp.ok((:'m2'::jsonb #>> '{wishes,0,text}') = '可以删的祝福', 'writer public + owner public = visible');
-select public.room_writer_set_public(:'rkey', :'wid', :'wtoken', false) as _ \gset
-select public.room_read(:'rkey') as m3 \gset
-select pg_temp.ok((:'m3'::jsonb -> 'wishes') = '[]'::jsonb, 'writer private + owner public = hidden');
-select public.room_owner_set_public(:'rkey', :'rphrase', false) as _ \gset
-select public.room_writer_set_public(:'rkey', :'wid', :'wtoken', true) as _ \gset
-select public.room_read(:'rkey') as m4 \gset
-select pg_temp.ok((:'m4'::jsonb -> 'wishes') = '[]'::jsonb, 'writer public + owner private again = hidden');
--- 撤回公开即时生效：双方都公开后，任一方改回 false 立刻不可见
-select public.room_owner_set_public(:'rkey', :'rphrase', true) as _ \gset
-select public.room_read(:'rkey') as m5 \gset
-select pg_temp.ok((:'m5'::jsonb #>> '{wishes,0,text}') = '可以删的祝福', 'both public visible before revoke');
-select public.room_writer_set_public(:'rkey', :'wid', :'wtoken', false) as _ \gset
-select public.room_read(:'rkey') as m6 \gset
-select pg_temp.ok((:'m6'::jsonb -> 'wishes') = '[]'::jsonb, 'writer revoke hides immediately');
--- 房主 token 不是 owner 凭据：拿写帖 token 冒充 owner 不会变成 owner
-select public.room_read(:'rkey', :'wtoken') as fakeown \gset
-select pg_temp.ok((:'fakeown'::jsonb ->> 'owner')::boolean = false, 'writer token is not an owner credential');
+-- 发出后写帖人不可改公开、不可删除：旧 RPC 即使存在也不能改动已发出的红包
+select pg_temp.throws(format('select public.room_writer_set_public(%L, %s, %L, true)', :'rkey', :'wid', :'wtoken'), 'permission denied for function room_writer_set_public', 'writer cannot reopen public flag');
+select pg_temp.throws(format('select public.room_delete_wish(%L, %s, %L)', :'rkey', :'wid', :'wtoken'), 'permission denied for function room_delete_wish', 'writer cannot delete sent wish');
+select public.room_read(:'rkey', null, array[:'wtoken']) as wrd2 \gset
+select pg_temp.ok((:'wrd2'::jsonb #>> '{wishes,0,text}') = '可以删的祝福', 'writer still sees own revealed wish');
 
 -- 脏话检测：中英文变体命中，正常词不误伤；错误码不回显命中词
 select pg_temp.throws(format('select public.room_add_wish(%L, current_date, ''a'', ''傻 逼'')', :'rkey'), 'content_blocked', 'chinese profanity with space');
@@ -254,11 +235,8 @@ select pg_temp.throws(format('select public.room_add_wish(%L, current_date, ''�
 select public.room_add_wish(:'rkey', current_date, '正常人', '草莓和 hello 都可以') as cleanw \gset
 select pg_temp.ok((:'cleanw'::jsonb ->> 'id') is not null, 'clean text not blocked (草莓 / hello)');
 
--- 删除：凭证是私密的，错误 token 删不掉
-select pg_temp.throws(format('select public.room_delete_wish(%L, %s, %L)', :'rkey', :'wid', repeat('0', 32)), 'delete_denied', 'wrong token cannot delete');
-select pg_temp.throws(format('select public.room_delete_wish(%L, %s, ''xyz'')', :'rkey', :'wid'), 'invalid_token', 'bad token shape rejected');
-select pg_temp.ok(public.room_delete_wish(:'rkey', :'wid', :'wtoken'), 'token holder deletes own wish');
-select pg_temp.ok(jsonb_array_length(public.room_read(:'rkey', :'rphrase') -> 'wishes') = 1, 'wish gone after delete (clean one left)');
+-- 删除权限：写帖人没有删除 RPC；只有阁主可删已揭晓红包
+select pg_temp.throws(format('select public.room_delete_wish(%L, %s, %L)', :'rkey', :'wid', repeat('0', 32)), 'permission denied for function room_delete_wish', 'any delete by writer is denied');
 
 -- 数据库不存明文（短语 / token）
 reset role;

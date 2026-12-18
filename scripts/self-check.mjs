@@ -138,7 +138,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(cleanToken('  A1B2' + 'C'.repeat(28) + ' '), 'a1b2' + 'c'.repeat(28), 'token 去空白转小写');
   assert.equal(cleanToken('xyz'), '', 'token 形状不对');
   assert.equal(normalizeRecovery('  Snowy_Bell--42 '), 'snowy-bell-42', '恢复码归一化');
-  assert.equal(errorText('delete_denied'), '删除凭证不对，或这条祝福已经被删了。');
+  assert.equal(errorText('delete_denied'), '这条红包不能这样操作。');
   assert.equal(rpcErrorCode({ message: 'invalid_token' }), 'invalid_token');
 
   const key = 'a'.repeat(32);
@@ -181,12 +181,13 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
     title: '我家', now: '2026-12-18T00:00:00Z', owner: false, owner_public: false,
     days: ['2027-02-05', '2027-02-06'],
     wishes: [{ id: 1, day: '2027-02-06', nickname: '小周', text: '新年好', at: 'x', mine: false, writer_public: false }],
-    sealed: [{ day: '2027-02-05', at: 'x', mine: false }],
+    sealed: { count: 1 },
   };
   assert.deepEqual(checkRoomPayload(good), [], '合法 payload');
   assert.match(checkRoomPayload({ ...good, wishes: [{ ...good.wishes[0], text: '' }] }).join(), /祝福正文缺失/);
   assert.match(checkRoomPayload({ ...good, wishes: [{ ...good.wishes[0], writer_public: undefined }] }).join(), /缺少 writer_public/);
-  assert.match(checkRoomPayload({ ...good, sealed: [{ day: '2027-02-05', text: '泄露' }] }).join(), /未揭晓条目泄漏了正文/);
+  assert.match(checkRoomPayload({ ...good, sealed: { text: '泄露' } }).join(), /未揭晓条目泄漏了正文/);
+  assert.match(checkRoomPayload({ ...good, sealed: { count: 'x' } }).join(), /sealed 计数类型错误/);
   assert.match(checkRoomPayload({ ...good, wishes: null }).join(), /wishes 类型错误/);
   assert.match(checkRoomPayload(null).join(), /不是对象/);
 

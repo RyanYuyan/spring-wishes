@@ -95,7 +95,7 @@
 
       <section id="recover-panel" class="panel" aria-labelledby="recover-title">
         <h2 id="recover-title">我是阁主</h2>
-        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建储藏阁时拿到的阁主恢复码（如 snowy-bell-42）解锁管理和删除，不用设备指纹。阁主只在揭晓后能看全部正文；确认码只确认发送。</p>
+        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建储藏阁时拿到的阁主恢复码（如 snowy-bell-42）解锁管理。阁主只在揭晓后能看全部正文；确认码只确认发送。</p>
         <form id="recover-form">
           <div class="field">
             <label for="recover-input">阁主恢复码</label>
@@ -103,24 +103,6 @@
           </div>
           <div class="fieldset-row">
             <button class="btn btn--small" type="submit">🔓 解锁阁主视图</button>
-          </div>
-        </form>
-      </section>
-
-      <section id="delete-panel" class="panel" aria-labelledby="delete-title">
-        <h2 id="delete-title">删除我的一个祝福红包</h2>
-        <p class="hint" style="margin-bottom:0.6rem">本机会自动记住你写过的红包，可一键删除；换设备时粘贴当时保存的私密凭证也能删（凭证同时用于看自己写的内容）。</p>
-        <form id="delete-form">
-          <div class="field">
-            <label for="delete-id">红包编号</label>
-            <input id="delete-id" type="text" inputmode="numeric" autocomplete="off" placeholder="如 42">
-          </div>
-          <div class="field">
-            <label for="delete-token">私密凭证</label>
-            <input id="delete-token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="32 位凭证，如 a1b2…">
-          </div>
-          <div class="fieldset-row">
-            <button class="btn btn--small btn--danger" type="submit">删除这个红包</button>
           </div>
         </form>
       </section>
@@ -166,11 +148,11 @@
       <summary>常见问题与安全说明</summary>
       <ul>
         <li>到期前，祝福正文不会出现在任何接口响应里（阁主也一样），不是页面藏起来了。</li>
-        <li>到期后：阁主能看到全部；写帖人凭自己的私密凭证能看到自己写的；其他访客只能看到「写帖人同意公开 且 阁主同意公开」的。任何一方改回不公开，其他人立刻看不到。</li>
-        <li>私密凭证同时用于查看自己写的内容和删除，请自己保存，泄漏后别人也能删。</li>
+        <li>揭晓前正文整条封存，连写帖人也看不到。揭晓后：阁主能看到全部；写帖人凭私密回执能看到自己写的。公开默认关闭，只影响之后的匿名随机展示；全局推送暂缓。</li>
+        <li>送出后不可修改、不可删除；私密回执只存本机，清缓存或换设备后无法找回。</li>
         <li>中英文脏话只是自动检测（前后端都会查），可能漏判或误判，不是 100%。</li>
         <li>储藏阁链接里有随机的 key（128-bit 以上），别人猜不到；拿到链接的人都能加入。</li>
-        <li>阁主恢复码和每个红包的私密凭证都只存哈希；恢复码请自己保存，输错太多次会被限速。</li>
+        <li>阁主恢复码只存哈希；恢复码请自己保存，输错太多次会被限速。红包发出前可随便改，发出后不可改。</li>
         <li>祝福在传输中由 HTTPS 保护；储藏阁 key 放在链接的 # 片段里，不会发给服务器。运营商、Supabase 等中介仍可能看到明文内容。</li>
         <li>请勿填写密码、身份证号等敏感信息；这是给家人朋友的惊喜，不是加密保险箱。</li>
         <li>免费的 Supabase 项目长期不活跃会被暂停，届时链接需要等项目恢复。</li>
