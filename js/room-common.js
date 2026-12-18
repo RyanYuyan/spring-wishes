@@ -19,7 +19,19 @@ export const STORE_KEYS = {
   owner: 'spring-wishes.room.owner.v1', // 房主 key（本机）
   nick: 'spring-wishes.room.nick.v1',   // 参与者昵称（本机）
   mine: 'spring-wishes.room.mine.v1',   // 我的认领 { roomKey: { day: clientKey } }
+  creds: 'spring-wishes.room.creds.v1', // 我的删除凭证 { roomKey: { wishId: token } }
 };
+
+/** 删除凭证（128-bit hex）：去空白、小写；形状不对返回空串。 */
+export function cleanToken(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  return /^[0-9a-f]{32}$/.test(v) ? v : '';
+}
+
+/** 恢复短语归一化（与服务端 room.recovery_norm 一致）：小写，空格/下划线/连续横线都当一个横线。 */
+export function normalizeRecovery(value) {
+  return String(value ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '-');
+}
 
 /** 配置状态：{ url, anonKey, error }。error 为空串表示可连接。 */
 export function roomConfig(search = '') {
@@ -92,7 +104,9 @@ export function errorText(code) {
   const map = {
     room_not_found: '房间不存在或已过期，检查链接是否完整。',
     invalid_key: '房间链接格式不对。',
-    owner_denied: '房主 key 不对，可能不是创建这个房间的设备。',
+    owner_denied: '主人凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的房间的链接。',
+    invalid_token: '删除凭证格式不对，请粘贴完整的凭证。',
+    delete_denied: '删除凭证不对，或这条祝福已经被删了。',
     day_not_in_room: '这个日期不在房间里。',
     day_passed: '这一天已经过去了，不能再写。',
     day_full: '这一天已经写满 15 条了，换一天吧。',
@@ -119,7 +133,7 @@ export function errorText(code) {
 export function rpcErrorCode(error) {
   const message = String(error?.message || error || '');
   const known = [
-    'room_not_found', 'invalid_key', 'owner_denied', 'day_not_in_room', 'day_passed', 'day_full',
+    'room_not_found', 'invalid_key', 'owner_denied', 'invalid_token', 'delete_denied', 'day_not_in_room', 'day_passed', 'day_full',
     'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text',
     'text_too_long', 'missing_title', 'title_too_long', 'invalid_days', 'day_out_of_range',
     'days_span_too_wide', 'days_in_use', 'missing_client_key', 'failed_to_fetch',

@@ -167,6 +167,45 @@ select pg_temp.throws(format('select public.room_add_wish(%L, current_date - 1, 
 select public.room_owner_delete(:'tkey', :'today_room'::jsonb ->> 'owner_key') as tdel \gset
 select pg_temp.ok((:'tdel')::boolean, 'owner deleted today room');
 
+-- ---------- 主人恢复码 + 删除凭证（20261218000200_identity_recovery.sql） ----------
+reset role;
+delete from room.rate;
+set role anon;
+select public.room_create('恢复码房间', array[current_date]) as rec \gset
+select (:'rec'::jsonb ->> 'room_key') as rkey,
+       (:'rec'::jsonb ->> 'owner_key') as rokey,
+       (:'rec'::jsonb ->> 'recovery_phrase') as rphrase \gset
+select pg_temp.ok(:'rphrase' ~ '^[a-z]+-[a-z]+-[0-9]{3}$', 'recovery phrase is adjective-noun-number');
+select pg_temp.ok((:'rec'::jsonb ? 'recovery_phrase'), 'create returns recovery phrase once');
+
+-- 恢复码解锁主人视图；大小写/空格归一化
+select public.room_owner_recover(:'rkey', :'rphrase') as recok \gset
+select pg_temp.ok((:'recok'::jsonb ->> 'owner')::boolean, 'recovery phrase unlocks owner view');
+select public.room_owner_recover(:'rkey', upper(replace(:'rphrase', '-', ' '))) as recup \gset
+select pg_temp.ok((:'recup'::jsonb ->> 'owner')::boolean, 'recovery phrase normalized (case/spaces)');
+select pg_temp.throws(format('select public.room_owner_recover(%L, ''wrong-phrase-000'')', :'rkey'), 'owner_denied', 'wrong recovery phrase denied');
+select public.room_read(:'rkey', :'rphrase') as rrd \gset
+select pg_temp.ok((:'rrd'::jsonb ->> 'preview')::boolean, 'room_read preview with recovery phrase');
+select public.room_read(:'rkey', :'rokey') as rrd2 \gset
+select pg_temp.ok((:'rrd2'::jsonb ->> 'preview')::boolean, 'legacy owner key still works');
+
+-- 删除凭证：只存哈希，错误 token 删不掉
+select public.room_add_wish(:'rkey', current_date, '凭证人', '可以删的祝福') as rw \gset
+select (:'rw'::jsonb ->> 'token') as wtoken, (:'rw'::jsonb ->> 'id') as wid \gset
+select pg_temp.ok(:'wtoken' ~ '^[0-9a-f]{32}$', 'delete token is 128-bit hex');
+select pg_temp.throws(format('select public.room_delete_wish(%L, %s, %L)', :'rkey', :'wid', repeat('0', 32)), 'delete_denied', 'wrong token cannot delete');
+select pg_temp.throws(format('select public.room_delete_wish(%L, %s, ''xyz'')', :'rkey', :'wid'), 'invalid_token', 'bad token shape rejected');
+select pg_temp.ok(public.room_delete_wish(:'rkey', :'wid', :'wtoken'), 'token holder deletes own wish');
+select pg_temp.ok((public.room_read(:'rkey', :'rphrase') #>> '{days,0,wish_count}')::int = 0, 'wish gone after delete');
+
+-- 数据库不存明文（短语 / token）
+reset role;
+select pg_temp.ok(not exists (select 1 from room.rooms where owner_recovery_hash = :'rphrase'), 'recovery phrase not stored in plaintext');
+select pg_temp.ok(not exists (select 1 from room.wishes where delete_hash = :'wtoken'), 'delete token not stored in plaintext');
+select pg_temp.ok((select owner_recovery_hash from room.rooms where key_hash = room.key_hash(:'rkey')) ~ '^[0-9a-f]{64}$', 'recovery stored as sha256 hex');
+set role anon;
+select pg_temp.ok(public.room_owner_delete(:'rkey', :'rphrase'), 'recovery phrase can delete room');
+
 reset role;
 
 -- ---------- service_role：默认没有 room schema 权限（浏览器永远不该持这个 key，这里只是检查默认授权） ----------

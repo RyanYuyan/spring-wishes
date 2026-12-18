@@ -8,8 +8,8 @@
  */
 
 import {
-  MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, cleanBody, cleanNickname, dayEmoji, dayLabel,
-  defaultDays, errorText, parseRoomHash, randomUUID, roomConfig, roomLink, rpcErrorCode,
+  MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel,
+  defaultDays, errorText, normalizeRecovery, parseRoomHash, randomUUID, roomConfig, roomLink, rpcErrorCode,
 } from './room-common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -35,6 +35,19 @@ function writeStore(key, value) {
 
 let roomKey = route?.roomKey || '';
 const ownerKey = roomKey ? readStore(STORE_KEYS.owner, {})[roomKey] || '' : '';
+// 本机存的主人 key 优先；用恢复码解锁后换成恢复码（同样能过 owner_ok）。
+let ownerSecret = ownerKey;
+const myCreds = () => (roomKey ? readStore(STORE_KEYS.creds, {})[roomKey] || {} : {});
+function saveCred(wishId, token) {
+  if (!roomKey) return;
+  const all = readStore(STORE_KEYS.creds, {});
+  all[roomKey] = { ...(all[roomKey] || {}), [wishId]: token };
+  writeStore(STORE_KEYS.creds, all);
+}
+function dropCred(wishId) {
+  const all = readStore(STORE_KEYS.creds, {});
+  if (all[roomKey]) { delete all[roomKey][wishId]; writeStore(STORE_KEYS.creds, all); }
+}
 
 /* ---------- 小工具 ---------- */
 let toastTimer;
@@ -123,7 +136,28 @@ function renderDays(payload) {
       if (!day.wishes.length) wishes.append(el('p', 'hint', '这一天还没人写。'));
       for (const w of day.wishes) {
         const card = el('article', 'wish');
-        card.append(el('span', 'wish-who', w.nickname), el('p', 'wish-text', w.text));
+        const head = el('div', 'wish-head');
+        head.append(el('span', 'wish-who', w.nickname), el('span', 'wish-no', `#${w.id}`));
+        card.append(head, el('p', 'wish-text', w.text));
+        const token = myCreds()[w.id];
+        if (token) {
+          const del = el('button', 'btn btn--small btn--ghost', '🗑 删除我的这条');
+          del.type = 'button';
+          del.addEventListener('click', async () => {
+            if (!confirm('删除这条祝福？不能恢复。')) return;
+            del.disabled = true;
+            try {
+              await rpc('room_delete_wish', { p_room_key: roomKey, p_wish_id: w.id, p_token: token });
+              dropCred(w.id);
+              showToast('已删除');
+              await loadRoom();
+            } catch (e) {
+              showToast(errorText(e.code || e.message));
+              del.disabled = false;
+            }
+          });
+          card.append(del);
+        }
         wishes.append(card);
       }
       item.append(wishes);
@@ -198,10 +232,18 @@ function writeForm(day) {
     }
     send.disabled = true;
     try {
-      await rpc('room_add_wish', { p_room_key: roomKey, p_day: day, p_nickname: nickname, p_text: body });
+      const res = await rpc('room_add_wish', { p_room_key: roomKey, p_day: day, p_nickname: nickname, p_text: body });
       writeStore(STORE_KEYS.nick, nickname);
+      if (res?.id && res?.token) saveCred(res.id, res.token);
       textarea.value = '';
-      showToast('祝福已送达，到期揭晓');
+      // 删除凭证只返回这一次：给用户一个可保存的私密链接 + 凭证。
+      showToast('祝福已送达，到期揭晓；删除凭证已存本机');
+      if (res?.id && res?.token) {
+        $('delete-id').value = res.id;
+        $('delete-token').value = res.token;
+        $('delete-panel').hidden = false;
+        $('delete-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       await loadRoom();
     } catch (e) {
       showToast(errorText(e.code || e.message));
@@ -235,7 +277,7 @@ function renderOwner(payload) {
 async function loadRoom() {
   if (!roomKey) return;
   try {
-    const data = await rpc('room_read', { p_room_key: roomKey, p_owner_key: ownerKey || null });
+    const data = await rpc('room_read', { p_room_key: roomKey, p_owner_key: ownerSecret || null });
     const problems = checkRoomPayload(data);
     if (problems.length) throw new Error(problems.join('；'));
     $('room-title').textContent = data.title;
@@ -247,6 +289,8 @@ async function loadRoom() {
     $('owner-link').value = ownerKey ? roomLink(roomKey, location.href, { owner: true, title: data.title }) : '';
     $('owner-link-row').hidden = !ownerKey;
     $('copy-owner-link').hidden = !ownerKey;
+    $('recover-panel').hidden = data.preview;
+    $('join-owner-hint').hidden = !data.preview;
     $('join-panel').hidden = false;
     $('room-view').hidden = false;
     $('create-panel').hidden = true;
@@ -288,6 +332,8 @@ if (!route) {
       $('created-panel').hidden = false;
       $('created-room-link').value = roomLink(res.room_key, location.href, { title: res.title });
       $('created-owner-link').value = roomLink(res.room_key, location.href, { owner: true, title: res.title });
+      // 恢复短语只返回这一次：只显示，不写入 URL、不写进本机存储。
+      $('created-recovery').value = res.recovery_phrase || '';
     } catch (e) {
       showToast(errorText(e.code || e.message));
       btn.disabled = false;
@@ -300,16 +346,57 @@ $('copy-room-link')?.addEventListener('click', () => copy($('share-link').value,
 $('copy-owner-link')?.addEventListener('click', () => copy($('owner-link').value, '房主链接已复制，别分享给别人'));
 $('copy-created-room')?.addEventListener('click', () => copy($('created-room-link').value, '房间链接已复制'));
 $('copy-created-owner')?.addEventListener('click', () => copy($('created-owner-link').value, '房主链接已复制，自己收好'));
+$('copy-created-recovery')?.addEventListener('click', () => copy($('created-recovery').value, '恢复码已复制，自己收好'));
 $('go-room')?.addEventListener('click', () => { location.href = $('created-room-link').value; });
 
+/* ---------- 我是主人：恢复码解锁（跨设备，不靠设备指纹） ---------- */
+$('recover-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const phrase = normalizeRecovery($('recover-input').value);
+  if (!phrase) return showToast('先输入主人恢复码');
+  const btn = event.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    await rpc('room_owner_recover', { p_room_key: roomKey, p_recovery: phrase });
+    ownerSecret = phrase;
+    $('recover-input').value = '';
+    showToast('已解锁主人视图');
+    await loadRoom();
+  } catch (e) {
+    showToast(errorText(e.code || e.message));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ---------- 删除我的一条祝福：本机凭证自动记住，换设备粘贴凭证也行 ---------- */
+$('delete-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const wishId = $('delete-id').value.trim();
+  const token = cleanToken($('delete-token').value);
+  if (!/^\d+$/.test(wishId)) return showToast('祝福编号是数字，如 42');
+  if (!token) return showToast('删除凭证是 32 位十六进制，请检查');
+  if (!confirm('删除这条祝福？不能恢复。')) return;
+  try {
+    await rpc('room_delete_wish', { p_room_key: roomKey, p_wish_id: Number(wishId), p_token: token });
+    dropCred(wishId);
+    $('delete-id').value = '';
+    $('delete-token').value = '';
+    showToast('已删除');
+    await loadRoom();
+  } catch (e) {
+    showToast(errorText(e.code || e.message));
+  }
+});
+
 $('owner-save')?.addEventListener('click', async () => {
-  if (!ownerKey) return;
+  if (!ownerSecret) return;
   const title = $('owner-title').value.trim().slice(0, MAX_TITLE);
   const days = [...$('owner-days').querySelectorAll('input:checked')].map((i) => i.value).sort();
   if (!title) return showToast('房间名不能为空');
   if (!days.length) return showToast('至少留一天');
   try {
-    await rpc('room_owner_update', { p_room_key: roomKey, p_owner_key: ownerKey, p_title: title, p_days: days });
+    await rpc('room_owner_update', { p_room_key: roomKey, p_owner_key: ownerSecret, p_title: title, p_days: days });
     showToast('已保存');
     await loadRoom();
   } catch (e) {
@@ -318,9 +405,9 @@ $('owner-save')?.addEventListener('click', async () => {
 });
 
 $('owner-delete')?.addEventListener('click', async () => {
-  if (!ownerKey || !confirm('删除整个房间？所有祝福都会一起删除，不能恢复。')) return;
+  if (!ownerSecret || !confirm('删除整个房间？所有祝福都会一起删除，不能恢复。')) return;
   try {
-    await rpc('room_owner_delete', { p_room_key: roomKey, p_owner_key: ownerKey });
+    await rpc('room_owner_delete', { p_room_key: roomKey, p_owner_key: ownerSecret });
     const owners = readStore(STORE_KEYS.owner, {});
     delete owners[roomKey];
     writeStore(STORE_KEYS.owner, owners);
