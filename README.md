@@ -34,32 +34,32 @@ node scripts/self-check.mjs   # 纯逻辑：编解码往返、封存/揭晓、�
 ## 目录
 
 ```
-index.html        首页：福袋 / 写寄语 / 共享房间入口
+index.html        首页：福袋 / 送祝福红包 / 红包储藏阁入口
 card.html         红包页：#d= 解析 → 封存或揭晓
-room.html         共享房间页：创建 / 认领 / 多条祝福 / 到期揭晓 / 房主设置
+room.html         红包储藏阁页：创建 / 写多个祝福红包 / 到期揭晓 / 阁主设置
 css/style.css     红金主题、动画（尊重 prefers-reduced-motion）
 js/common.js      编解码、春节日期、主题配置
 js/home.js        首页交互
 js/card.js        红包页交互
 js/envelope.js    红包揭晓组件 + 烟花
-js/room-common.js 共享房间纯逻辑（配置、校验、payload 检查、文案）
-js/room.js        共享房间页交互（Supabase RPC）
-js/room-config.js 共享房间的 Supabase 地址与 anon key（部署时填写，留空则房间页提示未配置）
-supabase/migrations/20261218000100_shared_room.sql  建表 + RPC + RLS（手工在 SQL Editor 执行）
+js/room-common.js 红包储藏阁纯逻辑（配置、校验、payload 检查、文案）
+js/room.js        红包储藏阁页交互（Supabase RPC）
+js/room-config.js 红包储藏阁的 Supabase 地址与 anon key（部署时填写，留空则页面提示未配置）
+supabase/migrations/*.sql  建表 + RPC + RLS（按时间戳顺序在 SQL Editor 执行）
 supabase/tests/room.sql  数据库集成自检（需本地临时 PostgreSQL，见 README）
 scripts/self-check.mjs  无框架自检
 vercel.json       静态部署配置
 DEPLOY.md         部署与域名说明
 ```
 
-## 共享房间（可选，多人一个链接）
+## 红包储藏阁（可选，多人一个链接）
 
 `room.html` 是「一个房间链接，多人认领不同日期、一天可写多条祝福，跨设备同步，到期回看」的模式。它需要你自己的 Supabase 免费项目；**没有配置时房间页只显示配置提示，不会假装能用**，`index.html` 的静态单条红包完全不受影响。
 
 ### 一次性配置步骤（你来做，agent 不碰你的账号）
 
 1. 建项目：<https://supabase.com> → New project（免费层），记下 Project URL 与 `anon` public key（Project Settings → API）。**不要**把 `service_role` key 放到浏览器或仓库里。
-2. 建表：Supabase 控制台 → SQL Editor → 把 `supabase/migrations/20261218000100_shared_room.sql` 全文粘贴执行一次（可重复执行）。它只建私有 schema `room` 和 6 个 `public.room_*` 函数，不需要任何 extension。
+2. 建表：Supabase 控制台 → SQL Editor → 按时间戳顺序把 `supabase/migrations/*.sql` 逐个全文执行一次（都可重复执行）。它们只建私有 schema `room` 和 `public.room_*` 函数，不需要任何 extension。
 3. 填配置：在 `js/room-config.js` 里填 `url` 与 `anonKey`（环境变量名可对应 `PUBLIC_SUPABASE_URL` / `PUBLIC_SUPABASE_ANON_KEY`；本项目是纯静态托管，没有构建步骤，所以最终还是写进这个公开的配置文件）。
 4. 部署：照常部署到 Vercel（见 [DEPLOY.md](DEPLOY.md)）→ 打开 `/room.html` 创建房间。
 5. 可选：Database → Extensions 开 `pg_cron`，按 migration 末尾注释每小时清理过期房间。
@@ -78,12 +78,14 @@ DEPLOY.md         部署与域名说明
 前端**不能直接 SELECT 任何表**，只能用 SQL RPC（`room_create` / `room_read` / `room_claim` / `room_add_wish` / `room_delete_wish` / `room_owner_recover` / `room_owner_update` / `room_owner_delete`）：
 
 - `room_create(title, days)` → 一次返回 `room_key`、`owner_key` 和 `recovery_phrase`（如 `snowy-bell-42`，均只显示一次）。owner key 与恢复短语都不落库明文，恢复短语只存 sha256。
-- `room_read(room_key, owner_key?)` → 一次查询返回全部日期：封存日期只有 `unlocked=false`、条数、认领人；**正文是 `null`**，到期（上海时间零点）后才返回。`owner_key` 参数也接受恢复短语，可预览封存内容。
-- `room_add_wish(room_key, day, nickname, text)` → 不需要先认领，一天可以写多条；返回 `id` 和一次性的 `token`（128-bit 删除凭证）。
+- `room_read(room_key, owner_key?, view_tokens?)` → 返回平铺的**已揭晓红包列表**（`wishes`）和允许看到的**未揭晓条目**（`sealed`，只有日期/时间，没有正文）。未到日期（上海时间零点）时正文一律不返回；到期后按身份：阁主（owner key 或恢复码）全部；写帖人凭自己的私密凭证看自己那条；其他访客只看 `writer_public AND owner_public` 同时为 true 的（两个 flag 默认 false，可随时改回）。
+- `room_add_wish(room_key, day, nickname, text, public?, date_public?)` → 日期属于每个红包，不要求在储藏阁日期目录里；返回 `id` 和一次性的 `token`（私密凭证：看自己的 + 删除，泄漏后别人也能删）。`public=true` 表示同意到期后给其他访客看（仍需阁主也公开）；`date_public=true` 表示揭晓前把日期告诉阁主（正文仍然不可见）。
+- `room_writer_set_public(room_key, wish_id, token, public?, date_public?)` / `room_owner_set_public(room_key, owner_key, public)` → 双方各自随时开关；不设不可逆。
 - `room_delete_wish(room_key, wish_id, token)` → 参与者凭删除凭证删除自己的祝福，不靠设备指纹；数据库只存 token 的 sha256。
 - `room_claim(room_key, day, nickname, client_key)` → 先到先得，别人抢不走。
-- `room_owner_recover(room_key, recovery)` → 用恢复短语解锁主人视图；失败计入限速（每 IP 10 次/10 分钟、每房间 30 次/小时）。
+- `room_owner_recover(room_key, recovery)` → 用恢复短语解锁阁主视图；失败计入限速（每 IP 10 次/10 分钟、每储藏阁 30 次/小时）。
 - `room_owner_update` / `room_owner_delete` → 需要 owner key 或恢复短语；有内容的日期不能删。
+- 脏话检测：`room_add_wish` 在服务端权威校验（中英文、空格/点/leetspeak 变体），命中返回通用错误码 `content_blocked`，不回显命中词；前端只是即时提示，可能漏判/误判。
 
 ### 安全边界（诚实版）
 
@@ -104,11 +106,11 @@ Supabase 免费层常见额度：数据库约 500MB、文件存储 1GB、出站�
 - `node scripts/self-check.mjs`：前端纯逻辑（payload 形状、配置校验、清洗、错误码）。
 - `supabase/tests/room.sql`：真实 PostgreSQL 上以 anon 身份跑 RPC、RLS、注入、限流、容量断言；文件头部有启动临时容器的完整命令。没有 Supabase 项目时这就是 L3 的替代；有真实项目后再用浏览器跑一遍真链路。
 
-### 主人恢复码与删除凭证（2026-12-18 用户决策）
+### 阁主恢复码与私密凭证（2026-12-18 用户决策）
 
-- 纯匿名：不用注册/邮箱登录；主人身份靠创建时一次性显示的恢复短语（`adjective-noun-number`，如 `snowy-bell-42`），数据库只存哈希，换设备输入即可解锁主人视图。
+- 纯匿名：不用注册/邮箱登录；阁主身份靠创建时一次性显示的恢复短语（`adjective-noun-number`，如 `snowy-bell-42`），数据库只存哈希，换设备输入即可解锁阁主视图。
 - 参与者删除：写祝福时生成 128-bit 随机删除凭证，页面提示保存；本机自动记住可一键删除，换设备凭凭证仍可删。数据库只存 token 哈希，不使用任何设备指纹。
-- 旧数据兼容：已有的 `owner_hash`（旧房主 key）继续有效，旧房间的房主链接不受影响。
+- 旧数据兼容：已有的 `owner_hash`（旧阁主 key）继续有效，旧链接不受影响；`rooms.days` 保留为历史字段，新逻辑以每个红包自己的日期为准。
 
 ## 部署到 Vercel
 
