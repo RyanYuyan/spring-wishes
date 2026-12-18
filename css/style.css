@@ -319,7 +319,37 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .theme-picker input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 .theme-picker label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
 .theme-picker label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-.theme-custom { flex: 1 1 100%; margin: 0.35rem 0 0; }
+/* 自定义主题：标题区 + 输入区同一个外框卡片，内部分隔线；label 和 input 不再各自带框 */
+.theme-custom {
+  flex: 1 1 100%;
+  margin: 0.35rem 0 0;
+  gap: 0;
+  border: 1.5px solid #e3c9a8;
+  border-radius: 12px;
+  background: #fffdf8;
+  overflow: hidden;
+}
+.theme-custom label {
+  display: block;
+  min-height: 0;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-bottom: 1px solid #e3c9a8;
+  border-radius: 0;
+  background: rgba(242, 193, 78, 0.12);
+  cursor: text;
+  font-size: 0.92rem;
+}
+.theme-custom input[type="text"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.7rem 0.85rem;
+}
+.theme-custom input[type="text"]:focus-visible {
+  outline: 3px solid var(--red-soft);
+  outline-offset: -3px;
+}
 
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }
