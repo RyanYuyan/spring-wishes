@@ -224,6 +224,8 @@ summary:focus-visible {
 .pockets {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  /* 1fr 行高让九只福袋（含 5 列时的第二行）宽高完全一致 */
+  grid-auto-rows: 1fr;
   gap: 0.7rem;
 }
 @media (min-width: 640px) {
@@ -240,9 +242,12 @@ summary:focus-visible {
   padding: 0.85rem 0.4rem 0.7rem;
   cursor: pointer;
   display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
   justify-items: center;
   gap: 0.15rem;
-  min-height: 96px;
+  height: 100%;
+  min-width: 0;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .fu-pocket:hover { border-color: var(--gold); background: rgba(255, 246, 230, 0.16); transform: translateY(-2px); }
@@ -250,12 +255,15 @@ summary:focus-visible {
 .fu-pocket .p-day { font-family: var(--serif); font-weight: 700; color: var(--gold-soft); }
 .fu-pocket .p-hint {
   font-size: 0.74rem;
+  line-height: 1.45;
   color: rgba(255, 246, 230, 0.82);
   text-align: center;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  /* 完整显示文案：不截断、不加省略号 */
+  overflow-wrap: anywhere;
+}
+@media (max-width: 379px) {
+  .fu-pocket { padding: 0.7rem 0.3rem 0.6rem; }
+  .fu-pocket .p-hint { font-size: 0.7rem; }
 }
 .fu-pocket[aria-current="true"] {
   border-color: var(--gold);
@@ -326,34 +334,44 @@ textarea { min-height: 6.5rem; resize: vertical; }
   margin: 0.35rem 0 0;
   display: grid;
   grid-template-rows: auto auto;
-  gap: 0.15rem;
-  padding: 0.55rem 0.9rem 0.4rem;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem 0.6rem;
   border: 1.5px solid #e3c9a8;
   border-radius: 22px 22px 22px 8px / 22px 8px 22px 22px;
   background: #fffdf8;
 }
+/* label 与上方预设主题标签同字号同字重，让人一眼认出是可选的分类 */
 .theme-custom label {
   min-height: 0;
-  padding: 0;
+  padding: 0 0.15rem;
   border: 0;
   background: transparent;
-  color: #a0522d;
-  font-weight: 600;
-  font-size: 0.8rem;
+  color: #8a3b1f;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.5;
   cursor: text;
 }
+/* 输入框自带柔和虚线框，与外层卡片区分；仍是一个整体输入区 */
 .theme-custom input[type="text"] {
   min-width: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  min-height: 2.75rem;
+  border: 1.5px dashed rgba(179, 20, 27, 0.38);
+  border-radius: 12px;
+  background: rgba(255, 250, 240, 0.9);
   box-shadow: none;
-  padding: 0 0 0.25rem;
-  font-size: 1.02rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 1rem;
 }
+.theme-custom input[type="text"]::placeholder { color: #a9826b; }
 .theme-custom:focus-within {
   border-color: var(--red-soft);
   box-shadow: 0 0 0 3px rgba(212, 54, 47, 0.18);
+}
+.theme-custom:focus-within input[type="text"] {
+  border-style: solid;
+  border-color: var(--red-soft);
+  background: #fffdf8;
 }
 .theme-custom input[type="text"]:focus-visible { outline: none; }
 
@@ -647,3 +665,46 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .recovery-box input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
 .owner-only { border: 1px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.8rem; margin-top: 0.9rem; }
 .panel.owner-only { border-style: dashed; }
+
+/* ---------- 入口分流：送祝福 vs 我的储藏阁 ---------- */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.mode-btn {
+  appearance: none;
+  font: inherit;
+  font-weight: 700;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.6rem;
+  border: 1.5px solid #e3c9a8;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #7a0d12;
+  cursor: pointer;
+}
+.mode-btn[aria-pressed="true"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff4d6;
+}
+/* 「我的红包储藏阁」是个人空间：和上面的送礼动作隔开 */
+.space-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 2.2rem 0 0.2rem;
+  color: var(--gold-soft);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+}
+.space-divider::before,
+.space-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 193, 78, 0.5), transparent);
+}
+.personal-space { border: 1px dashed rgba(242, 193, 78, 0.45); }

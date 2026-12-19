@@ -130,10 +130,10 @@ $('wish-form').addEventListener('submit', (event) => {
 });
 $('wish-form').addEventListener('reset', () => setTimeout(updateCounter));
 
-/* ---------- 红包储藏阁入口状态：未配置就说未配置，不把本机功能说成云端 ---------- */
+/* ---------- 红包储藏阁入口状态：未开放就说未开放，不把本机功能说成云端 ---------- */
 const sharedStatus = $('shared-status');
 sharedStatus.textContent = config.error === 'missing'
-  ? '红包储藏阁未配置：需要先填 Supabase 地址与 anon key（见 README）。单条红包链接不受影响。'
+  ? '红包储藏阁还没开放。单条红包链接不受影响，可以照常送出。'
   : config.error
-    ? '红包储藏阁配置有误：检查 Supabase 地址与 anon key。单条红包链接不受影响。'
-    : '红包储藏阁已配置：多人一个链接，跨设备同步，到期一起揭晓。';
+    ? '红包储藏阁暂时打不开。单条红包链接不受影响，可以照常送出。'
+    : '红包储藏阁已开放：多人一个链接，跨设备同步，到期一起揭晓。';

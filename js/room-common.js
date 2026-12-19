@@ -131,12 +131,12 @@ export function errorText(code) {
     room_not_found: '储藏阁不存在或已过期，检查链接是否完整。',
     invalid_key: '储藏阁链接格式不对。',
     owner_denied: '阁主凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的储藏阁链接。',
-    invalid_token: '私密回执格式不对，请检查。',
+    invalid_token: '本机保存的回执信息不完整，换设备或清缓存后可能这样。',
     delete_denied: '这条红包不能这样操作。',
     wish_rejected: '这条红包被阁主拒绝了，可以修改后重新送。',
     send_denied: '这个储藏阁需要阁主确认后才能写入。',
     invalid_code: '确认码不对，或者已经被处理过了。确认码是 6 位（不含 0/O/1/I/L），找发帖人再核对一下。',
-    invalid_policy: '写策略只能是 open 或 approval。',
+    invalid_policy: '这个设置暂时不可用，换一个再试。',
     not_revealed: '这个红包还没到揭晓日期，暂时不能设置公开。',
     missing_day: '先选一个日期。',
     day_passed: '这一天已经过去了，不能再写。',
@@ -154,10 +154,10 @@ export function errorText(code) {
     days_span_too_wide: '日期跨度最多 31 天。',
     days_in_use: '选的日期里已经有红包，不能删。',
         content_blocked: '内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试。',
-    failed_to_fetch: '连不上服务器：检查网络，或 Supabase 项目是否已暂停。',
+    failed_to_fetch: '连不上服务器：检查网络后再试。',
   };
   const key = String(code || '').trim();
-  return map[key] || `出错了（${key || '未知错误'}），稍后再试。`;
+  return map[key] || '出了点问题，稍后再试。';
 }
 
 /** RSS 风格错误里取出数据库错误码（PostgREST 放在 message 里）。 */

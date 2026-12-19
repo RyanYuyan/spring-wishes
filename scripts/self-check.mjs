@@ -224,7 +224,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   // 错误码
   assert.match(errorText('room_not_found'), /不存在或已过期/);
   assert.match(errorText('rate_limited'), /太频繁/);
-  assert.match(errorText('weird_code'), /weird_code/);
+  assert.equal(errorText('weird_code'), '出了点问题，稍后再试。', '未知错误码不把内部词暴露给用户');
   assert.equal(rpcErrorCode({ message: 'rate_limited' }), 'rate_limited');
   assert.equal(rpcErrorCode(new Error('boom')).startsWith('boom'), true);
 

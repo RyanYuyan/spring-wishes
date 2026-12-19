@@ -122,16 +122,11 @@ async function rpc(name, args) {
 }
 
 function showConfigProblem() {
+  // 部署者看控制台；访客只看到一句消费品语言。
+  console.error('红包储藏阁配置问题：', config.error || '服务脚本未加载');
   $('config-error').hidden = false;
-  if (config.error === 'not_anon' || config.error === 'bad_key') {
-    $('config-error').textContent = '配置的 anon key 无效（只允许 anon key，不能放 service_role key）。';
-  } else if (config.error === 'bad_url') {
-    $('config-error').textContent = 'Supabase 地址必须是以 https:// 开头的项目地址。';
-  }
-  if (!window.supabase) {
-    $('config-error').textContent = 'Supabase 脚本没有加载成功，检查网络后再刷新。';
-  }
-  document.querySelectorAll('form, #create-panel').forEach((n) => { n.inert = true; });
+  $('create-panel').hidden = true;
+  $('room-view').hidden = true;
 }
 
 /* ---------- 渲染 ---------- */
@@ -169,7 +164,7 @@ function renderDays(payload) {
 
     if (sealedCount) {
       const box = el('p', 'sealed');
-      box.append(el('span', '', '🔒 红包已封存'), el('span', 'sealed-count', `已暴露 ${sealedCount} 条`));
+      box.append(el('span', '', '🔒 红包已封存'), el('span', 'sealed-count', `已告知日期 ${sealedCount} 条`));
       item.append(box);
     }
 
@@ -192,7 +187,7 @@ function renderDays(payload) {
             try {
               const token = myCreds()[w.id];
               await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: w.id, p_token: token, p_public: cb.checked });
-              showToast(cb.checked ? '已设为公开（还需阁主同意才会匿名推送）' : '已设为不公开');
+              showToast(cb.checked ? '已设为公开（还需阁主同意，其他访客才可能看到）' : '已设为不公开');
               await loadRoom();
             } catch (e) {
               cb.checked = !cb.checked;
@@ -274,7 +269,7 @@ function renderDrafts() {
 function resendConfirm() {
   const ok = confirm(
     '再送一次说明：\n\n' +
-    '• 没有阁码（阁主恢复码）时，你的草稿只保存在本机浏览器，清缓存/换设备就没了。\n' +
+    '• 没有阁主恢复码时，你的草稿只保存在本机浏览器，清缓存或换设备就没了。\n' +
     '• 确认码也只在本机；发给阁主后，阁主批准才会进入储藏阁。\n\n' +
     '继续发送？（取消 = 先保留草稿，并可以去创建一个自己的红包储藏阁）'
   );
@@ -349,7 +344,7 @@ function writeForm(day, payload = {}) {
         upsertDraft({ id: res.id, day, status: 'pending', body, code: res.confirm_code || '', at: res.at });
         if (res.confirm_code) showToast(`已送出，等阁主确认。确认码：${res.confirm_code}（只显示这一次，已存在本机）`);
       } else {
-        showToast('祝福已送达，揭晓前不可查看；回执只存本机');
+        showToast('祝福已送出。揭晓前看不到内容，私密回执只保存在本机');
       }
       textarea.value = '';
       pub.checked = false;
@@ -427,9 +422,41 @@ async function loadRoom() {
   }
 }
 
+/* ---------- 没有链接时：先分清「给朋友送祝福」和「我的储藏阁」 ---------- */
+function setMode(mode) {
+  const gift = mode === 'gift';
+  $('gift-panel').hidden = !gift;
+  $('mine-panel').hidden = gift;
+  $('mode-gift').setAttribute('aria-pressed', String(gift));
+  $('mode-mine').setAttribute('aria-pressed', String(!gift));
+}
+$('mode-gift')?.addEventListener('click', () => setMode('gift'));
+$('mode-mine')?.addEventListener('click', () => setMode('mine'));
+
+/* 朋友链接：粘贴完整链接（含 #r=…）后直接打开，进入送祝福页。 */
+$('gift-form')?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const raw = $('gift-link').value.trim();
+  const error = $('gift-error');
+  let target = null;
+  try {
+    target = new URL(raw);
+  } catch {
+    target = null;
+  }
+  if (!target || !parseRoomHash(target.hash)) {
+    error.textContent = '这不像一个完整的储藏阁链接，请把朋友发来的整条链接粘进来。';
+    $('gift-link').focus();
+    return;
+  }
+  error.textContent = '';
+  location.href = target.toString();
+});
+
 /* ---------- 创建房间 ---------- */
 if (!route) {
   $('create-panel').hidden = false;
+  setMode(location.hash === '#mine' ? 'mine' : 'gift');
   const daysBox = $('day-picker');
   for (const iso of defaultDays()) {
     const label = el('label', 'chip');
@@ -468,9 +495,9 @@ if (!route) {
 
 /* ---------- 分享与阁主操作 ---------- */
 $('copy-room-link')?.addEventListener('click', () => copy($('share-link').value, '储藏阁链接已复制'));
-$('copy-owner-link')?.addEventListener('click', () => copy($('owner-link').value, '阁主链接已复制，别分享给别人'));
+$('copy-owner-link')?.addEventListener('click', () => copy($('owner-link').value, '阁主专属链接已复制，别分享给别人'));
 $('copy-created-room')?.addEventListener('click', () => copy($('created-room-link').value, '储藏阁链接已复制'));
-$('copy-created-owner')?.addEventListener('click', () => copy($('created-owner-link').value, '阁主链接已复制，自己收好'));
+$('copy-created-owner')?.addEventListener('click', () => copy($('created-owner-link').value, '阁主专属链接已复制，自己收好'));
 $('copy-created-recovery')?.addEventListener('click', () => copy($('created-recovery').value, '恢复码已复制，自己收好'));
 $('go-room')?.addEventListener('click', () => { location.href = $('created-room-link').value; });
 
@@ -546,7 +573,7 @@ $('owner-policy')?.addEventListener('change', async (event) => {
   select.disabled = true;
   try {
     await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: select.value });
-    showToast(select.value === 'approval' ? '已切换：新红包需阁主确认' : '已切换：任何人都可以直接送红包');
+    showToast(select.value === 'approval' ? '已切换：新红包需要你确认' : '已切换：任何人都可以直接写祝福');
     await loadRoom();
   } catch (e) {
     showToast(errorText(e.code || e.message));
