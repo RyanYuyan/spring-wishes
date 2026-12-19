@@ -28,6 +28,32 @@ export function cleanToken(value) {
   return /^[0-9a-f]{32}$/.test(v) ? v : '';
 }
 
+/** 6 位易读确认码：去分隔符、转大写（与数据库 room.confirm_norm 一致）。 */
+export function normalizeCode(value) {
+  return String(value ?? '').trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+}
+
+/** 确认码形状：6 位，字母表不含 0/O/1/I/L。 */
+export function codeShapeOk(code) {
+  return /^[2-9A-HJ-KM-NP-Z]{6}$/.test(normalizeCode(code));
+}
+
+/**
+ * 用 room_read 的回执同步本机草稿：只改状态，不碰正文（正文只在发帖人本机）。
+ * 返回 { drafts, freshRejected }：freshRejected 是刚变成被拒的草稿 id，用于立刻通知。
+ */
+export function syncDrafts(drafts, receipts) {
+  const byId = new Map((receipts || []).map((r) => [String(r.id), r.status]));
+  const freshRejected = [];
+  const next = (drafts || []).map((d) => {
+    const status = byId.get(String(d.id));
+    if (!status || status === d.status) return d;
+    if (status === 'rejected') freshRejected.push(d.id);
+    return { ...d, status };
+  });
+  return { drafts: next, freshRejected };
+}
+
 /** 恢复短语归一化（与服务端 room.recovery_norm 一致）：小写，空格/下划线/连续横线都当一个横线。 */
 export function normalizeRecovery(value) {
   return String(value ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '-');
@@ -109,6 +135,9 @@ export function errorText(code) {
     delete_denied: '这条红包不能这样操作。',
     wish_rejected: '这条红包被阁主拒绝了，可以修改后重新送。',
     send_denied: '这个储藏阁需要阁主确认后才能写入。',
+    invalid_code: '确认码不对，或者已经被处理过了。确认码是 6 位（不含 0/O/1/I/L），找发帖人再核对一下。',
+    invalid_policy: '写策略只能是 open 或 approval。',
+    not_revealed: '这个红包还没到揭晓日期，暂时不能设置公开。',
     missing_day: '先选一个日期。',
     day_passed: '这一天已经过去了，不能再写。',
     day_full: '这一天已经写满 15 条了，换一天吧。',
@@ -139,6 +168,7 @@ export function rpcErrorCode(error) {
     'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text',
     'text_too_long', 'missing_title', 'title_too_long', 'invalid_days', 'day_out_of_range',
     'days_span_too_wide', 'days_in_use', 'content_blocked', 'wish_rejected', 'send_denied', 'failed_to_fetch',
+    'invalid_code', 'invalid_policy', 'not_revealed',
   ];
   return known.find((k) => message.includes(k)) || message.slice(0, 80);
 }
@@ -165,6 +195,14 @@ export function checkRoomPayload(data) {
     if ('text' in data.sealed) problems.push('未揭晓条目泄漏了正文');
     if (data.sealed.count !== undefined && typeof data.sealed.count !== 'number') problems.push('sealed 计数类型错误');
   }
+  if (data.receipts != null) {
+    if (!Array.isArray(data.receipts)) problems.push('receipts 类型错误');
+    for (const r of Array.isArray(data.receipts) ? data.receipts : []) {
+      if (!['pending', 'approved', 'rejected'].includes(r?.status)) problems.push(`回执状态错误：${r?.status}`);
+      if ('text' in (r || {}) || 'body' in (r || {})) problems.push('回执泄漏了正文');
+    }
+  }
+  if (data.write_policy != null && !['open', 'approval'].includes(data.write_policy)) problems.push('write_policy 类型错误');
   return problems;
 }
 

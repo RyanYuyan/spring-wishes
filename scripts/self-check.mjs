@@ -130,8 +130,8 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 // ---------- 共享房间纯逻辑 ----------
 {
   const {
-    checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel, defaultDays, errorText, hasProfanity,
-    normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, todayISO,
+    checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, defaultDays, errorText, hasProfanity,
+    normalizeCode, normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, syncDrafts, todayISO,
   } = await import('../js/room-common.js');
 
   // 删除凭证与恢复码归一化（与数据库 room.recovery_norm 一致）
@@ -190,6 +190,36 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.match(checkRoomPayload({ ...good, sealed: { count: 'x' } }).join(), /sealed 计数类型错误/);
   assert.match(checkRoomPayload({ ...good, wishes: null }).join(), /wishes 类型错误/);
   assert.match(checkRoomPayload(null).join(), /不是对象/);
+
+  // 确认码：归一化与形状（去掉 0/O/1/I/L）
+  assert.equal(normalizeCode(' ab-23 4 '), 'AB234');
+  assert.equal(codeShapeOk('AB2345'), true);
+  assert.equal(codeShapeOk('ab2345'), true, '小写也认');
+  assert.equal(codeShapeOk('AB234'), false, '必须 6 位');
+  assert.equal(codeShapeOk('AB0O15'), false, '不允许 0/O/1/L');
+  assert.equal(codeShapeOk(''), false);
+
+  // 回执同步本机草稿：只改状态，不碰正文；被拒的立刻通知一次
+  const drafts = [
+    { id: 1, status: 'pending', body: '草稿一', day: '2027-02-05' },
+    { id: 2, status: 'pending', body: '草稿二', day: '2027-02-06' },
+    { id: 3, status: 'rejected', body: '已处理', day: '2027-02-07' },
+  ];
+  const synced = syncDrafts(drafts, [
+    { id: 1, status: 'approved' }, { id: 2, status: 'rejected' }, { id: 3, status: 'rejected' },
+  ]);
+  assert.deepEqual(synced.freshRejected, [2], '只有刚被拒的通知一次');
+  assert.equal(synced.drafts[0].status, 'approved');
+  assert.equal(synced.drafts[1].status, 'rejected');
+  assert.equal(synced.drafts[1].body, '草稿二', '回执同步不碰正文');
+  assert.deepEqual(syncDrafts(drafts, []).drafts, drafts, '没有回执时原样返回');
+
+  // 回执形状：绝不带正文
+  const withReceipts = { ...good, write_policy: 'approval', pending: 0, receipts: [{ id: 1, day: '2027-02-05', status: 'pending', at: 'x' }] };
+  assert.deepEqual(checkRoomPayload(withReceipts), [], '合法回执');
+  assert.match(checkRoomPayload({ ...withReceipts, receipts: [{ id: 1, status: 'pending', text: '泄漏' }] }).join(), /回执泄漏了正文/);
+  assert.match(checkRoomPayload({ ...withReceipts, receipts: [{ id: 1, status: 'weird' }] }).join(), /回执状态错误/);
+  assert.match(checkRoomPayload({ ...withReceipts, write_policy: 'closed' }).join(), /write_policy 类型错误/);
 
   // 错误码
   assert.match(errorText('room_not_found'), /不存在或已过期/);
