@@ -166,6 +166,8 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(roomConfig('?supabase=http://localhost:54321&anon=' + jwt({ role: 'anon' })).error, '', '本地开发允许 http://localhost');
   assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=nope').error, 'bad_key');
   assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=' + jwt({ role: 'service_role' })).error, 'not_anon', '拒绝 service_role');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=sb_publishable_AbC123_-xyz').error, '', '接受新版 publishable key');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=sb_secret_AbC123_-xyz').error, 'bad_key', '拒绝 secret key');
   assert.equal(roomConfig('?supabase=https://x.supabase.co/&anon=' + jwt({ role: 'anon' })).error, '');
   assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=' + jwt({ role: 'anon' })).url, 'https://x.supabase.co', '去掉结尾斜杠');
 

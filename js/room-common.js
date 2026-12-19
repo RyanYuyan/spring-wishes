@@ -12,8 +12,9 @@ export const MAX_DAYS = 9;
 // 部署时在 room.html 的 <head> 里设置；也可以用 ?supabase=https://xxx.supabase.co 临时试用。
 export const SUPABASE_URL = globalThis.SPRING_WISHES_SUPABASE?.url || '';
 export const SUPABASE_ANON_KEY = globalThis.SPRING_WISHES_SUPABASE?.anonKey || '';
-// 只允许正式 anon key（JWTs 里的 role 必须是 anon）。service_role 绝不该出现在浏览器。
-const ANON_KEY_SHAPE = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+// 只允许公开 key：新版 sb_publishable_…，或旧版 anon JWT（role 必须是 anon）。
+// service_role / sb_secret_… 绝不该出现在浏览器。
+const ANON_KEY_SHAPE = /^(sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/;
 
 export const STORE_KEYS = {
   owner: 'spring-wishes.room.owner.v1', // 阁主 key（本机）
@@ -74,6 +75,7 @@ export function roomConfig(search = '') {
     return { url, anonKey, error: 'bad_url' };
   }
   if (!ANON_KEY_SHAPE.test(anonKey)) return { url, anonKey, error: 'bad_key' };
+  if (anonKey.startsWith('sb_publishable_')) return { url, anonKey, error: '' };
   try {
     const payload = JSON.parse(atob(anonKey.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
     if (payload?.role && payload.role !== 'anon') return { url, anonKey, error: 'not_anon' };
