@@ -9,8 +9,9 @@
  */
 
 import {
-  MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, cleanBody, cleanNickname, cleanToken, dayEmoji, dayLabel,
-  defaultDays, errorText, hasProfanity, normalizeRecovery, parseRoomHash, randomUUID, roomConfig, roomLink, rpcErrorCode,
+  MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel,
+  defaultDays, errorText, hasProfanity, normalizeCode, normalizeRecovery, parseRoomHash, randomUUID, roomConfig, roomLink,
+  rpcErrorCode, syncDrafts,
 } from './room-common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -48,6 +49,28 @@ function saveCred(wishId, token) {
 function dropCred(wishId) {
   const all = readStore(STORE_KEYS.creds, {});
   if (all[roomKey]) { delete all[roomKey][wishId]; writeStore(STORE_KEYS.creds, all); }
+}
+
+/* ---------- 本机草稿（被拒/待审红包） ----------
+ * 正文只在发帖人本机：数据库不返回 pending/rejected 的正文，也不返回确认码明文。
+ * ponytail: 没有阁码时草稿无法跨设备找回（服务端不存明文、也不回传正文）；这是已知上限。
+ */
+let editingDraftId = null;
+function myDrafts() {
+  return roomKey ? readStore(STORE_KEYS.drafts, {})[roomKey] || [] : [];
+}
+function saveDrafts(list) {
+  if (!roomKey) return;
+  const all = readStore(STORE_KEYS.drafts, {});
+  if (list.length) all[roomKey] = list; else delete all[roomKey];
+  writeStore(STORE_KEYS.drafts, all);
+}
+function upsertDraft(draft) {
+  saveDrafts([...myDrafts().filter((d) => d.id !== draft.id), draft]);
+}
+function dropDraft(id) {
+  saveDrafts(myDrafts().filter((d) => d.id !== id));
+  if (editingDraftId === id) editingDraftId = null;
 }
 
 /* ---------- 小工具 ---------- */
@@ -158,13 +181,34 @@ function renderDays(payload) {
         whead.append(el('span', 'wish-who', w.nickname), el('span', 'wish-no', `#${w.id}`));
         if (w.writer_public) whead.append(el('span', 'wish-no', '公开'));
         card.append(whead, el('p', 'wish-text', w.text));
-        // ponytail: 发出后的公开决定不可改；私密回执只用于本机识别，不提供修改入口。
+        // 写帖人公开 RPC 严格受限：只有已揭晓的红包、凭本机回执才能设置 writer_public。
+        if (w.mine) {
+          const label = el('label', 'chip');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(w.writer_public);
+          cb.addEventListener('change', async () => {
+            cb.disabled = true;
+            try {
+              const token = myCreds()[w.id];
+              await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: w.id, p_token: token, p_public: cb.checked });
+              showToast(cb.checked ? '已设为公开（还需阁主同意才会匿名推送）' : '已设为不公开');
+              await loadRoom();
+            } catch (e) {
+              cb.checked = !cb.checked;
+              cb.disabled = false;
+              showToast(errorText(e.code || e.message));
+            }
+          });
+          label.append(cb, ' 到期后允许匿名推送（双方同意才可见）');
+          card.append(label);
+        }
         wishes.append(card);
       }
       item.append(wishes);
     }
 
-    if (!ownerMode) item.append(writeForm(day));
+    if (!ownerMode) item.append(writeForm(day, payload));
     list.append(item);
   }
   if (ownerMode && totalSealed) {
@@ -174,15 +218,82 @@ function renderDays(payload) {
     item.append(box);
     list.append(item);
   }
+  renderDrafts();
 }
 
-function writeForm(day) {
+/* ---------- 我的红包草稿：pending / rejected，正文与确认码只在本机 ---------- */
+function renderDrafts() {
+  const panel = $('drafts-panel');
+  const list = $('drafts');
+  const drafts = myDrafts();
+  panel.hidden = !drafts.length;
+  list.replaceChildren();
+  for (const d of drafts) {
+    const card = el('article', 'wish draft');
+    const head = el('div', 'wish-head');
+    const status = d.status === 'rejected' ? '被阁主拒绝' : d.status === 'approved' ? '已通过' : '等阁主确认';
+    head.append(el('span', 'wish-who', `${dayLabel(d.day)} · ${status}`));
+    card.append(head);
+    card.append(el('p', 'wish-text', d.body));
+    if (d.code && d.status === 'pending') {
+      const code = el('p', 'hint', `确认码：${d.code}`);
+      code.dataset.code = d.code;
+      card.append(code, el('p', 'hint', '把确认码发给阁主。码只用于这一条，不能登录或预览正文。'));
+    }
+    if (d.status === 'rejected') {
+      card.append(el('p', 'hint', '红包被拒了，草稿还在本机，可以改完再送一次。'));
+    }
+    if (d.status !== 'approved') {
+      const row = el('div', 'claim-row');
+      const edit = el('button', 'btn btn--small', '编辑并再送');
+      edit.type = 'button';
+      edit.addEventListener('click', () => {
+        editingDraftId = d.id;
+        document.querySelector(`.day-card[data-day="${d.day}"]`)?.scrollIntoView({ block: 'center' });
+        loadRoom();
+        showToast('在这天的输入框里修改后重新送');
+      });
+      const del = el('button', 'btn btn--small btn--ghost', '丢弃草稿');
+      del.type = 'button';
+      del.addEventListener('click', () => {
+        if (!confirm('丢弃这条草稿？正文只在本机，丢了就找不回。')) return;
+        dropDraft(d.id);
+        renderDrafts();
+      });
+      row.append(edit, del);
+      card.append(row);
+    }
+    list.append(card);
+  }
+}
+
+/**
+ * 再送一次前的说明：没有阁码时草稿只在本机，清缓存就没了。
+ * confirm=true 才继续；取消则保留草稿并引导创建自己的储藏阁。
+ */
+function resendConfirm() {
+  const ok = confirm(
+    '再送一次说明：\n\n' +
+    '• 没有阁码（阁主恢复码）时，你的草稿只保存在本机浏览器，清缓存/换设备就没了。\n' +
+    '• 确认码也只在本机；发给阁主后，阁主批准才会进入储藏阁。\n\n' +
+    '继续发送？（取消 = 先保留草稿，并可以去创建一个自己的红包储藏阁）'
+  );
+  if (!ok) {
+    showToast('草稿已保留。想长期保存，可以开一个自己的红包储藏阁');
+    $('go-own-room')?.focus();
+  }
+  return ok;
+}
+
+function writeForm(day, payload = {}) {
   const form = el('form', 'write-form');
+  const editing = myDrafts().find((d) => d.id === editingDraftId && d.day === day);
   const textarea = el('textarea');
   textarea.rows = 3;
   textarea.maxLength = 1500;
   textarea.placeholder = '写一条祝福，可以写多条……';
   textarea.setAttribute('aria-label', `${dayLabel(day)} 的祝福`);
+  if (editing) textarea.value = editing.body;
   const warn = el('p', 'hint', '');
   warn.hidden = true;
   const pubLabel = el('label', 'chip');
@@ -194,9 +305,16 @@ function writeForm(day) {
   datePub.type = 'checkbox';
   dateLabel.append(datePub, ' 揭晓前把日期告诉阁主（正文仍然看不到）');
   datePub.checked = true;
-  const send = el('button', 'btn btn--small', '🧧 送出祝福');
+  const policyHint = el('p', 'hint', payload.write_policy === 'approval' ? '这个储藏阁需要阁主确认：送出后先得到 6 位确认码。' : '');
+  const send = el('button', 'btn btn--small', editing ? '🧧 修改后再送' : '🧧 送出祝福');
   send.type = 'submit';
-  form.append(textarea, warn, pubLabel, dateLabel, send);
+  form.append(textarea, warn, policyHint, pubLabel, dateLabel, send);
+  if (editing) {
+    const cancel = el('button', 'btn btn--small btn--ghost', '取消编辑');
+    cancel.type = 'button';
+    cancel.addEventListener('click', () => { editingDraftId = null; loadRoom(); });
+    form.append(cancel);
+  }
   textarea.addEventListener('input', () => {
     const hit = hasProfanity(textarea.value);
     warn.hidden = !hit;
@@ -220,17 +338,24 @@ function writeForm(day) {
       showToast('内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试');
       return;
     }
+    if (editing && !resendConfirm()) return;
     send.disabled = true;
     try {
       const res = await rpc('room_add_wish', { p_room_key: roomKey, p_day: day, p_nickname: nickname, p_text: body, p_public: pub.checked, p_date_public: datePub.checked });
       writeStore(STORE_KEYS.nick, nickname);
       if (res?.id && res?.token) saveCred(res.id, res.token);
+      if (editing) dropDraft(editing.id);
+      if (res?.status === 'pending') {
+        upsertDraft({ id: res.id, day, status: 'pending', body, code: res.confirm_code || '', at: res.at });
+        if (res.confirm_code) showToast(`已送出，等阁主确认。确认码：${res.confirm_code}（只显示这一次，已存在本机）`);
+      } else {
+        showToast('祝福已送达，揭晓前不可查看；回执只存本机');
+      }
       textarea.value = '';
       pub.checked = false;
       datePub.checked = true;
       warn.hidden = true;
       // 私密回执只返回这一次；发出后不可改、不可删，揭晓前连自己也不能看正文。
-      showToast('祝福已送达，揭晓前不可查看；回执只存本机');
       await loadRoom();
     } catch (e) {
       showToast(errorText(e.code || e.message));
@@ -257,9 +382,15 @@ function renderOwner(payload) {
     label.append(cb, ` ${dayLabel(day)}`);
     chips.append(label);
   }
-  $('owner-preview').textContent = '主人可管理房间并在揭晓后看到全部祝福；确认码只用于确认发送，不能预览未揭晓正文。';
+  $('owner-preview').textContent = '阁主可管理储藏阁、切换写策略、按确认码批准或拒绝红包。揭晓后能看到全部正文；确认码只用于审核，不能预览未揭晓正文。';
   const pub = $('owner-public');
   if (pub) pub.checked = Boolean(payload.owner_public);
+  const policy = $('owner-policy');
+  if (policy) policy.value = payload.write_policy === 'approval' ? 'approval' : 'open';
+  const pending = $('owner-pending');
+  if (pending) pending.textContent = `待确认 ${Number(payload.pending || 0)} 条`;
+  const reviewPanel = $('review-panel');
+  if (reviewPanel) reviewPanel.hidden = payload.write_policy !== 'approval' && !Number(payload.pending || 0);
 }
 
 /* ---------- 数据加载 ---------- */
@@ -270,6 +401,10 @@ async function loadRoom() {
     const data = await rpc('room_read', { p_room_key: roomKey, p_owner_key: ownerSecret || null, p_view_tokens: tokens.length ? tokens : null });
     const problems = checkRoomPayload(data);
     if (problems.length) throw new Error(problems.join('；'));
+    // 用回执同步本机草稿：被拒的立刻弹出通知，正文不动。
+    const { drafts, freshRejected } = syncDrafts(myDrafts(), data.receipts);
+    saveDrafts(drafts);
+    if (freshRejected.length) showToast('有红包被阁主拒绝了：草稿还在本机，可以修改后再送');
     $('room-title').textContent = data.title;
     document.title = `${data.title} · 红包储藏阁`;
     renderDays(data);
@@ -402,6 +537,40 @@ $('owner-public')?.addEventListener('change', async (event) => {
     box.checked = !box.checked;
     box.disabled = false;
     showToast(errorText(e.code || e.message));
+  }
+});
+
+$('owner-policy')?.addEventListener('change', async (event) => {
+  if (!ownerSecret) return;
+  const select = event.target;
+  select.disabled = true;
+  try {
+    await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: select.value });
+    showToast(select.value === 'approval' ? '已切换：新红包需阁主确认' : '已切换：任何人都可以直接送红包');
+    await loadRoom();
+  } catch (e) {
+    showToast(errorText(e.code || e.message));
+    select.disabled = false;
+  }
+});
+
+$('review-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!ownerSecret) return;
+  const code = normalizeCode($('review-code').value);
+  if (!codeShapeOk(code)) return showToast('确认码是 6 位，不含 0/O/1/I/L');
+  const approve = event.submitter?.value !== 'reject';
+  const btnRow = event.target.querySelectorAll('button');
+  btnRow.forEach((b) => { b.disabled = true; });
+  try {
+    const res = await rpc('room_review_wish', { p_room_key: roomKey, p_owner_key: ownerSecret, p_code: code, p_approve: approve });
+    $('review-code').value = '';
+    showToast(res?.status === 'approved' ? '已批准，红包进入储藏阁' : '已拒绝');
+    await loadRoom();
+  } catch (e) {
+    showToast(errorText(e.code || e.message));
+  } finally {
+    btnRow.forEach((b) => { b.disabled = false; });
   }
 });
 

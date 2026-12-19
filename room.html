@@ -95,7 +95,7 @@
 
       <section id="recover-panel" class="panel" aria-labelledby="recover-title">
         <h2 id="recover-title">我是阁主</h2>
-        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建储藏阁时拿到的阁主恢复码（如 snowy-bell-42）解锁管理。阁主只在揭晓后能看全部正文；确认码只确认发送。</p>
+        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建储藏阁时拿到的阁主恢复码（如 snowy-bell-42）解锁管理。阁主只在揭晓后能看全部正文；确认码只用于审核，不能预览正文。</p>
         <form id="recover-form">
           <div class="field">
             <label for="recover-input">阁主恢复码</label>
@@ -109,7 +109,7 @@
 
       <section id="join-panel" class="panel" aria-labelledby="join-title" hidden>
         <h2 id="join-title">留下你的名字</h2>
-        <p id="join-owner-hint" class="hint" hidden>阁主视图已解锁：可以改标题/日期、设置是否公开或删除储藏阁。揭晓后阁主能看到全部正文；确认码只确认发送，不能预览未揭晓正文。</p>
+        <p id="join-owner-hint" class="hint" hidden>阁主视图已解锁：可以改标题/日期、切换写策略、设置是否公开或删除储藏阁。揭晓后阁主能看到全部正文；确认码只用于审核，不能预览未揭晓正文。</p>
         <div class="field">
           <label for="nickname">昵称</label>
           <input id="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="小周">
@@ -124,6 +124,13 @@
           <label for="owner-title">储藏阁名</label>
           <input id="owner-title" type="text" maxlength="30">
         </div>
+        <div class="field">
+          <label for="owner-policy">写策略</label>
+          <select id="owner-policy">
+            <option value="open">任何人可写</option>
+            <option value="approval">需要阁主确认（输入 6 位确认码）</option>
+          </select>
+        </div>
         <fieldset class="day-picker-field">
           <legend>日期目录（历史兼容；日期属于每个红包）</legend>
           <div id="owner-days" class="chips"></div>
@@ -135,10 +142,31 @@
         <label class="chip"><input id="owner-public" type="checkbox"> 到期后允许其他访客看公开的祝福（双方都同意才可见）</label>
       </section>
 
+      <section id="review-panel" class="panel owner-only" aria-labelledby="review-title" hidden>
+        <h2 id="review-title">按确认码审核</h2>
+        <p class="hint" style="margin-bottom:0.6rem">发帖人会把 6 位确认码发给你（不含 0/O/1/I/L）。<span id="owner-pending"></span>批准后红包进入储藏阁；拒绝后发帖人本机会收到通知，草稿仍归他。审核接口不会返回正文。</p>
+        <form id="review-form">
+          <div class="field">
+            <label for="review-code">确认码</label>
+            <input id="review-code" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="AB23CD">
+          </div>
+          <div class="fieldset-row">
+            <button class="btn btn--small" type="submit" value="approve">✅ 批准</button>
+            <button class="btn btn--small btn--danger" type="submit" value="reject">✖ 拒绝</button>
+          </div>
+        </form>
+      </section>
+
       <section aria-labelledby="days-title">
         <h2 id="days-title" class="section-title">红包与日期</h2>
         <p class="section-note">未揭晓的红包不显示内容；到期后按身份显示。日期属于每个红包，一天可以写多个。</p>
         <ul id="days" class="days"></ul>
+      </section>
+
+      <section id="drafts-panel" class="panel" aria-labelledby="drafts-title" hidden>
+        <h2 id="drafts-title">我的红包草稿</h2>
+        <p class="hint">待确认 / 被拒的红包正文与确认码只在本机浏览器。清缓存或换设备就找不回（没有阁码时）。想长期保存，可以 <a id="go-own-room" href="room.html">开一个自己的红包储藏阁</a>。</p>
+        <div id="drafts" class="wishes"></div>
       </section>
     </div>
 
