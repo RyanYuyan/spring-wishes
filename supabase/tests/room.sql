@@ -107,7 +107,7 @@ select pg_temp.throws(format('select public.room_add_wish(%L, current_date + 500
 select pg_temp.throws(format('select public.room_add_wish(%L, null, ''a'', ''x'')', :'room_key'), 'missing_day', 'null day');
 select pg_temp.throws(format('select public.room_add_wish(%L, ''2027-02-05'', null, ''x'')', :'room_key'), 'missing_nickname', 'null nickname');
 -- 日期属于红包：不在 rooms.days 里的日期也能写
-select public.room_add_wish(:'room_key', '2026-12-18', '独立日期', '日期不属于房间白名单也能写') as free_day \gset
+select public.room_add_wish(:'room_key', current_date, '独立日期', '日期不属于房间白名单也能写') as free_day \gset
 select pg_temp.ok((:'free_day'::jsonb ->> 'id') is not null, 'date independent of rooms.days');
 -- SQL injection 尝试：参数整体被当成普通文本，不执行
 select public.room_add_wish(:'room_key', '2027-02-05', 'a', 'x''); drop table room.wishes; --') as inj \gset
@@ -221,10 +221,20 @@ select public.room_read(:'rkey', null, array[repeat('0', 32)]) as vrd2 \gset
 select pg_temp.ok((:'vrd2'::jsonb -> 'wishes') = '[]'::jsonb, 'wrong token sees nothing');
 
 -- 发出后写帖人不可改公开、不可删除：旧 RPC 即使存在也不能改动已发出的红包
-select pg_temp.throws(format('select public.room_writer_set_public(%L, %s, %L, true)', :'rkey', :'wid', :'wtoken'), 'permission denied for function room_writer_set_public', 'writer cannot reopen public flag');
+select pg_temp.throws(format('select public.room_writer_set_public(%L, %s::bigint, %L, true, true)', :'rkey', :'wid', :'wtoken'), 'function public.room_writer_set_public(unknown, bigint, unknown, boolean, boolean) does not exist', 'writer cannot change date_public via old signature');
 select pg_temp.throws(format('select public.room_delete_wish(%L, %s, %L)', :'rkey', :'wid', :'wtoken'), 'permission denied for function room_delete_wish', 'writer cannot delete sent wish');
 select public.room_read(:'rkey', null, array[:'wtoken']) as wrd2 \gset
 select pg_temp.ok((:'wrd2'::jsonb #>> '{wishes,0,text}') = '可以删的祝福', 'writer still sees own revealed wish');
+
+-- 写帖人公开 RPC：已揭晓后只能改 writer_public
+select public.room_writer_set_public(:'rkey', :'wid', :'wtoken', true) as wpub \gset
+select pg_temp.ok((:'wpub')::boolean, 'writer can set writer_public after reveal');
+select public.room_read(:'rkey', null, array[:'wtoken']) as wrd3 \gset
+select pg_temp.ok((:'wrd3'::jsonb #>> '{wishes,0,writer_public}')::boolean = true, 'writer_public updated');
+select pg_temp.throws(format('select public.room_writer_set_public(%L, %s, %L, true)', :'rkey', :'wid', repeat('0', 32)), 'delete_denied', 'wrong token cannot set public');
+select public.room_add_wish(:'rkey', current_date + 3, '未来人', '还没揭晓的祝福') as fw \gset
+select (:'fw'::jsonb ->> 'id') as fwid, (:'fw'::jsonb ->> 'token') as fwtoken \gset
+select pg_temp.throws(format('select public.room_writer_set_public(%L, %s, %L, true)', :'rkey', :'fwid', :'fwtoken'), 'not_revealed', 'writer_public not allowed before reveal');
 
 -- 脏话检测：中英文变体命中，正常词不误伤；错误码不回显命中词
 select pg_temp.throws(format('select public.room_add_wish(%L, current_date, ''a'', ''傻 逼'')', :'rkey'), 'content_blocked', 'chinese profanity with space');
@@ -246,9 +256,91 @@ select pg_temp.ok((select owner_recovery_hash from room.rooms where key_hash = r
 set role anon;
 select pg_temp.ok(public.room_owner_delete(:'rkey', :'rphrase'), 'recovery phrase can delete room');
 
+-- ---------- 阁主确认（approval）写策略 + 6 位确认码（20261218000700/800.sql） ----------
 reset role;
+delete from room.rate;
+set role anon;
+select public.room_create('审批储藏阁', array[current_date]) as aprec \gset
+select (:'aprec'::jsonb ->> 'room_key') as akey,
+       (:'aprec'::jsonb ->> 'owner_key') as aowner,
+       (:'aprec'::jsonb ->> 'recovery_phrase') as aphrase \gset
+select pg_temp.ok((public.room_read(:'akey') ->> 'write_policy') = 'open', 'write_policy defaults to open');
 
--- ---------- service_role：默认没有 room schema 权限（浏览器永远不该持这个 key，这里只是检查默认授权） ----------
+-- 只有阁主能切换策略
+select pg_temp.throws(format('select public.room_owner_set_policy(%L, %L, ''approval'')', :'akey', repeat('0', 32)), 'owner_denied', 'policy needs owner key');
+select pg_temp.throws(format('select public.room_owner_set_policy(%L, %L, ''closed'')', :'akey', :'aowner'), 'invalid_policy', 'policy must be open/approval');
+select public.room_owner_set_policy(:'akey', :'aowner', 'approval') as apol \gset
+select pg_temp.ok((:'apol'::jsonb ->> 'write_policy') = 'approval', 'owner switched to approval');
+
+-- approval 模式：送出即 pending，返回 6 位易读码（不含 0/O/1/I/L）
+select public.room_add_wish(:'akey', current_date, '访客甲', '待审的祝福正文A') as aw1 \gset
+select (:'aw1'::jsonb ->> 'id') as awid, (:'aw1'::jsonb ->> 'token') as awtoken,
+       (:'aw1'::jsonb ->> 'confirm_code') as acode \gset
+select pg_temp.ok((:'aw1'::jsonb ->> 'status') = 'pending', 'approval send is pending');
+select pg_temp.ok(:'acode' ~ '^[2-9A-HJ-KM-NP-Z]{6}$', 'confirm code is 6 readable chars');
+
+-- pending 不进墙、不进 sealed 计数：任何人都看不到正文；阁主只看到待确认数
+select public.room_read(:'akey') as av \gset
+select pg_temp.ok((:'av'::jsonb -> 'wishes') = '[]'::jsonb, 'pending not on revealed wall');
+select pg_temp.ok((:'av'::jsonb -> 'sealed') = 'null'::jsonb, 'pending not counted as sealed for visitor');
+select pg_temp.ok(position('待审的祝福正文A' in :'av') = 0, 'visitor payload has no pending body');
+select public.room_read(:'akey', :'aowner') as ao \gset
+select pg_temp.ok((:'ao'::jsonb ->> 'pending')::int = 1, 'owner sees pending count');
+select pg_temp.ok((:'ao'::jsonb -> 'wishes') = '[]'::jsonb, 'owner wall has no pending body');
+select pg_temp.ok(position('待审的祝福正文A' in :'ao') = 0, 'owner payload has no pending body');
+select public.room_read(:'akey', null, array[:'awtoken']) as awr \gset
+select pg_temp.ok(position('待审的祝福正文A' in :'awr') = 0, 'writer payload has no pending body');
+select pg_temp.ok((:'awr'::jsonb #>> '{receipts,0,status}') = 'pending', 'writer receipt shows pending');
+select pg_temp.ok(not ((:'awr'::jsonb -> 'receipts' -> 0) ? 'text'), 'receipt has no text');
+
+-- 确认码不是阁主凭据：不能登录、不能改储藏阁、不能预览正文
+select public.room_read(:'akey', :'acode') as afake \gset
+select pg_temp.ok((:'afake'::jsonb ->> 'owner')::boolean = false, 'confirm code is not an owner credential');
+select pg_temp.throws(format('select public.room_owner_update(%L, %L, ''被改了'', null)', :'akey', :'acode'), 'owner_denied', 'confirm code cannot change room');
+select pg_temp.throws(format('select public.room_owner_set_policy(%L, %L, ''open'')', :'akey', :'acode'), 'owner_denied', 'confirm code cannot change policy');
+select pg_temp.throws(format('select public.room_review_wish(%L, %L, %L, true)', :'akey', :'acode', :'acode'), 'owner_denied', 'confirm code cannot approve itself');
+
+-- 错误码：形状不对 / 不存在 / 已处理，全部统一 invalid_code
+select pg_temp.throws(format('select public.room_review_wish(%L, %L, ''ABCDE'', true)', :'akey', :'aowner'), 'invalid_code', 'short code rejected');
+select pg_temp.throws(format('select public.room_review_wish(%L, %L, ''AB0O1L'', true)', :'akey', :'aowner'), 'invalid_code', 'ambiguous letters rejected');
+select pg_temp.throws(format('select public.room_review_wish(%L, %L, ''AB23CD'', true)', :'akey', :'aowner'), 'invalid_code', 'unknown code rejected');
+
+-- 阁主批准：响应只有状态，没有正文
+select public.room_review_wish(:'akey', :'aowner', :'acode', true) as arev \gset
+select pg_temp.ok((:'arev'::jsonb ->> 'status') = 'approved', 'owner approved by code');
+select pg_temp.ok(not (:'arev'::jsonb ? 'text') and not (:'arev'::jsonb ? 'body'), 'review response has no body');
+select pg_temp.throws(format('select public.room_review_wish(%L, %L, %L, true)', :'akey', :'aowner', :'acode'), 'invalid_code', 'code is one-shot');
+select public.room_read(:'akey', :'aowner') as ao2 \gset
+select pg_temp.ok((:'ao2'::jsonb #>> '{wishes,0,text}') = '待审的祝福正文A', 'owner sees approved revealed text');
+
+-- 拒绝：状态转移一次性；发帖人回执变 rejected，仍拿不到正文
+select public.room_add_wish(:'akey', current_date, '访客乙', '会被拒绝的正文B') as aw2 \gset
+select (:'aw2'::jsonb ->> 'id') as aw2id, (:'aw2'::jsonb ->> 'token') as aw2token,
+       (:'aw2'::jsonb ->> 'confirm_code') as acode2 \gset
+select public.room_review_wish(:'akey', :'aowner', :'acode2', false) as arej \gset
+select pg_temp.ok((:'arej'::jsonb ->> 'status') = 'rejected', 'owner rejected by code');
+select pg_temp.ok(not (:'arej'::jsonb ? 'text'), 'reject response has no body');
+select pg_temp.throws(format('select public.room_review_wish(%L, %L, %L, true)', :'akey', :'aowner', :'acode2'), 'invalid_code', 'rejected code cannot be re-approved');
+select public.room_read(:'akey', null, array[:'aw2token']) as aw2r \gset
+select pg_temp.ok((:'aw2r'::jsonb #>> '{receipts,0,status}') = 'rejected', 'writer sees rejected status');
+select pg_temp.ok(position('会被拒绝的正文B' in :'aw2r') = 0, 'writer still gets no rejected body');
+select public.room_read(:'akey') as av2 \gset
+select pg_temp.ok(position('会被拒绝的正文B' in :'av2') = 0, 'rejected body never exposed to visitors');
+
+-- 切回 open：直接 approved，没有确认码
+select public.room_owner_set_policy(:'akey', :'aphrase', 'open') as apol2 \gset
+select public.room_add_wish(:'akey', current_date, '访客丙', '直接通过的正文C') as aw3 \gset
+select pg_temp.ok((:'aw3'::jsonb ->> 'status') = 'approved', 'open policy writes approved');
+select pg_temp.ok((:'aw3'::jsonb -> 'confirm_code') = 'null'::jsonb, 'open policy has no confirm code');
+
+-- 数据库不存明文确认码
+reset role;
+select pg_temp.ok(not exists (select 1 from room.wishes where confirm_hash = :'acode'), 'confirm code not stored in plaintext');
+select pg_temp.ok((select confirm_hash from room.wishes where id = :'awid') ~ '^[0-9a-f]{64}$', 'confirm code stored as sha256');
+set role anon;
+select public.room_owner_delete(:'akey', :'aphrase') as adel \gset
+
+reset role;
 set role service_role;
 select pg_temp.ok(has_schema_privilege('service_role', 'room', 'USAGE') = false, 'service_role default has no room schema grant');
 reset role;
