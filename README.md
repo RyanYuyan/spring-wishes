@@ -79,7 +79,10 @@ DEPLOY.md         部署与域名说明
 
 - `room_create(title, days)` → 一次返回 `room_key`、`owner_key` 和 `recovery_phrase`（如 `snowy-bell-42`，均只显示一次）。owner key 与恢复短语都不落库明文，恢复短语只存 sha256。
 - `room_read(room_key, owner_key?, view_tokens?)` → 返回平铺的**已揭晓红包列表**（`wishes`）和未揭晓计数（`sealed`，阁主看到总数或按日期数量，其他访客为 null）。未到日期（上海时间零点）时正文整条不返回，连写帖人也看不到；到期后按身份：阁主（owner key 或恢复码）全部；写帖人凭本机回执看自己那条。公开默认关闭，全局匿名推送暂缓。
-- `room_add_wish(room_key, day, nickname, text, public?, date_public?)` → 日期属于每个红包，不要求在储藏阁日期目录里；返回 `id` 和一次性 `token`（本机回执）。发出后不可改、不可删；`date_public` 默认 true，表示揭晓前向阁主暴露日期但绝不暴露正文。
+- `room_add_wish(room_key, day, nickname, text, public?, date_public?)` → 日期属于每个红包，不要求在储藏阁日期目录里；返回 `id` 和一次性 `token`（本机回执）。发出后不可改、不可删；`date_public` 默认 true，表示揭晓前向阁主暴露日期但绝不暴露正文。储藏阁是 approval 写策略时进入 pending，并额外返回一次性 6 位 `confirm_code`（明文只返回这一次，数据库只存 sha256）。
+- `room_owner_set_policy(room_key, owner_key, policy)` → 阁主切换写策略：`open`（任何人可写）或 `approval`（需阁主确认）。
+- `room_review_wish(room_key, owner_key, code, approve)` → 阁主按 6 位确认码批准或拒绝 pending 红包（一次性状态转移，限速）；响应只有 `{status}`，绝不返回正文。确认码不是阁主凭据：不能登录、不能改储藏阁、不能预览正文。
+- `room_writer_set_public(room_key, wish_id, token, public)` → 严格受限：只在红包已揭晓后可用，只能设置 `writer_public`；不能改日期、不能删除、不能改 `date_public`。
 - `room_owner_set_public(room_key, owner_key, public)` → 只有阁主可设置储藏阁公开开关；写帖人发出后不能修改。
 - `room_claim(room_key, day, nickname, client_key)` → 先到先得，别人抢不走。
 - `room_owner_recover(room_key, recovery)` → 用恢复短语解锁阁主视图；失败计入限速（每 IP 10 次/10 分钟、每储藏阁 30 次/小时）。
@@ -108,7 +111,7 @@ Supabase 免费层常见额度：数据库约 500MB、文件存储 1GB、出站�
 ### 阁主恢复码与私密凭证（2026-12-18 用户决策）
 
 - 纯匿名：不用注册/邮箱登录；阁主身份靠创建时一次性显示的恢复短语（`adjective-noun-number`，如 `snowy-bell-42`），数据库只存哈希，换设备输入即可解锁阁主视图。
-- 发出后的红包：写帖人不可改、不可删，揭晓前看不到正文；没有阁码时被拒红包只存在本机 localStorage，清缓存就没了。
+- 发出后的红包：写帖人不可改正文/日期、不可删除，揭晓前看不到正文；被拒红包的草稿与确认码只存在本机 localStorage，清缓存就没了（没有阁码时无法跨设备找回）。
 - 旧数据兼容：已有的 `owner_hash`（旧阁主 key）继续有效，旧链接不受影响；`rooms.days` 保留为历史字段，新逻辑以每个红包自己的日期为准。
 
 ## 部署到 Vercel
