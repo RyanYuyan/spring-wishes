@@ -9,6 +9,6 @@
  * 留空时储藏阁页会显示配置提示，不会假装能用；index.html 的静态单条红包不受影响。
  */
 window.SPRING_WISHES_SUPABASE = {
-  url: '',
-  anonKey: '',
+  url: 'https://iqcklqrnyzljqeupnpmc.supabase.co',
+  anonKey: 'sb_publishable_4JYN_7rlboumOlJGCfStQA_SoJv_z_z',
 };
