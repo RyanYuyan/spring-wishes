@@ -5,11 +5,25 @@
  */
 
 import assert from 'node:assert/strict';
+import { markdownToHtml } from '../js/markdown.js';
 import {
   decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
   normalizeWish, parseWishHash, revealState, splitThemeName, springStatus, stripUnsafeMarkup, themeError, themeGate,
   themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink, SPRING_DAYS, springCycleDays, dayTokens,
 } from '../js/common.js';
+
+// Markdown：嵌套列表、有序列表、引用、粗体、代码，且 HTML 被转义
+{
+  const html = markdownToHtml('# 标题\n\n- 一\n  - 二\n\n1. 甲\n2. 乙\n\n> —— 小周\n\n**加粗** 和 `代码`\n\n<script>alert(1)</script>');
+  assert.match(html, /<h3>标题<\/h3>/);
+  const flat = html.replace(/\n/g, '');
+  assert.match(flat, /<ul><li>一<\/li><ul><li>二<\/li><\/ul><\/ul>/);
+  assert.match(flat, /<ol><li>甲<\/li><li>乙<\/li><\/ol>/);
+  assert.match(html, /<blockquote>—— 小周<\/blockquote>/);
+  assert.match(html, /<strong>加粗<\/strong> 和 <code>代码<\/code>/);
+  assert.ok(!html.includes('<script>'));
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+}
 
 const wish = normalizeWish({
   to: '妈妈',

@@ -12,6 +12,7 @@ import {
   parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode,
 } from './room-common.js';
 import { SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
+import { renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
 const config = roomConfig(location.search);
@@ -142,6 +143,51 @@ Object.entries(THEMES).forEach(([key, theme], i) => {
 });
 $('theme-custom').addEventListener('focus', () => themeRow.querySelectorAll('input[name="theme"]').forEach((el) => { el.checked = false; }));
 
+/* ---------- 寄语格式工具条（所见即源码：只插入标记，随时可继续手写） ---------- */
+const textArea = $('text');
+function mdWrap(before, after = before, placeholder = '文字') {
+  const start = textArea.selectionStart;
+  const end = textArea.selectionEnd;
+  const selected = textArea.value.slice(start, end) || placeholder;
+  textArea.setRangeText(`${before}${selected}${after}`, start, end, 'select');
+  textArea.setSelectionRange(start + before.length, start + before.length + selected.length);
+  textArea.focus();
+  textArea.dispatchEvent(new Event('input'));
+}
+function mdPrefix(pattern, fallback) {
+  const pos = textArea.selectionStart;
+  const start = textArea.value.lastIndexOf('\n', pos - 1) + 1;
+  const endIndex = textArea.value.indexOf('\n', pos);
+  const end = endIndex === -1 ? textArea.value.length : endIndex;
+  const line = textArea.value.slice(start, end);
+  const next = pattern.test(line) ? line.replace(pattern, '') : `${fallback}${line}`;
+  textArea.setRangeText(next, start, end, 'end');
+  textArea.focus();
+  textArea.dispatchEvent(new Event('input'));
+}
+function mdIndent(back = false) {
+  const start = textArea.value.lastIndexOf('\n', textArea.selectionStart - 1) + 1;
+  const endIndex = textArea.value.indexOf('\n', textArea.selectionEnd);
+  const end = endIndex === -1 ? textArea.value.length : endIndex;
+  const block = textArea.value.slice(start, end);
+  const next = back ? block.replace(/^ {1,2}/gm, '') : block.replace(/^/gm, '  ');
+  textArea.setRangeText(next, start, end, 'select');
+  textArea.focus();
+  textArea.dispatchEvent(new Event('input'));
+}
+document.querySelectorAll('[data-md]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.md;
+    if (mode === 'h') mdPrefix(/^#{1,4}\s+/, '# ');
+    else if (mode === 'b') mdWrap('**');
+    else if (mode === 'ul') mdPrefix(/^[-*+]\s+/, '- ');
+    else if (mode === 'ol') mdPrefix(/^\d+\.\s+/, '1. ');
+    else if (mode === 'quote') mdPrefix(/^>\s?/, '> ');
+    else if (mode === 'indent') mdIndent();
+    else if (mode === 'outdent') mdIndent(true);
+  });
+});
+
 /* ---------- 字符计数 ---------- */
 const counter = $('counter');
 function updateCounter() {
@@ -174,7 +220,10 @@ function renderDrafts() {
     head.className = 'wish-head';
     const status = d.status === 'rejected' ? '被阁主拒绝' : d.status === 'approved' ? '已通过' : '等阁主确认';
     head.append(Object.assign(document.createElement('span'), { className: 'wish-who', textContent: `${dayLabel(d.day)} · ${status}` }));
-    card.append(head, Object.assign(document.createElement('p'), { className: 'wish-text', textContent: d.body }));
+    const draftBody = document.createElement('div');
+    draftBody.className = 'md-body';
+    renderMarkdown(draftBody, d.body);
+    card.append(head, draftBody);
     if (d.code && d.status === 'pending') {
       card.append(Object.assign(document.createElement('p'), { className: 'hint', textContent: `确认码：${d.code}` }));
       card.append(Object.assign(document.createElement('p'), { className: 'hint', textContent: '把确认码发给阁主。码只用于这一条，不能登录或预览正文。' }));
@@ -232,6 +281,11 @@ $('gift-form').addEventListener('submit', async (event) => {
       return;
     }
   }
+  if (/<\/?[a-zA-Z][^>]*>/.test(text)) {
+    error.textContent = '寄语里不能写网页标签，直接用上面的格式按钮就好。';
+    $('text').focus();
+    return;
+  }
   if (hasProfanity(to) || hasProfanity(from) || hasProfanity(text)) {
     error.textContent = '内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试。';
     return;
@@ -258,7 +312,7 @@ $('gift-form').addEventListener('submit', async (event) => {
   submitBtn.textContent = SUBMIT_TEXT;
 
   // 署名并进正文：数据库没有单独的署名列，也不新增。
-  const body = `${text}${from ? `\n—— ${from}` : ''}`;
+  const body = `${text}\n\n> —— ${from}`;
   const nickname = cleanNickname(to);
   submitBtn.disabled = true;
   try {

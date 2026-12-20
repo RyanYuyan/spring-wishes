@@ -13,6 +13,7 @@ import {
   roomLink, rpcErrorCode,
 } from './room-common.js';
 import { springCycleDays } from './common.js';
+import { renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
 const config = roomConfig(location.search);
@@ -139,7 +140,7 @@ function renderGrid(payload) {
 const letter = $('letter');
 function openLetter(w) {
   $('letter-who').textContent = `写给 ${w.nickname} 的祝福`;
-  $('letter-text').textContent = w.text;
+  renderMarkdown($('letter-text'), w.text);
   const publicRow = $('letter-public-row');
   publicRow.hidden = !w.mine;
   if (w.mine) $('letter-public').checked = Boolean(w.writer_public);

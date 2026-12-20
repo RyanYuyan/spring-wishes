@@ -25,6 +25,7 @@
 
     <section class="panel" aria-labelledby="gift-title">
       <h2 id="gift-title">准备一个祝福红包</h2>
+  <p class="md-hint">寄语支持简单格式：用 # 写标题，- 或 1. 写列表，空行分段，缩进表示层级；也支持 **加粗**、> 引用和 `代码`。</p>
       <form id="gift-form" novalidate>
         <div class="field">
           <label for="gift-link">朋友的祝福储藏阁链接<span class="req" aria-hidden="true">*</span></label>
@@ -45,6 +46,15 @@
 
         <div class="field">
           <label for="text">寄语<span class="req" aria-hidden="true">*</span></label>
+          <div class="md-toolbar" role="toolbar" aria-label="寄语格式">
+            <button type="button" data-md="h" title="标题">H</button>
+            <button type="button" data-md="b" title="加粗"><strong>B</strong></button>
+            <button type="button" data-md="ul" title="无序列表">• 列表</button>
+            <button type="button" data-md="ol" title="有序列表">1. 列表</button>
+            <button type="button" data-md="quote" title="引用">❝ 引用</button>
+            <button type="button" data-md="indent" title="增加缩进">→ 缩进</button>
+            <button type="button" data-md="outdent" title="减少缩进">← 减少</button>
+          </div>
           <textarea id="text" name="text" maxlength="1500" placeholder="新年好！愿你这一年……" required></textarea>
           <div id="counter" class="counter">0 / 1500</div>
         </div>

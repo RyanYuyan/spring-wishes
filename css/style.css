@@ -573,7 +573,6 @@ textarea { min-height: 6.5rem; resize: vertical; }
 }
 .wish-card .card-to { font-family: var(--serif); color: var(--red-deep); font-size: 1.1rem; margin: 0 0 0.6rem; }
 .wish-card .card-text {
-  white-space: pre-wrap;
   word-break: break-word;
   font-size: 1.05rem;
   line-height: 1.85;
@@ -829,6 +828,85 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .req { color: #d0021b; font-weight: 700; margin-left: 0.15em; }
 .field-label { font-weight: 700; font-size: 0.92rem; color: var(--red-deep); }
 
+.md-body, .letter-text, .card-text {
+  white-space: normal;
+  word-break: break-word;
+}
+.md-body > :first-child, .letter-text > :first-child, .card-text > :first-child { margin-top: 0; }
+.md-body > :last-child, .letter-text > :last-child, .card-text > :last-child { margin-bottom: 0; }
+.md-body p, .letter-text p, .card-text p { margin: 0 0 0.7em; }
+.md-body h3, .letter-text h3, .card-text h3,
+.md-body h4, .letter-text h4, .card-text h4 {
+  font-family: var(--serif);
+  color: var(--red-deep);
+  margin: 0.8em 0 0.4em;
+  line-height: 1.4;
+}
+.md-body h3, .letter-text h3, .card-text h3 { font-size: 1.18em; }
+.md-body h4, .letter-text h4, .card-text h4 { font-size: 1.06em; }
+.md-body ul, .md-body ol, .letter-text ul, .letter-text ol, .card-text ul, .card-text ol {
+  margin: 0.4em 0 0.8em;
+  padding-left: 1.5em;
+}
+.md-body ul, .letter-text ul, .card-text ul { list-style: disc; }
+.md-body ol, .letter-text ol, .card-text ol { list-style: decimal; }
+.md-body li, .letter-text li, .card-text li { margin: 0.2em 0; }
+.md-body blockquote, .letter-text blockquote, .card-text blockquote {
+  margin: 0.7em 0;
+  padding: 0.2em 0.8em;
+  border-left: 3px solid var(--red);
+  background: rgba(242, 193, 78, 0.14);
+  color: #6b3a2c;
+}
+.md-body code, .letter-text code, .card-text code {
+  background: #f6e7cf;
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+.md-body pre, .letter-text pre, .card-text pre {
+  background: #f6e7cf;
+  border: 1px solid #e3c9a8;
+  border-radius: 10px;
+  padding: 0.7em;
+  overflow-x: auto;
+}
+.md-body pre code, .letter-text pre code, .card-text pre code { background: none; padding: 0; }
+
+.md-hint { font-size: 0.78rem; color: #8a6a5a; margin: -0.4rem 0 0.8rem; }
+.md-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+.md-toolbar button {
+  border: 1px solid #e3c9a8;
+  background: #fffdf8;
+  color: var(--red-deep);
+  border-radius: 8px;
+  min-height: 2rem;
+  padding: 0.2rem 0.55rem;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.md-toolbar button:hover { background: #f8e8ce; border-color: var(--red); }
+
+.home-info { margin-top: 1.8rem; }
+.home-info p { margin: 0 0 0.7rem; }
+.home-info .steps { margin: 0; padding-left: 1.5rem; }
+.home-info .steps li { margin: 0.35rem 0; }
+.sr-section-title {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.help ul { margin: 0.4rem 0 0; padding-left: 1.4rem; }
+.help li { margin: 0.35rem 0; }
+.help ul ul { margin: 0.3rem 0 0.5rem; padding-left: 1.4rem; list-style: circle; }
+
 /* 送礼页：十六天日期单选 */
 .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.45rem; }
 .day-chip {
@@ -999,7 +1077,7 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 }
 .letter-close:focus-visible { outline: 3px solid var(--red-soft); outline-offset: 2px; }
 .letter-who { font-family: var(--serif); color: var(--red-deep); font-size: 1.15rem; margin: 0.2rem 0 0.8rem; }
-.letter-text { white-space: pre-wrap; word-break: break-word; line-height: 2; font-size: 1.05rem; margin: 0 0 1rem; }
+.letter-text { word-break: break-word; line-height: 1.85; font-size: 1.05rem; margin: 0 0 1rem; }
 .letter .chip { color: var(--ink); }
 
 /* 管理面板折叠在储藏阁下方 */
