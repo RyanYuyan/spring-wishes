@@ -27,8 +27,8 @@
       <h2 id="gift-title">准备一个祝福红包</h2>
       <form id="gift-form" novalidate>
         <div class="field">
-          <label for="gift-link">朋友的祝福储藏阁链接<span class="req" aria-hidden="true">*</span></label>
-          <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴朋友的祝福储藏阁链接" required>
+          <label for="gift-link">对方的祝福储藏阁链接<span class="req" aria-hidden="true">*</span></label>
+          <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴对方的祝福储藏阁链接" required>
           <p id="gift-room-title" class="hint" role="status"></p>
         </div>
 
@@ -63,11 +63,31 @@
           </div>
         </fieldset>
 
-        <p id="form-error" class="error" role="alert"></p>
+        <div class="toggle-cards">
+          <label class="toggle-card">
+            <input id="opt-public" type="checkbox">
+            <span class="toggle-ui" aria-hidden="true"></span>
+            <span>到期后允许公开</span>
+          </label>
+          <label class="toggle-card">
+            <input id="opt-date-public" type="checkbox" checked>
+            <span class="toggle-ui" aria-hidden="true"></span>
+            <span>告知揭晓日</span>
+          </label>
+        </div>
 
-        <div class="fieldset-row">
-          <button class="btn" type="submit">🧧 封存祝福，送出红包</button>
-          <button class="btn btn--ghost" type="reset">清空</button>
+        <p id="form-error" class="error" role="alert"></p>
+        <button id="gift-submit" class="visually-hidden" type="submit" tabindex="-1" aria-hidden="true">送出</button>
+
+        <div class="slide-actions">
+          <div id="submit-slide" class="slide" data-purpose="submit">
+            <span class="slide-label">滑到最右并保持 2 秒，封存祝福</span>
+            <button class="slide-knob" type="button" aria-label="滑到最右并保持 2 秒，封存祝福">🧧 滑</button>
+          </div>
+          <div id="reset-slide" class="slide slide--ghost" data-purpose="reset">
+            <span class="slide-label">滑到最右并保持 2 秒，清空</span>
+            <button class="slide-knob" type="button" aria-label="滑到最右并保持 2 秒，清空">🧹 滑</button>
+          </div>
         </div>
       </form>
     </section>

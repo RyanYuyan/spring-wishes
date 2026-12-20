@@ -28,6 +28,7 @@
     <section id="vault-entry" class="panel vault-entry" aria-labelledby="entry-title" hidden>
       <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
       <div class="vault-entry-actions">
+        <button id="resume-vault" class="btn btn--block" type="button" hidden>🏮 继续上次的祝福储藏阁</button>
         <button id="register-toggle" class="btn btn--block" type="button" aria-haspopup="dialog">🏮 创建祝福储藏阁</button>
         <button id="recover-toggle" class="btn btn--ghost btn--block" type="button" aria-haspopup="dialog">🔑 打开祝福储藏阁</button>
       </div>
@@ -50,8 +51,9 @@
         <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
         <h2 id="recover-dialog-title">打开祝福储藏阁</h2>
         <div class="field">
-          <label for="recover-input">祝福储藏阁码</label>
-          <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入您的祝福储藏阁码">
+          <label for="recover-input">储藏阁链接 + 阁主恢复码</label>
+          <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴储藏阁链接，再附上恢复码">
+          <p class="hint">有阁主专属链接就直接粘贴链接；恢复码只在换设备或清缓存后需要，和链接一起粘贴即可，单独一个码认不出储藏阁。</p>
         </div>
         <button class="btn btn--block" type="submit" value="open">🧰 打开</button>
       </form>
@@ -70,7 +72,7 @@
       </div>
       <div class="field owner-only">
         <label for="created-owner-link">阁主专属链接</label>
-        <p class="hint hint--center">禁止分享！用于管理储藏阁。</p>
+        <p class="hint">日常一键打开和管理用，别分享。</p>
         <div class="copy-row">
           <input id="created-owner-link" type="text" readonly>
           <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制链接</button>
@@ -78,7 +80,7 @@
       </div>
       <div class="field recovery-box">
         <label for="created-recovery">阁主恢复码</label>
-        <p class="hint hint--center">跨设备找回用，只显示这一次。换设备或清缓存后可用它解锁阁主视图，请自行保存。</p>
+        <p class="hint">备用超级凭证：换设备或清缓存、专属链接拿不到时，用它恢复阁主视图。只显示这一次，请自行保存。</p>
         <div class="copy-row">
           <input id="created-recovery" type="text" readonly>
           <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">🗝 复制恢复码</button>
@@ -90,6 +92,7 @@
     <div id="vault-view" hidden>
       <div class="vault-bar">
         <h2 id="vault-title" class="vault-title">祝福储藏阁</h2>
+        <button id="switch-vault" class="btn btn--small btn--ghost" type="button">打开另一个祝福储藏阁</button>
       </div>
 
       <div class="wood-frame">
@@ -97,74 +100,83 @@
       </div>
       <p id="sealed-total" class="sealed-total" hidden></p>
 
-      <details id="manage-fold" class="panel manage-fold">
-        <summary>分享与阁主管理</summary>
-
-        <div class="field">
-          <label for="share-link">储藏阁链接</label>
-          <input id="share-link" type="text" readonly>
-        </div>
-        <div class="fieldset-row">
-          <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
-        </div>
-        <div id="owner-link-row" class="field owner-only" hidden>
-          <label for="owner-link">阁主专属链接（管理和删除用，别分享）</label>
-          <input id="owner-link" type="text" readonly>
-        </div>
-        <div class="fieldset-row">
-          <button id="copy-owner-link" class="btn btn--small btn--ghost" type="button" hidden>🔑 复制阁主专属链接</button>
-        </div>
-
-        <form id="recover-form-inroom" class="recovery-box" hidden>
-          <div class="field">
-            <label for="recover-input-inroom">阁主恢复码</label>
-            <input id="recover-input-inroom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="snowy-bell-42">
-          </div>
-          <div class="fieldset-row">
-            <button class="btn btn--small" type="submit">🔓 解锁阁主视图</button>
-          </div>
-        </form>
-
-        <section id="owner-panel" class="owner-only" hidden>
-          <h3>阁主设置</h3>
-          <p id="owner-preview" class="hint"></p>
-          <div class="field">
-            <label for="owner-title">储藏阁名</label>
-            <input id="owner-title" type="text" maxlength="30">
-          </div>
-          <div class="field">
-            <label for="owner-policy">谁能写祝福</label>
-            <select id="owner-policy">
-              <option value="open">任何人都可以写</option>
-              <option value="approval">先给我确认（发帖人把 6 位确认码发给我）</option>
-            </select>
-          </div>
-          <fieldset class="day-picker-field">
-            <legend>储藏阁的日期</legend>
-            <div id="owner-days" class="chips"></div>
-          </fieldset>
-          <div class="fieldset-row">
-            <button id="owner-save" class="btn btn--small" type="button">保存</button>
-            <button id="owner-delete" class="btn btn--small btn--danger" type="button">删除储藏阁</button>
-          </div>
-          <label class="chip"><input id="owner-public" type="checkbox"> 到期后允许其他访客看公开的祝福（双方都同意才可见）</label>
-        </section>
-
-        <section id="review-panel" class="owner-only" hidden>
-          <h3>按确认码审核</h3>
+      <div class="manage-wrap">
+        <details id="review-fold" class="panel manage-fold review-fold owner-only" hidden>
+          <summary>按确认码审核</summary>
           <p id="owner-pending" class="hint"></p>
           <form id="review-form">
             <div class="field">
               <label for="review-code">确认码</label>
-              <input id="review-code" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="AB23CD">
+              <input id="review-code" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="AB23CD" inputmode="latin" autocapitalize="characters">
+              <p class="hint">发帖人发来的 6 位码，不含 0/O/1/I/L。</p>
             </div>
             <div class="fieldset-row">
               <button class="btn btn--small" type="submit" value="approve">✅ 批准</button>
               <button class="btn btn--small btn--danger" type="submit" value="reject">✖ 拒绝</button>
             </div>
           </form>
-        </section>
-      </details>
+        </details>
+
+        <details id="share-note" class="note note--share">
+          <summary>🔗 分享</summary>
+          <div class="field">
+            <label for="share-link">储藏阁链接</label>
+            <div class="copy-row">
+              <input id="share-link" type="text" readonly>
+              <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制</button>
+            </div>
+          </div>
+          <div id="owner-link-row" class="field owner-only" hidden>
+            <label for="owner-link">阁主专属链接</label>
+            <p class="hint">日常一键打开和管理用，别分享。</p>
+            <div class="copy-row">
+              <input id="owner-link" type="text" readonly>
+              <button id="copy-owner-link" class="btn btn--small btn--ghost" type="button" hidden>🔑 复制</button>
+            </div>
+          </div>
+        </details>
+
+        <details id="settings-note" class="note note--settings">
+          <summary>⚙️ 设置</summary>
+
+          <form id="recover-form-inroom" class="recovery-box" hidden>
+            <div class="field">
+              <label for="recover-input-inroom">阁主恢复码</label>
+              <p class="hint">换设备或清缓存后，用它恢复阁主视图。</p>
+              <input id="recover-input-inroom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="snowy-bell-42">
+            </div>
+            <div class="fieldset-row">
+              <button class="btn btn--small" type="submit">🔓 解锁阁主视图</button>
+            </div>
+          </form>
+
+          <section id="owner-panel" class="owner-only" hidden>
+            <h3>阁主设置</h3>
+            <p id="owner-preview" class="hint"></p>
+            <div class="field">
+              <label for="owner-title">储藏阁名</label>
+              <input id="owner-title" type="text" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="owner-policy">谁能写祝福</label>
+              <select id="owner-policy">
+                <option value="open">任何人都可以写</option>
+                <option value="approval">先给我确认（发帖人把 6 位确认码发给我）</option>
+              </select>
+            </div>
+            <div class="fieldset-row">
+              <button id="owner-save" class="btn btn--small" type="button">保存</button>
+              <button id="owner-delete" class="btn btn--small btn--danger" type="button">删除储藏阁</button>
+            </div>
+            <label class="toggle-row">
+              <input id="owner-public" type="checkbox">
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>到期后允许其他访客看公开的祝福</span>
+            </label>
+            <p class="hint">每条红包需写帖人也同意公开，双方都同意才可见。</p>
+          </section>
+        </details>
+      </div>
 
       <details class="help">
         <summary>常见问题与安全说明</summary>

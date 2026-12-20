@@ -340,12 +340,14 @@ summary:focus-visible {
   text-align: center;
   line-height: 1.2;
 }
+/* 两个语义组块（公历日、完整农历标签）：能拼一行就同行，放不下整个换行；组块内部不拆字 */
 .p-day > span {
-  display: block;
+  display: inline-block;
   white-space: nowrap;
   min-width: 0;
   max-width: 100%;
 }
+.p-day > span + span { margin-left: 0.25em; }
 .p-day { font-size: clamp(0.62rem, 3.1vw, 0.85rem); }
 .p-day .date-greg { font-size: 0.9em; opacity: 0.9; }
 .p-day .date-lunar { font-weight: 700; }
@@ -476,7 +478,6 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }
 .hint { font-size: 0.82rem; color: #8a6a5a; margin: 0; }
-.hint--center { text-align: center; }
 /* 输入框 + 复制按钮同一行：按钮不换行、不占整行，窄屏也不溢出 */
 .copy-row { display: flex; gap: 0.5rem; align-items: center; }
 .copy-row input { flex: 1 1 auto; min-width: 0; }
@@ -486,6 +487,42 @@ textarea { min-height: 6.5rem; resize: vertical; }
   .copy-row .btn { padding: 0.45rem 0.55rem; font-size: 0.8rem; }
 }
 .error { color: #a00d12; font-size: 0.88rem; font-weight: 700; min-height: 1.3em; margin: 0.2rem 0 0.6rem; }
+
+/* 送礼页两个开关：一行两张小卡 */
+.toggle-cards { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 0.2rem; }
+.toggle-card {
+  flex: 1 1 9rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;
+  min-height: 2.6rem; padding: 0.45rem 0.7rem; font-size: 0.88rem;
+  border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink);
+}
+.toggle-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.toggle-card .toggle-ui { flex: 0 0 auto; width: 2.2rem; height: 1.25rem; border-radius: 999px; background: #e3c9a8; position: relative; transition: background 0.2s ease; }
+.toggle-card .toggle-ui::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.25rem - 4px); height: calc(1.25rem - 4px); border-radius: 50%; background: #fffdf8; transition: transform 0.2s ease; }
+.toggle-card input:checked + .toggle-ui { background: var(--red); }
+.toggle-card input:checked + .toggle-ui::after { transform: translateX(0.95rem); }
+.toggle-card input:focus-visible + .toggle-ui { outline: 3px solid var(--red-soft); outline-offset: 2px; }
+
+/* 滑动确认：滑到最右并保持 2 秒才生效 */
+.slide-actions { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
+.slide {
+  --ratio: 0;
+  position: relative; display: flex; align-items: center;
+  min-height: 3rem; border-radius: 999px; overflow: hidden;
+  border: 1.5px solid rgba(179, 20, 27, 0.5);
+  background: linear-gradient(90deg, rgba(242, 193, 78, 0.35) calc(var(--ratio) * 100%), #fffdf8 calc(var(--ratio) * 100%));
+}
+.slide-label { flex: 1; text-align: center; padding: 0 0.5rem 0 3.4rem; font-size: 0.85rem; color: #8a3b1f; pointer-events: none; }
+.slide-knob {
+  position: absolute; top: 3px; left: 4px; width: 2.7rem; height: calc(100% - 6px);
+  border: 0; border-radius: 999px; background: var(--red); color: #fff4d6;
+  font-size: 0.8rem; font-weight: 700; cursor: grab; touch-action: none; user-select: none;
+}
+.slide-knob:active { cursor: grabbing; }
+.slide--snap .slide-knob { transition: transform 0.2s ease; }
+.slide--ghost { border-color: #b39a80; }
+.slide--ghost .slide-knob { background: #8a6a5a; }
+.slide--done { border-color: var(--red); box-shadow: 0 0 0 3px rgba(212, 54, 47, 0.2); }
+@media (max-width: 379px) { .slide-label { font-size: 0.78rem; padding-left: 3rem; } .slide-knob { width: 2.4rem; } }
 
 .fieldset-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 .fieldset-row .btn { flex: 1 1 auto; }
@@ -910,9 +947,8 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 }
 .day-text {
   min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.22em;
+  display: block;
+  line-height: 1.35;
 }
 .day-text .date-greg,
 .day-text .date-lunar {
@@ -920,8 +956,8 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
   white-space: nowrap;
   max-width: 100%;
 }
-.day-text .date-greg { flex: 1 1 4.8em; }
-.day-text .date-lunar { font-weight: 700; }
+.day-text .date-greg { margin-right: 0; }
+.day-text .date-lunar { font-weight: 700; margin-left: 0.22em; }
 .day-chip:has(input:checked) { background: var(--red); border-color: var(--red); color: #fff4d6; }
 .day-chip:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
 .day-chip input { position: absolute; opacity: 0; pointer-events: none; }
@@ -980,7 +1016,8 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 }
 
 /* 储藏阁：木质外框 + 十六格 */
-.vault-bar { display: flex; align-items: center; justify-content: center; margin-top: 1.2rem; }
+.vault-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1.2rem; }
+.vault-bar .btn--small { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
 .vault-title { font-family: var(--serif); color: var(--gold-soft); margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
 .wood-frame {
   margin-top: 1rem;
@@ -1074,3 +1111,31 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .manage-fold { margin-top: 1.2rem; }
 .manage-fold summary { cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1.05rem; }
 .manage-fold > *:not(summary) { margin-top: 0.8rem; }
+.review-fold { margin-top: 0.9rem; }
+
+/* 分享 / 设置两张便利贴：互斥展开（js/vault.js），可全部收起 */
+.manage-wrap { margin-top: 1.2rem; }
+.note {
+  border: 1.5px solid rgba(179, 20, 27, 0.28);
+  border-radius: 4px 14px 14px 14px;
+  padding: 0.7rem 0.85rem;
+  margin-top: 0.7rem;
+  background: #fff7d9;
+  box-shadow: 2px 3px 0 rgba(122, 13, 18, 0.12);
+}
+.note--settings { background: #fff1e0; transform: rotate(0.2deg); }
+.note--share { transform: rotate(-0.25deg); }
+.note > summary {
+  cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1rem;
+}
+.note[open] > summary { margin-bottom: 0.7rem; }
+.note .fieldset-row .btn { flex: 1 1 auto; }
+
+/* 开关行：原生 checkbox 视觉隐藏，保留键盘可达 */
+.toggle-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; cursor: pointer; margin-top: 0.7rem; }
+.toggle-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.toggle-ui { flex: 0 0 auto; width: 2.2rem; height: 1.25rem; border-radius: 999px; background: #e3c9a8; position: relative; transition: background 0.2s ease; }
+.toggle-ui::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.25rem - 4px); height: calc(1.25rem - 4px); border-radius: 50%; background: #fffdf8; transition: transform 0.2s ease; }
+.toggle-row input:checked + .toggle-ui { background: var(--red); }
+.toggle-row input:checked + .toggle-ui::after { transform: translateX(0.95rem); }
+.toggle-row input:focus-visible + .toggle-ui { outline: 3px solid #fff3c9; outline-offset: 3px; }

@@ -157,7 +157,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 {
   const {
     checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, dayShortLabel, defaultDays, errorText, hasProfanity, roomKeyFromInput,
-    normalizeCode, normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, syncDrafts, todayISO,
+    normalizeCode, normalizeRecovery, parseRoomHash, randomKey, randomUUID, recoveryFromInput, roomConfig, roomLink, rpcErrorCode, shouldAutosave, slideDone, slideRatio, syncDrafts, todayISO,
   } = await import('../js/room-common.js');
 
   // 删除凭证与恢复码归一化（与数据库 room.recovery_norm 一致）
@@ -293,6 +293,32 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(roomKeyFromInput(link), key, '完整链接也认');
   assert.equal(roomKeyFromInput('随便一段文字'), null);
   assert.match(todayISO(Date.parse('2026-12-18T00:00:00Z')), /^2026-12-18$/);
+
+  // 恢复码解析：链接 + 恢复码、各种分隔写法、全角数字；纯链接/裸码不误判
+  const rk = 'a'.repeat(32);
+  const rlink = `https://x.test/vault.html#r=${rk}`;
+  assert.equal(recoveryFromInput(`${rlink} hardy-maple-192`), 'hardy-maple-192');
+  assert.equal(recoveryFromInput('Hardy_Maple_192'), 'hardy-maple-192', '大小写/下划线归一');
+  assert.equal(recoveryFromInput('snowy bell 42'), 'snowy-bell-42', '空格归一');
+  assert.equal(recoveryFromInput(`${rlink} hardy-maple-１９２`), 'hardy-maple-192', '全角数字');
+  assert.equal(recoveryFromInput('snowy-bell-mountain-42'), 'snowy-bell-mountain-42', '多词短语');
+  assert.equal(recoveryFromInput(rlink), '', '纯链接不误判');
+  assert.equal(recoveryFromInput(rk), '', '裸 32 位编号不误判');
+  assert.equal(recoveryFromInput(''), '');
+
+  // 滑动确认：滑到最右（≥98%）并保持 2000ms 才算完成
+  assert.equal(slideRatio(0, 100), 0);
+  assert.equal(slideRatio(150, 100), 1, '超出右端夹到 1');
+  assert.equal(slideRatio(50, 0), 0, '无空间时不算完成');
+  assert.equal(slideDone(1, 1999), false, '不足 2 秒不触发');
+  assert.equal(slideDone(1, 2000), true);
+  assert.equal(slideDone(0.5, 5000), false, '没滑到底不触发');
+
+  // 自动缓存节流：每 60 秒最多一次
+  assert.equal(shouldAutosave(0, 59_000), false);
+  assert.equal(shouldAutosave(0, 60_000), true);
+  assert.equal(shouldAutosave(60_000, 90_000), false);
+  assert.equal(shouldAutosave(60_000, 120_000), true);
 }
 
 // ---------- 寄语输入辅助：Tab 缩进 / 列表行回车 ----------

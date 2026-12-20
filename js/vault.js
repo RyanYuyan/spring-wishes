@@ -9,7 +9,7 @@
 
 import {
   MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, codeShapeOk, dayEmoji, dayLabel, dayShortLabel,
-  defaultDays, errorText, normalizeCode, normalizeRecovery, parseRoomHash, roomConfig, roomKeyFromInput,
+  defaultDays, errorText, normalizeCode, normalizeRecovery, parseRoomHash, recoveryFromInput, roomConfig, roomKeyFromInput,
   roomLink, rpcErrorCode,
 } from './room-common.js';
 import { springCycleDays } from './common.js';
@@ -133,7 +133,6 @@ function renderGrid(payload) {
   const totalBox = $('sealed-total');
   totalBox.hidden = !total;
   totalBox.textContent = total ? `🔒 还有 ${total} 个红包待揭晓（日期未公开）` : '';
-  $('manage-fold').hidden = false;
 }
 
 /* ---------- 信纸弹窗 ---------- */
@@ -173,25 +172,27 @@ function renderOwner(payload) {
   const panel = $('owner-panel');
   panel.hidden = !payload.owner;
   $('recover-form-inroom').hidden = Boolean(payload.owner);
-  $('review-panel').hidden = !payload.owner;
+  $('review-fold').hidden = !payload.owner;
   if (!payload.owner) return;
   $('owner-title').value = payload.title;
-  const chips = $('owner-days');
-  chips.replaceChildren();
-  for (const day of payload.days || []) {
-    const label = el('label', 'chip');
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.value = day;
-    cb.checked = true;
-    label.append(cb, ` ${dayLabel(day)}`);
-    chips.append(label);
-  }
   $('owner-preview').textContent = '阁主可管理储藏阁、切换写策略、按确认码批准或拒绝红包。揭晓后能看到全部正文。';
   $('owner-public').checked = Boolean(payload.owner_public);
   $('owner-policy').value = payload.write_policy === 'approval' ? 'approval' : 'open';
+  syncReviewVisibility();
   $('owner-pending').textContent = `待确认 ${Number(payload.pending || 0)} 条`;
 }
+
+// 只有「先给我确认」的写策略下才需要审核入口，避免平时占地方。
+function syncReviewVisibility() {
+  const fold = $('review-fold');
+  fold.hidden = fold.hidden || $('owner-policy').value !== 'approval';
+}
+
+// 分享 / 设置两张便利贴互斥展开：点开一张自动收起另一张，两张都能全部收起。
+const notes = [$('share-note'), $('settings-note')];
+notes.forEach((note) => note.addEventListener('toggle', () => {
+  if (note.open) notes.forEach((other) => { if (other !== note) other.open = false; });
+}));
 
 /* ---------- 加载储藏阁 ---------- */
 async function loadVault() {
@@ -202,6 +203,7 @@ async function loadVault() {
     const problems = checkRoomPayload(data);
     if (problems.length) throw new Error(problems.join('；'));
     lastPayload = data;
+    writeStore(STORE_KEYS.last, roomKey);
     $('vault-title').textContent = data.title;
     $('share-link').value = roomLink(roomKey, location.href, { title: data.title });
     $('owner-link').value = ownerKey ? roomLink(roomKey, location.href, { owner: true, title: data.title }) : '';
@@ -277,7 +279,7 @@ $('register-form').addEventListener('submit', async (event) => {
   }
 });
 
-// 打开：直接填储藏阁码（链接 / 裸编号），有阁主恢复码时一并粘贴即可解锁管理。
+// 打开：粘贴储藏阁链接（或裸编号）即可；换设备/清缓存后把阁主恢复码和链接一起粘贴，即可解锁阁主视图。
 $('recover-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (event.submitter?.value === 'cancel') {
@@ -285,12 +287,13 @@ $('recover-form').addEventListener('submit', async (event) => {
     return;
   }
   const raw = $('recover-input').value.trim();
-  if (!raw) return showToast('先输入您的祝福储藏阁码');
+  if (!raw) return showToast('先粘贴储藏阁链接');
   const key = roomKeyFromInput(raw);
-  if (!key) return showToast('没认出储藏阁码，请粘贴完整链接或 32 位编号');
-  const phraseMatch = raw.match(/[A-Za-z]+(?:[\s_-]+[A-Za-z]+){2,}[\s_-]+\d{2,3}/);
+  const phrase = recoveryFromInput(raw);
+  if (!key && phrase) return showToast('有恢复码，但没认出储藏阁：把储藏阁链接和恢复码一起粘贴');
+  if (!key) return showToast('没认出储藏阁链接，请粘贴完整链接');
   roomKey = key;
-  ownerSecret = phraseMatch ? normalizeRecovery(phraseMatch[0]) : '';
+  ownerSecret = phrase;
   history.replaceState(null, '', `#r=${key}${ownerSecret ? '&o=1' : ''}`);
   recoverDialog.close();
   if (ownerSecret) {
@@ -335,11 +338,21 @@ $('go-room').addEventListener('click', () => {
   const key = roomKeyFromInput($('created-room-link').value);
   location.href = `vault.html#r=${key}&o=1`;
 });
+// 切换储藏阁：回到只显示「创建 / 打开」入口的状态，本机记住的 key 不受影响。
+$('switch-vault').addEventListener('click', () => {
+  roomKey = '';
+  ownerSecret = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  $('vault-view').hidden = true;
+  $('created-panel').hidden = true;
+  $('vault-error').hidden = true;
+  $('vault-entry').hidden = false;
+});
 
 $('owner-save').addEventListener('click', async () => {
   if (!ownerSecret) return;
   const title = $('owner-title').value.trim().slice(0, MAX_TITLE);
-  const days = [...$('owner-days').querySelectorAll('input:checked')].map((i) => i.value).sort();
+  const days = (lastPayload?.days || []).slice().sort();
   if (!title) return showToast('储藏阁名不能为空');
   if (!days.length || days.length > MAX_DAYS) return showToast(`至少留一天，最多 ${MAX_DAYS} 天`);
   try {
@@ -388,6 +401,7 @@ $('owner-policy').addEventListener('change', async (event) => {
   try {
     await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: select.value });
     showToast(select.value === 'approval' ? '已切换：新红包需要你确认' : '已切换：任何人都可以直接写祝福');
+    syncReviewVisibility();
     await loadVault();
   } catch (e) {
     showToast(errorText(e.code || e.message));
@@ -427,3 +441,10 @@ if (config.error || !window.supabase) {
 } else {
   $('vault-entry').hidden = false;
 }
+
+// 本机记住上次打开的储藏阁：有记录就提供一键继续，不自动跳转。
+const lastRoom = readStore(STORE_KEYS.last, '');
+if (!roomKey && lastRoom) $('resume-vault').hidden = false;
+$('resume-vault').addEventListener('click', () => {
+  location.href = `vault.html#r=${lastRoom}&o=1`;
+});

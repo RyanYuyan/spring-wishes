@@ -21,6 +21,8 @@ export const STORE_KEYS = {
   nick: 'spring-wishes.room.nick.v1',   // 参与者昵称（本机）
   drafts: 'spring-wishes.room.drafts.v1', // 被拒红包草稿（本机；没有阁码时只在这里）
   creds: 'spring-wishes.room.creds.v1', // 本机记住的回执 { roomKey: { wishId: token } }
+  last: 'spring-wishes.room.last.v1',   // 上次打开的储藏阁，下次一键继续
+  gift: 'spring-wishes.room.gift.v1',   // 写红包时的自动缓存（每分钟一次，提交后清除）
 };
 
 /** 私密回执（128-bit hex）：去空白、小写；形状不对返回空串。 */
@@ -58,6 +60,36 @@ export function syncDrafts(drafts, receipts) {
 /** 恢复短语归一化（与服务端 room.recovery_norm 一致）：小写，空格/下划线/连续横线都当一个横线。 */
 export function normalizeRecovery(value) {
   return String(value ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '-');
+}
+
+/**
+ * 从「储藏阁链接 + 恢复码」的混合输入里提取恢复短语（adjective-noun-数字），没有返回空串。
+ * 容忍大小写、全角数字、空格/下划线/连续横线；只认三段式短语，不误吞链接里的 32 位编号。
+ */
+export function recoveryFromInput(value) {
+  const s = String(value ?? '').normalize('NFKC');
+  // 每个词 2–14 个字母：链接里的 32 位编号不会被当成词。
+  const m = s.match(/\b[A-Za-z]{2,14}(?:[\s_-]+[A-Za-z]{2,14}){1,}[\s_-]+\d{2,3}\b/);
+  return m ? normalizeRecovery(m[0]) : '';
+}
+
+/* ---------- 滑动确认 + 自动缓存（纯逻辑，供页面与自检共用） ---------- */
+export const SLIDE_HOLD_MS = 2000;
+
+/** 滑块位移 → 0..1 进度（夹在两端，容差交给调用方）。 */
+export function slideRatio(left, max) {
+  if (!(max > 0)) return 0;
+  return Math.min(1, Math.max(0, left / max));
+}
+
+/** 是否已滑到最右并保持够久：ratio 需 ≥ 0.98，heldMs ≥ 2000。 */
+export function slideDone(ratio, heldMs) {
+  return ratio >= 0.98 && heldMs >= SLIDE_HOLD_MS;
+}
+
+/** 自动缓存节流：距上次保存满 intervalMs 才保存。 */
+export function shouldAutosave(lastSavedAt, now, intervalMs = 60000) {
+  return now - lastSavedAt >= intervalMs;
 }
 
 /** 配置状态：{ url, anonKey, error }。error 为空串表示可连接。 */

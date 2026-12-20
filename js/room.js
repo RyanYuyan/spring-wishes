@@ -9,7 +9,7 @@
 
 import {
   STORE_KEYS, cleanNickname, dayLabel, dayTokens, errorText, hasProfanity,
-  parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode,
+  parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode, shouldAutosave, slideDone, slideRatio,
 } from './room-common.js';
 import { SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
 import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
@@ -162,7 +162,91 @@ textArea.addEventListener('keydown', (event) => {
   }
 });
 
-/* ---------- 字符计数 ---------- */
+/* ---------- 滑动确认：滑到最右并保持 2 秒才触发（鼠标 / 触摸 / 键盘长按） ---------- */
+function slideControl(root, onDone) {
+  const knob = root.querySelector('.slide-knob');
+  const label = root.querySelector('.slide-label');
+  const restingText = label.textContent;
+  let left = 0;
+  let holdTimer = 0;
+  let dragging = false;
+
+  const maxLeft = () => root.clientWidth - knob.offsetWidth - 8;
+  const paint = (msg) => {
+    knob.style.transform = `translateX(${left}px)`;
+    root.style.setProperty('--ratio', String(slideRatio(left, maxLeft())));
+    label.textContent = msg ?? restingText;
+  };
+  const cancel = () => {
+    clearTimeout(holdTimer);
+    holdTimer = 0;
+    if (!dragging && left > 0) {
+      root.classList.add('slide--snap');
+      left = 0;
+      paint();
+      setTimeout(() => root.classList.remove('slide--snap'), 220);
+    }
+  };
+  const armHold = () => {
+    // 只判断是否滑到最右；保持时长由定时器负责（slideDone 需要 heldMs，这里还没开始计时）。
+    if (holdTimer || slideRatio(left, maxLeft()) < 0.98) return;
+    label.textContent = '保持 2 秒…';
+    holdTimer = setTimeout(() => {
+      holdTimer = 0;
+      root.classList.add('slide--done');
+      onDone();
+      setTimeout(() => { root.classList.remove('slide--done'); left = 0; paint(); }, 260);
+    }, 2000);
+  };
+  const moveTo = (clientX) => {
+    const rect = root.getBoundingClientRect();
+    left = Math.min(maxLeft(), Math.max(0, clientX - rect.left - knob.offsetWidth / 2));
+    paint();
+    if (slideRatio(left, maxLeft()) >= 0.98) armHold(); else cancel();
+  };
+
+  knob.addEventListener('pointerdown', (event) => {
+    if (holdTimer) return;
+    dragging = true;
+    knob.setPointerCapture(event.pointerId);
+    left = Math.max(0, left);
+    paint();
+  });
+  knob.addEventListener('pointermove', (event) => { if (dragging) moveTo(event.clientX); });
+  const release = (event) => {
+    if (!dragging) return;
+    dragging = false;
+    try { knob.releasePointerCapture(event.pointerId); } catch { /* 已释放 */ }
+    // 松手/离开即复位：没按满 2 秒不会触发。
+    cancel();
+  };
+  knob.addEventListener('pointerup', release);
+  knob.addEventListener('pointercancel', release);
+  // 键盘：聚焦后长按 Enter / 空格 2 秒等同滑到最右。
+  knob.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (event.repeat || holdTimer) return;
+    left = maxLeft();
+    paint();
+    holdTimer = setTimeout(() => {
+      holdTimer = 0;
+      onDone();
+      left = 0;
+      paint();
+    }, 2000);
+  });
+  knob.addEventListener('keyup', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (holdTimer) cancel();
+  });
+  window.addEventListener('resize', () => { left = Math.min(left, maxLeft()); paint(); });
+  paint();
+  return {
+    reset: () => { cancel(); paint(); },
+    setText: (text) => { label.textContent = text; },
+  };
+}
 const counter = $('counter');
 function updateCounter() {
   const len = $('text').value.length;
@@ -170,6 +254,55 @@ function updateCounter() {
   counter.classList.toggle('warn', len > 1450);
 }
 $('text').addEventListener('input', updateCounter);
+
+/* ---------- 自动缓存：填写中每 1 分钟存一次，刷新可恢复，提交/清空后清除 ---------- */
+let lastSavedAt = 0;
+let lastGiftJson = '';
+function giftSnapshot() {
+  return {
+    link: linkInput.value, to: $('to').value, from: $('from').value, text: $('text').value,
+    theme: $('theme-custom').value,
+    themeKey: document.querySelector('input[name="theme"]:checked')?.value || 'fu',
+    day: selectedDay, public: $('opt-public').checked, datePublic: $('opt-date-public').checked,
+  };
+}
+function autosave() {
+  if (!shouldAutosave(lastSavedAt, Date.now())) return;
+  const json = JSON.stringify(giftSnapshot());
+  if (json === lastGiftJson) return;
+  lastSavedAt = Date.now();
+  lastGiftJson = json;
+  writeStore(STORE_KEYS.gift, JSON.parse(json));
+}
+setInterval(autosave, 60000);
+
+function restoreGiftDraft() {
+  const d = readStore(STORE_KEYS.gift, null);
+  if (!d) return;
+  lastGiftJson = JSON.stringify(d);
+  linkInput.value = d.link || '';
+  syncRoomFromInput();
+  $('to').value = d.to || '';
+  $('from').value = d.from || '';
+  $('text').value = d.text || '';
+  $('theme-custom').value = d.theme || '';
+  if (!d.theme) {
+    const radio = document.querySelector(`input[name="theme"][value="${d.themeKey}"]`);
+    if (radio) radio.checked = true;
+  }
+  if (d.day && cycle.includes(d.day)) {
+    selectedDay = d.day;
+    const radio = document.getElementById(`day-${d.day}`);
+    if (radio) radio.checked = true;
+  }
+  $('opt-public').checked = Boolean(d.public);
+  $('opt-date-public').checked = d.datePublic !== false;
+  updateCounter();
+}
+restoreGiftDraft();
+function clearGiftDraft() {
+  try { localStorage.removeItem(STORE_KEYS.gift); } catch { /* 隐私模式 */ }
+}
 
 /* ---------- 草稿：待确认 / 被拒的红包只在本机 ---------- */
 function myDrafts() {
@@ -223,21 +356,26 @@ function renderDrafts() {
 renderDrafts();
 
 /* ---------- 表单提交 ---------- */
-const submitBtn = document.querySelector('#gift-form button[type="submit"]');
-const SUBMIT_TEXT = submitBtn.textContent;
+const submitBtn = $('gift-submit');
+const SUBMIT_TEXT = '滑到最右并保持 2 秒，封存祝福';
+let submitSlide = null;
+const setSubmitText = (text) => submitSlide?.setText(text);
 // ponytail: 缺 emoji 不拦死：第一次只提醒，按钮换成「忽略提醒，继续送出」，再点才提交。
 let emojiWarned = false;
 $('theme-custom').addEventListener('input', () => {
   emojiWarned = false;
-  submitBtn.textContent = SUBMIT_TEXT;
+  setSubmitText(SUBMIT_TEXT);
 });
 
 $('gift-form').addEventListener('submit', async (event) => {
   event.preventDefault();
+  await sendGift();
+});
+async function sendGift() {
   const error = $('form-error');
   error.textContent = '';
   if (!activeRoomKey) {
-    error.textContent = '先把朋友的祝福储藏阁链接粘贴到最上面。';
+    error.textContent = '先把对方的祝福储藏阁链接粘贴到最上面。';
     linkInput.focus();
     return;
   }
@@ -274,7 +412,7 @@ $('gift-form').addEventListener('submit', async (event) => {
   if (gate === 'warn') {
     emojiWarned = true;
     error.textContent = '没放 emoji 也没关系，主题会用默认的福气样式。';
-    submitBtn.textContent = '忽略提醒，继续送出';
+    setSubmitText('忽略提醒，继续滑一次送出');
     return;
   }
   if (gate === 'invalid') {
@@ -283,7 +421,7 @@ $('gift-form').addEventListener('submit', async (event) => {
     return;
   }
   emojiWarned = false;
-  submitBtn.textContent = SUBMIT_TEXT;
+  setSubmitText(SUBMIT_TEXT);
 
   // 署名并进正文：数据库没有单独的署名列，也不新增。
   const body = `${text}\n\n> —— ${from}`;
@@ -292,7 +430,7 @@ $('gift-form').addEventListener('submit', async (event) => {
   try {
     const res = await rpc('room_add_wish', {
       p_room_key: activeRoomKey, p_day: selectedDay, p_nickname: nickname, p_text: body,
-      p_public: false, p_date_public: true,
+      p_public: $('opt-public').checked, p_date_public: $('opt-date-public').checked,
     });
     if (res?.id && res?.token) {
       const creds = readStore(STORE_KEYS.creds, {});
@@ -307,11 +445,26 @@ $('gift-form').addEventListener('submit', async (event) => {
     }
     renderDrafts();
     $('text').value = '';
+    clearGiftDraft();
     updateCounter();
   } catch (e) {
     error.textContent = errorText(e.code || e.message);
   } finally {
     submitBtn.disabled = false;
   }
+}
+
+/* 滑动确认：封存祝福 / 清空都要滑到最右并保持 2 秒 */
+submitSlide = slideControl($('submit-slide'), () => {
+  $('gift-form').requestSubmit(submitBtn);
 });
-$('gift-form').addEventListener('reset', () => setTimeout(() => { updateCounter(); renderDrafts(); }));
+slideControl($('reset-slide'), () => {
+  $('gift-form').reset();
+  clearGiftDraft();
+});
+$('gift-form').addEventListener('reset', () => setTimeout(() => {
+  $('opt-public').checked = false;
+  $('opt-date-public').checked = true;
+  updateCounter();
+  renderDrafts();
+}));
