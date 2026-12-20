@@ -477,7 +477,8 @@ textarea { min-height: 6.5rem; resize: vertical; }
 
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }
-.hint { font-size: 0.82rem; color: #8a6a5a; margin: 0; }
+.hint { font-size: 0.82rem; color: #8a6a5a; margin: 0; text-align: left; }
+.hint--strong { color: var(--red-deep); font-weight: 700; }
 /* 输入框 + 复制按钮同一行：按钮不换行、不占整行，窄屏也不溢出 */
 .copy-row { display: flex; gap: 0.5rem; align-items: center; }
 .copy-row input { flex: 1 1 auto; min-width: 0; }
@@ -1111,25 +1112,71 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .manage-fold { margin-top: 1.2rem; }
 .manage-fold summary { cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1.05rem; }
 .manage-fold > *:not(summary) { margin-top: 0.8rem; }
-.review-fold { margin-top: 0.9rem; }
 
-/* 分享 / 设置两张便利贴：互斥展开（js/vault.js），可全部收起 */
-.manage-wrap { margin-top: 1.2rem; }
+/* 分享 / 设置两张便利贴：储藏阁上方左右并排，互斥展开（js/vault.js），可全部收起 */
+.note-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1rem; align-items: start; }
 .note {
   border: 1.5px solid rgba(179, 20, 27, 0.28);
   border-radius: 4px 14px 14px 14px;
   padding: 0.7rem 0.85rem;
-  margin-top: 0.7rem;
   background: #fff7d9;
   box-shadow: 2px 3px 0 rgba(122, 13, 18, 0.12);
 }
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 50%;
+  width: 2.2rem;
+  height: 0.8rem;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(242, 193, 78, 0.75);
+  border-radius: 2px;
+}
+.note { position: relative; }
 .note--settings { background: #fff1e0; transform: rotate(0.2deg); }
 .note--share { transform: rotate(-0.25deg); }
 .note > summary {
   cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1rem;
+  list-style: none;
 }
+.note > summary::-webkit-details-marker { display: none; }
+.note > summary::after { content: " ▾"; font-size: 0.8em; }
+.note[open] > summary::after { content: " ▴"; }
 .note[open] > summary { margin-bottom: 0.7rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
+.note .owner-only { border: 0; padding: 0.6rem 0 0; margin-top: 0.6rem; }
+@media (max-width: 560px) {
+  .note-tabs { grid-template-columns: 1fr; }
+}
+
+/* 储藏阁右上角的审核小菜单：默认折叠，点开才占地方 */
+.wood-frame { position: relative; }
+.vault-review {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 3;
+  max-width: min(24rem, calc(100% - 0.9rem));
+  border: 1.5px solid rgba(179, 20, 27, 0.35);
+  border-radius: 6px 14px 14px 14px;
+  padding: 0.45rem 0.6rem;
+  background: #fff7d9;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+.vault-review > summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--red-deep);
+  list-style: none;
+}
+.vault-review > summary::-webkit-details-marker { display: none; }
+.vault-review[open] > summary { margin-bottom: 0.5rem; }
+.vault-review[open] { width: min(24rem, calc(100% - 0.9rem)); }
+.vault-review .field { margin-bottom: 0.5rem; }
+.vault-review .fieldset-row .btn { flex: 1 1 auto; }
+.field--code input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* 开关行：原生 checkbox 视觉隐藏，保留键盘可达 */
 .toggle-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; cursor: pointer; margin-top: 0.7rem; }

@@ -140,9 +140,20 @@ const letter = $('letter');
 function openLetter(w) {
   $('letter-who').textContent = `写给 ${w.nickname} 的祝福`;
   renderMarkdown($('letter-text'), w.text);
-  const publicRow = $('letter-public-row');
-  publicRow.hidden = !w.mine;
-  if (w.mine) $('letter-public').checked = Boolean(w.writer_public);
+  const writerRow = $('letter-writer-row');
+  const ownerRow = $('letter-owner-row');
+  const isOwner = Boolean(lastPayload?.owner);
+  // 公开是每条红包的事：写帖人可设「允许其他人看到」，阁主可设「公开这条」。
+  writerRow.hidden = !w.mine;
+  ownerRow.hidden = !isOwner || w.mine;
+  $('letter-public').hidden = writerRow.hidden && ownerRow.hidden;
+  $('letter-writer-public').checked = Boolean(w.writer_public);
+  $('letter-owner-public').checked = Boolean(lastPayload?.owner_public);
+  $('letter-public-hint').textContent = w.mine
+    ? '阁主也同意后，其他访客才能在揭晓后看到这条（称谓会半匿名）。'
+    // ponytail: 服务端没有「每条红包的阁主同意」字段，阁主的同意仍是整阁一个开关；
+    // 这里提供入口，并如实说明它影响全阁。要逐条控制得加字段 + 改 RPC。
+    : '阁主的同意对全阁生效：打开后，写帖人也同意的红包都会对其他访客公开（称谓半匿名）。';
   letter.dataset.wishId = w.id;
   letter.showModal();
 }
@@ -150,14 +161,11 @@ $('letter-close').addEventListener('click', () => letter.close());
 letter.addEventListener('click', (event) => {
   if (event.target === letter) letter.close();
 });
-$('letter-public').addEventListener('change', async (event) => {
-  const box = event.target;
-  const id = letter.dataset.wishId;
+
+async function togglePublic(box, run) {
   box.disabled = true;
   try {
-    const token = myCreds()[id];
-    await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: Number(id), p_token: token, p_public: box.checked });
-    showToast(box.checked ? '已设为公开（还需阁主同意，其他访客才可能看到）' : '已设为不公开');
+    await run(box.checked);
     await loadVault();
   } catch (e) {
     box.checked = !box.checked;
@@ -165,6 +173,21 @@ $('letter-public').addEventListener('change', async (event) => {
   } finally {
     box.disabled = false;
   }
+}
+$('letter-writer-public').addEventListener('change', (event) => {
+  const box = event.target;
+  const id = letter.dataset.wishId;
+  togglePublic(box, async (value) => {
+    await rpc('room_writer_set_public', { p_room_key: roomKey, p_wish_id: Number(id), p_token: myCreds()[id], p_public: value });
+    showToast(value ? '已设为公开（还需阁主同意，其他访客才可能看到）' : '已设为不公开');
+  });
+});
+$('letter-owner-public').addEventListener('change', (event) => {
+  const box = event.target;
+  togglePublic(box, async (value) => {
+    await rpc('room_owner_set_public', { p_room_key: roomKey, p_owner_key: ownerSecret, p_public: value });
+    showToast(value ? '已允许公开：写帖人也同意的红包，其他访客可见' : '已关闭：其他访客看不到任何正文');
+  });
 });
 
 /* ---------- 阁主面板 ---------- */
@@ -176,16 +199,18 @@ function renderOwner(payload) {
   if (!payload.owner) return;
   $('owner-title').value = payload.title;
   $('owner-preview').textContent = '阁主可管理储藏阁、切换写策略、按确认码批准或拒绝红包。揭晓后能看到全部正文。';
-  $('owner-public').checked = Boolean(payload.owner_public);
   $('owner-policy').value = payload.write_policy === 'approval' ? 'approval' : 'open';
-  syncReviewVisibility();
-  $('owner-pending').textContent = `待确认 ${Number(payload.pending || 0)} 条`;
+  syncReviewVisibility(payload);
+  const pending = Number(payload.pending || 0);
+  $('owner-pending').textContent = pending
+    ? `还剩 ${pending} 条祝福待审核，批准后才会加入储藏阁`
+    : '没有待审核的祝福。';
 }
 
-// 只有「先给我确认」的写策略下才需要审核入口，避免平时占地方。
-function syncReviewVisibility() {
+// 只有「先给我确认」的写策略下才需要审核入口；审核区是储藏阁右上角的小菜单。
+function syncReviewVisibility(payload = lastPayload) {
   const fold = $('review-fold');
-  fold.hidden = fold.hidden || $('owner-policy').value !== 'approval';
+  fold.hidden = !payload?.owner || payload.write_policy !== 'approval';
 }
 
 // 分享 / 设置两张便利贴互斥展开：点开一张自动收起另一张，两张都能全部收起。
@@ -378,22 +403,6 @@ $('owner-delete').addEventListener('click', async () => {
   }
 });
 
-$('owner-public').addEventListener('change', async (event) => {
-  if (!ownerSecret) return;
-  const box = event.target;
-  box.disabled = true;
-  try {
-    await rpc('room_owner_set_public', { p_room_key: roomKey, p_owner_key: ownerSecret, p_public: box.checked });
-    showToast(box.checked ? '已允许：其他访客可看双方都公开的祝福' : '已关闭：其他访客看不到任何正文');
-    await loadVault();
-  } catch (e) {
-    box.checked = !box.checked;
-    showToast(errorText(e.code || e.message));
-  } finally {
-    box.disabled = false;
-  }
-});
-
 $('owner-policy').addEventListener('change', async (event) => {
   if (!ownerSecret) return;
   const select = event.target;
@@ -401,7 +410,7 @@ $('owner-policy').addEventListener('change', async (event) => {
   try {
     await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: select.value });
     showToast(select.value === 'approval' ? '已切换：新红包需要你确认' : '已切换：任何人都可以直接写祝福');
-    syncReviewVisibility();
+    syncReviewVisibility({ ...lastPayload, write_policy: select.value });
     await loadVault();
   } catch (e) {
     showToast(errorText(e.code || e.message));
