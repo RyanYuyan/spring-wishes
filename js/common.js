@@ -1,1 +1,347 @@
-LyoqCiAqIOaYpeiKguWvhOivrSDCtyDlhbHkuqvpgLvovpEKICog5YGa5LuA5LmI77ya5a+E6K+t6ZO+5o6l55qE57yW56CBL+ino+eggeOAgeaYpeiKguaXpeacn+S4juS4u+mimOmFjee9ruOAgeWkjeWItuaWh+acrOOAggogKiDmgI7kuYjnlKjvvJrmtY/op4jlmajkuK3ku6UgPHNjcmlwdCB0eXBlPSJtb2R1bGUiPiDlvJXlhaXvvJtOb2RlIOS4reWPr+ebtOaOpSBpbXBvcnTvvIjnuq/pgLvovpHvvIzml6AgRE9NIOS+nei1lu+8ieOAggogKiDmlbDmja7vvJrmiYDmnInlr4Tor63pg73nvJbnoIHlnKjpk77mjqUgI2Q9Li4uIOmHjO+8jOS4jeS4iuS8oOacjeWKoeWZqOOAggogKi8KCmV4cG9ydCBjb25zdCBNQVhfVEVYVCA9IDE1MDA7CmV4cG9ydCBjb25zdCBNQVhfTkFNRSA9IDIwOwpleHBvcnQgY29uc3QgTUFYX1RIRU1FX05BTUUgPSA4OwoKLy8g6Zmk5aSV5pel5pyf6KGo44CCcG9ueXRhaWw6IOWPquWGmeWIsCAyMDMyIOW5tO+8jOi/h+acn+WQjuaMieWGnOWOhuihpeihqOWNs+WPr+OAggpjb25zdCBFVkVfREFURVMgPSBbCiAgJzIwMjYtMDItMTYnLCAnMjAyNy0wMi0wNScsICcyMDI4LTAxLTI1JywgJzIwMjktMDItMTInLAogICcyMDMwLTAyLTAyJywgJzIwMzEtMDEtMjInLCAnMjAzMi0wMi0xMCcsCl07CmNvbnN0IERBWSA9IDg2NDAwMDAwOwoKLy8g5LuO6IWK5pyI5LqM5Y2B5LiJ5Yiw5q2j5pyI5Yid5LiD77yM5YaN5Yqg5YWD5a6177yM5LiA5YWx5Y2B5YWt5aSp44CCCi8vIG9mZnNldCDmmK/nm7jlr7npmaTlpJXnmoTlpKnmlbDvvJrpmaTlpJUgMO+8jOiFiuaciOS6jOWNgeS4iSAtN++8jOWFg+WutSArMTTjgIIKZXhwb3J0IGNvbnN0IFNQUklOR19EQVlTID0gWwogIHsgZGF5OiAn6IWK5pyI5LqM5Y2B5LiJJywgZW1vamk6ICfwn42sJywgaGludDogJ+elreeBtueliOemjycsIG9mZnNldDogLTcgfSwKICB7IGRheTogJ+iFiuaciOS6jOWNgeWbmycsIGVtb2ppOiAn8J+nuScsIGhpbnQ6ICfmiavlsJjov47mlrAnLCBvZmZzZXQ6IC02IH0sCiAgeyBkYXk6ICfohYrmnIjkuozljYHkupQnLCBlbW9qaTogJ/CfjbInLCBoaW50OiAn56Oo6LGG6IWQ77yM55u85a+M6LazJywgb2Zmc2V0OiAtNSB9LAogIHsgZGF5OiAn6IWK5pyI5LqM5Y2B5YWtJywgZW1vamk6ICfwn6WpJywgaGludDogJ+Wkh+W5tOi0p++8jOa3u+S4sOebmycsIG9mZnNldDogLTQgfSwKICB7IGRheTogJ+iFiuaciOS6jOWNgeS4gycsIGVtb2ppOiAn8J+MvycsIGhpbnQ6ICfmtJfml6flsoHvvIzmjaLmlrDooaMnLCBvZmZzZXQ6IC0zIH0sCiAgeyBkYXk6ICfohYrmnIjkuozljYHlhasnLCBlbW9qaTogJ/Cfq5MnLCBoaW50OiAn5Y+R6Z2i6JK456aP5rCUJywgb2Zmc2V0OiAtMiB9LAogIHsgZGF5OiAn6IWK5pyI5LqM5Y2B5LmdJywgZW1vamk6ICfwn6WfJywgaGludDogJ+iSuOW5tOmjn++8jOWbouWbouWchicsIG9mZnNldDogLTEgfSwKICB7IGRheTogJ+mZpOWklScsIGVtb2ppOiAn8J+npycsIGhpbnQ6ICfovp7ml6flrojlsoHvvIznga/ngavlj6/kurInLCBvZmZzZXQ6IDAgfSwKICB7IGRheTogJ+ato+aciOWIneS4gCcsIGVtb2ppOiAn8J+PricsIGhpbnQ6ICfmi5zlubTpgZPllpwnLCBvZmZzZXQ6IDEgfSwKICB7IGRheTogJ+ato+aciOWIneS6jCcsIGVtb2ppOiAn8J+NiicsIGhpbnQ6ICflm57lqJjlrrbvvIzlj5nkurLmg4UnLCBvZmZzZXQ6IDIgfSwKICB7IGRheTogJ+ato+aciOWIneS4iScsIGVtb2ppOiAn8J+MuCcsIGhpbnQ6ICfmjqLkurLlj4vvvIzov47mmKXmhI8nLCBvZmZzZXQ6IDMgfSwKICB7IGRheTogJ+ato+aciOWIneWbmycsIGVtb2ppOiAn8J+lnycsIGhpbnQ6ICfov47ngbbnpZ7vvIznurPlkInnpaUnLCBvZmZzZXQ6IDQgfSwKICB7IGRheTogJ+ato+aciOWIneS6lCcsIGVtb2ppOiAn8J+qmScsIGhpbnQ6ICfov47otKLnpZ7vvIzlvIDpl6jnuqInLCBvZmZzZXQ6IDUgfSwKICB7IGRheTogJ+ato+aciOWIneWFrScsIGVtb2ppOiAn8J+OhicsIGhpbnQ6ICfpgIHml6fnp73vvIzotbTmlrDnqIsnLCBvZmZzZXQ6IDYgfSwKICB7IGRheTogJ+ato+aciOWIneS4gycsIGVtb2ppOiAn8J+NoScsIGhpbnQ6ICfkurrml6XlronlurcnLCBvZmZzZXQ6IDcgfSwKICB7IGRheTogJ+WFg+WutScsIGVtb2ppOiAn8J+PricsIGhpbnQ6ICfotY/nga/lm6LlnIYnLCBvZmZzZXQ6IDE0IH0sCl07CgpleHBvcnQgY29uc3QgVEhFTUVTID0gewogIGZ1OiB7IG5hbWU6ICfnpo/msJQnLCBlbW9qaTogJ/Cfp6cnLCBzZWFsOiAn56aPJyB9LAogIGNodW46IHsgbmFtZTogJ+i/juaYpScsIGVtb2ppOiAn8J+MuCcsIHNlYWw6ICfmmKUnIH0sCiAgeXVhbjogeyBuYW1lOiAn5Zui5ZyGJywgZW1vamk6ICfwn4+uJywgc2VhbDogJ+WchicgfSwKICBwaW5nOiB7IG5hbWU6ICflubPlroknLCBlbW9qaTogJ/CfjYonLCBzZWFsOiAn5a6JJyB9LAogIGNhaTogeyBuYW1lOiAn5Y+R6LSiJywgZW1vamk6ICfwn6qZJywgc2VhbDogJ+i0oicgfSwKICB4aTogeyBuYW1lOiAn5Zac5LmQJywgZW1vamk6ICfwn46JJywgc2VhbDogJ+WWnCcgfSwKICBzaG91OiB7IG5hbWU6ICfplb/lr78nLCBlbW9qaTogJ/CfjZEnLCBzZWFsOiAn5a+/JyB9LAogIHh1ZTogeyBuYW1lOiAn5a2m5LiaJywgZW1vamk6ICfwn5OaJywgc2VhbDogJ+WtpicgfSwKfTsKCmZ1bmN0aW9uIG1pZG5pZ2h0KGRhdGUpIHsKICByZXR1cm4gbmV3IERhdGUoZGF0ZS5nZXRGdWxsWWVhcigpLCBkYXRlLmdldE1vbnRoKCksIGRhdGUuZ2V0RGF0ZSgpKTsKfQoKZnVuY3Rpb24gcGFyc2VJU08oaXNvKSB7CiAgY29uc3QgW3ksIG0sIGRdID0gaXNvLnNwbGl0KCctJykubWFwKE51bWJlcik7CiAgcmV0dXJuIG5ldyBEYXRlKHksIG0gLSAxLCBkKTsKfQoKLyoqIOaYpeiKgueKtuaAge+8mmV2ZSDkuLrlj4LnhafpmaTlpJXvvJtkYXlzIOS4uui3neS4i+S4gOS4qumZpOWkleeahOWkqeaVsO+8iOaYpeiKguacn+mXtOS4uiAw77yJ77ybaW5TcHJpbmcg6KGo56S66Zmk5aSV5Yiw5YWD5a615LmL6Ze044CCICovCmV4cG9ydCBmdW5jdGlvbiBzcHJpbmdTdGF0dXMobm93ID0gbmV3IERhdGUoKSkgewogIGNvbnN0IHRvZGF5ID0gbWlkbmlnaHQobm93KTsKICBsZXQgcHJldiA9IG51bGw7CiAgbGV0IG5leHQgPSBudWxsOwogIGZvciAoY29uc3QgaXNvIG9mIEVWRV9EQVRFUykgewogICAgY29uc3QgZXZlID0gcGFyc2VJU08oaXNvKTsKICAgIGlmIChldmUgPD0gdG9kYXkpIHByZXYgPSBldmU7CiAgICBlbHNlIHsgbmV4dCA9IGV2ZTsgYnJlYWs7IH0KICB9CiAgaWYgKHByZXYgJiYgTWF0aC5yb3VuZCgodG9kYXkgLSBwcmV2KSAvIERBWSkgPD0gMTQpIHJldHVybiB7IGV2ZTogcHJldiwgZGF5czogMCwgaW5TcHJpbmc6IHRydWUgfTsKICBpZiAobmV4dCkgcmV0dXJuIHsgZXZlOiBuZXh0LCBkYXlzOiBNYXRoLnJvdW5kKChuZXh0IC0gdG9kYXkpIC8gREFZKSwgaW5TcHJpbmc6IGZhbHNlIH07CiAgcmV0dXJuIHsgZXZlOiBudWxsLCBkYXlzOiBudWxsLCBpblNwcmluZzogZmFsc2UgfTsKfQoKLyoqIOaMieWtl+e0oO+8iGdyYXBoZW1l77yJ5YiH5YiG77ya6IKk6Imy5L+u6aWw44CBWldKIOWutuW6rSBlbW9qaeOAgeaXl+W4nOmDveeul+S4gOS4quaVtOS9k+OAgiAqLwpmdW5jdGlvbiBncmFwaGVtZXModmFsdWUpIHsKICBjb25zdCBzID0gU3RyaW5nKHZhbHVlID8/ICcnKTsKICBpZiAodHlwZW9mIEludGwuU2VnbWVudGVyICE9PSAnZnVuY3Rpb24nKSByZXR1cm4gWy4uLnNdOwogIHJldHVybiBbLi4ubmV3IEludGwuU2VnbWVudGVyKHVuZGVmaW5lZCwgeyBncmFudWxhcml0eTogJ2dyYXBoZW1lJyB9KS5zZWdtZW50KHMpXS5tYXAoKHgpID0+IHguc2VnbWVudCk7Cn0KCi8qKiDml6XmnJ8g4oaSIOWPr+eLrOeri+aNouihjOeahOivreS5ieeJh+aute+8muWFrOWOhuaXpeOAgeWujOaVtOWGnOWOhuefreagh+etvu+8iOWmguOAjOiFiuaciOS6jOWNgeS4ieOAje+8ie+8m+avj+auteWGhemDqOS4jeaLhuWtl+OAgiAqLwpleHBvcnQgZnVuY3Rpb24gZGF5VG9rZW5zKGlzbywgeyBjb21wYWN0ID0gZmFsc2UgfSA9IHt9KSB7CiAgY29uc3QgWywgbSwgZF0gPSBTdHJpbmcoaXNvKS5zcGxpdCgnLScpLm1hcChOdW1iZXIpOwogIGNvbnN0IGdyZWdvcmlhbiA9IE51bWJlci5pc0Zpbml0ZShtKSAmJiBOdW1iZXIuaXNGaW5pdGUoZCkgPyBgJHttfeaciCR7ZH3ml6VgIDogJyc7CiAgY29uc3QgbHVuYXIgPSBzcHJpbmdEYXlPZihpc28pPy5kYXkgfHwgJyc7CiAgcmV0dXJuIFsKICAgICFjb21wYWN0ICYmIGdyZWdvcmlhbiA/IHsgdGV4dDogZ3JlZ29yaWFuLCBraW5kOiAnZ3JlZycgfSA6IG51bGwsCiAgICBsdW5hciA/IHsgdGV4dDogbHVuYXIsIGtpbmQ6ICdsdW5hcicgfSA6IG51bGwsCiAgXS5maWx0ZXIoQm9vbGVhbik7Cn0KCi8qKiDmjInlrZfntKDmiKrmlq3vvIzpgb/lhY3mioogZW1vamkg5YqI5oiQ5Y2K5Liq44CCICovCmZ1bmN0aW9uIGNsaXAodmFsdWUsIG1heCkgewogIHJldHVybiBncmFwaGVtZXMoU3RyaW5nKHZhbHVlID8/ICcnKS50cmltKCkpLnNsaWNlKDAsIG1heCkuam9pbignJyk7Cn0KCi8qKgogKiDljrvmjonlg48gSFRNTCDmoIfnrb7nmoQgYDwuLi4+YCDniYfmrrXvvJpgPGI+YOOAgWA8L2I+YOOAgWA8aW1nIHNyYz14PmDjgIIKICog5Y+q5Yy56YWN44CMPCArIOWtl+avjeOAjeW8gOWktOeahOWujOaVtOagh+etvu+8jGAyIDwgM2DjgIFgPDNg44CBYGEgPiBiYCDov5nnsbvmraPluLjmlofmnKzljp/moLfkv53nlZnjgIIKICog5Y+q55So5LqO56ew5ZG8L+e9suWQjS/kuLvpopjlkI3nrYnmoIfpopjnn63lrZfmrrXvvJvmmL7npLrku43kuIDlvovotbAgdGV4dENvbnRlbnTvvIzmnKzlh73mlbDkuI3mm7/ku6PovazkuYnjgIIKICovCmV4cG9ydCBmdW5jdGlvbiBzdHJpcFVuc2FmZU1hcmt1cCh2YWx1ZSkgewogIHJldHVybiBTdHJpbmcodmFsdWUgPz8gJycpLnJlcGxhY2UoLzxcLz9bYS16QS1aXVthLXpBLVowLTktXSooPzpcc1tePD5dKik/XC8/Pi9nLCAnJyk7Cn0KCi8qKiDmoIfpopjlrZfmrrXph4zmmK/lkKblkKvmnInmmI7mmL4gSFRNTCDmoIfnrb7niYfmrrXvvIjnlKjkuo7mj5DkuqTliY3nu5nlj4vlpb3mj5DnpLrvvInjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIGhhc1Vuc2FmZU1hcmt1cCh2YWx1ZSkgewogIHJldHVybiBzdHJpcFVuc2FmZU1hcmt1cCh2YWx1ZSkgIT09IFN0cmluZyh2YWx1ZSA/PyAnJyk7Cn0KCmNvbnN0IGlzRW1vamkgPSAoZykgPT4gL1xwe0V4dGVuZGVkX1BpY3RvZ3JhcGhpY318XHB7UmVnaW9uYWxfSW5kaWNhdG9yfXxcdTIwRTMvdS50ZXN0KGcpOwpjb25zdCBpc0JsYW5rID0gKGcpID0+IC9eXHMrJC91LnRlc3QoZyk7CgovKioKICog5ouG5YiG44CMZW1vamkgKyDnqbrmoLwgKyDkuLvpopjmloflrZfjgI3vvIzlpoLjgIzwn46CIOeUn+aXpeOAjeOAggogKiDlvIDlpLTlv4XpobvmmK/mgbDlpb3kuIDkuKogZW1vamkg5a2X57Sg77yISW50bC5TZWdtZW50ZXIg5Y+W5pW05q6177yM5LiN5ouG5Z2PIPCfkY3wn4+9IC8g8J+RqOKAjfCfkanigI3wn5GnIC8g8J+HqPCfh7PvvInvvJsKICog5Li76aKY5paH5a2X5b+955Wl56m655m95LiOIGVtb2pp44CC5qC85byP5LiN5a+56L+U5ZueIG51bGzjgIIKICovCmZ1bmN0aW9uIHNwbGl0VGhlbWUodmFsdWUpIHsKICBjb25zdCBwYXJ0cyA9IGdyYXBoZW1lcyhzdHJpcFVuc2FmZU1hcmt1cChTdHJpbmcodmFsdWUgPz8gJycpKS50cmltKCkpOwogIGxldCBpID0gMDsKICB3aGlsZSAoaSA8IHBhcnRzLmxlbmd0aCAmJiBpc0Vtb2ppKHBhcnRzW2ldKSkgaSsrOwogIGlmIChpICE9PSAxKSByZXR1cm4gbnVsbDsKICByZXR1cm4geyBlbW9qaTogcGFydHNbMF0sIG5hbWVQYXJ0czogcGFydHMuc2xpY2UoMSkuZmlsdGVyKChnKSA9PiAhaXNCbGFuayhnKSAmJiAhaXNFbW9qaShnKSkgfTsKfQoKLyoqIOiHquWumuS5ieS4u+mimCDihpIgeyBlbW9qaSwgbmFtZSB977yb5Li76aKY5paH5a2XIDHigJM4IOWtl++8jOaXoOaViOaIlui2hemVv+i/lOWbniBudWxs44CCICovCmV4cG9ydCBmdW5jdGlvbiBub3JtYWxpemVUaGVtZSh2YWx1ZSkgewogIGNvbnN0IHQgPSBzcGxpdFRoZW1lKHZhbHVlKTsKICBpZiAoIXQgfHwgIXQubmFtZVBhcnRzLmxlbmd0aCB8fCB0Lm5hbWVQYXJ0cy5sZW5ndGggPiBNQVhfVEhFTUVfTkFNRSkgcmV0dXJuIG51bGw7CiAgcmV0dXJuIHsgZW1vamk6IHQuZW1vamksIG5hbWU6IHQubmFtZVBhcnRzLmpvaW4oJycpIH07Cn0KCi8qKiDmnInkuLvpopjmloflrZfjgIHkvYblvIDlpLTmsqHmlL4gZW1vamkg5pe26L+U5Zue5Li76aKY5paH5a2X77yI55So5LqO44CM5LiN5by65Yi2IGVtb2pp44CN55qE5rip5ZKM5o+Q6YaS77yJ77yb5ZCm5YiZIG51bGzjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIHNwbGl0VGhlbWVOYW1lKHZhbHVlKSB7CiAgY29uc3QgcGFydHMgPSBncmFwaGVtZXMoc3RyaXBVbnNhZmVNYXJrdXAoU3RyaW5nKHZhbHVlID8/ICcnKSkudHJpbSgpKTsKICBjb25zdCBuYW1lID0gcGFydHMuZmlsdGVyKChnKSA9PiAhaXNCbGFuayhnKSAmJiAhaXNFbW9qaShnKSk7CiAgaWYgKCFuYW1lLmxlbmd0aCB8fCBuYW1lLmxlbmd0aCA+IE1BWF9USEVNRV9OQU1FIHx8IHBhcnRzLnNvbWUoaXNFbW9qaSkpIHJldHVybiBudWxsOwogIHJldHVybiBuYW1lLmpvaW4oJycpOwp9CgovKioKICog6Ieq5a6a5LmJ5Li76aKY55qE5o+Q5Lqk5Yik5a6a77yaCiAqICdvaycg5peg6ZyA5aSE55CG77ybJ3dhcm4nIOWPque8uiBlbW9qae+8jOesrOS4gOasoeeCueWFiOaPkOmGku+8mydyZXRyeScg5bey5o+Q6YaS6L+H77yM57un57ut5o+Q5Lqk77ybJ2ludmFsaWQnIOecn+mdnuazle+8iOepuuOAgeagh+etvuOAgei2hemVv+etie+8ieOAggogKi8KZXhwb3J0IGZ1bmN0aW9uIHRoZW1lR2F0ZSh2YWx1ZSwgd2FybmVkID0gZmFsc2UpIHsKICBpZiAoIVN0cmluZyh2YWx1ZSA/PyAnJykudHJpbSgpIHx8IG5vcm1hbGl6ZVRoZW1lKHZhbHVlKSkgcmV0dXJuICdvayc7CiAgaWYgKCFzcGxpdFRoZW1lTmFtZSh2YWx1ZSkpIHJldHVybiAnaW52YWxpZCc7CiAgcmV0dXJuIHdhcm5lZCA/ICdyZXRyeScgOiAnd2Fybic7Cn0KCi8qKiDoh6rlrprkuYnkuLvpopjovpPlhaXmoYbnmoTlj4vlpb3plJnor6/mlofmoYjvvJvlkIjms5Xov5Tlm57nqbrkuLLjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIHRoZW1lRXJyb3IodmFsdWUpIHsKICBpZiAoIVN0cmluZyh2YWx1ZSA/PyAnJykudHJpbSgpKSByZXR1cm4gJ+WGmeS4quS4u+mimOWQp++8jOS+i+WmguOAjPCfjoIg55Sf5pel44CN44CCJzsKICBpZiAoaGFzVW5zYWZlTWFya3VwKHZhbHVlKSkgcmV0dXJuICfkuLvpopjph4zkuI3og73lhpkgPC4uLj4g6L+Z57G75qCH562+56ym5Y+377yM55u05o6l5YaZ5paH5a2X5bCx5aW944CCJzsKICBjb25zdCB0ID0gc3BsaXRUaGVtZSh2YWx1ZSk7CiAgaWYgKCF0KSByZXR1cm4gJ+W7uuiuruW8gOWktOWFiOaUvuS4gOS4qiBlbW9qae+8jOWGjeepuuS4gOagvOWGmeS4u+mimO+8jOS+i+WmguOAjPCfjoIg55Sf5pel44CN44CCJzsKICBpZiAoIXQubmFtZVBhcnRzLmxlbmd0aCkgcmV0dXJuICflho3lhpnngrnkuLvpopjmloflrZflkKfvvIzkvovlpoLjgIzwn46CIOeUn+aXpeOAjeOAgic7CiAgaWYgKHQubmFtZVBhcnRzLmxlbmd0aCA+IE1BWF9USEVNRV9OQU1FKSByZXR1cm4gYOS4u+mimOaWh+Wtl+acgOWkmiAke01BWF9USEVNRV9OQU1FfSDkuKrlrZfvvIxlbW9qaSDkuI3nrpflk6bjgIJgOwogIHJldHVybiAnJzsKfQoKLyoqIOagoemqjOW5tuihpem9kOS4gOadoeWvhOivre+8m+aXoOaViOi/lOWbniBudWxs44CCb3BlbkF0IOS4uuaPreaZk+aXtumXtOaIs++8iOavq+enku+8ie+8jDAg6KGo56S656uL5Y2z5Y+v5o+t5pmT44CCICovCmV4cG9ydCBmdW5jdGlvbiBub3JtYWxpemVXaXNoKHJhdykgewogIGlmICghcmF3IHx8IHR5cGVvZiByYXcgIT09ICdvYmplY3QnKSByZXR1cm4gbnVsbDsKICAvLyDnp7Dlkbwv572y5ZCN5piv5qCH6aKY55+t5a2X5q6177ya5Y6G5Y+y6ZO+5o6l6YeM5q6L55WZ55qEIDxiPiDkuYvnsbvmoIfnrb7niYfmrrXlnKjov5nph4zkuIDmrKHmgKfmuIXmjonjgIIKICAvLyDnpZ3npo/mraPmlofkv53nlZnljp/lrZfnrKbvvIjku43ku6UgdGV4dENvbnRlbnQg5pi+56S677yJ77yM6YG/5YWN6K+v5pS5IDIgPCAzIOi/meexu+ivreS5ieOAggogIGNvbnN0IHRvID0gY2xpcChzdHJpcFVuc2FmZU1hcmt1cChyYXcudG8pLCBNQVhfTkFNRSk7CiAgY29uc3QgdGV4dCA9IGNsaXAocmF3LnRleHQsIE1BWF9URVhUKTsKICBpZiAoIXRvIHx8ICF0ZXh0KSByZXR1cm4gbnVsbDsKICAvLyDml6fpk77mjqXlj6rmnInpooTorr7kuLvpopgga2V577yb55m95ZCN5Y2V5LiN6K6k6K+G5bCx5Zue6YCA56aP5rCU77yM5L+d6K+B5pen6ZO+5o6l5rC46L+c6IO95omT5byA44CCCiAgY29uc3QgcHJlc2V0ID0gVEhFTUVTW3Jhdy50aGVtZV07CiAgLy8g6Ieq5a6a5LmJ5Li76aKY5Zyo6ZO+5o6l6YeM5LuN5ouG5oiQIHRoZW1lRW1vamkgKyB0aGVtZU5hbWUg5Lik5Liq5a2X5q6177yM5pen6ZO+5o6l54Wn5bi46Kej56CBCiAgY29uc3QgY3VzdG9tID0gcHJlc2V0ID8gbnVsbCA6IG5vcm1hbGl6ZVRoZW1lKFtyYXcudGhlbWVFbW9qaSwgcmF3LnRoZW1lTmFtZV0uZmlsdGVyKEJvb2xlYW4pLmpvaW4oJyAnKSk7CiAgcmV0dXJuIHsKICAgIHY6IDEsCiAgICB0bywKICAgIHRleHQsCiAgICBmcm9tOiBjbGlwKHN0cmlwVW5zYWZlTWFya3VwKHJhdy5mcm9tKSwgTUFYX05BTUUpLAogICAgdGhlbWU6IHByZXNldCA/IHJhdy50aGVtZSA6IGN1c3RvbSA/ICdjdXN0b20nIDogJ2Z1JywKICAgIC4uLihjdXN0b20gPyB7IHRoZW1lRW1vamk6IGN1c3RvbS5lbW9qaSwgdGhlbWVOYW1lOiBjdXN0b20ubmFtZSB9IDoge30pLAogICAgb3BlbkF0OiBOdW1iZXIuaXNGaW5pdGUocmF3Lm9wZW5BdCkgJiYgcmF3Lm9wZW5BdCA+IDAgPyByYXcub3BlbkF0IDogMCwKICAgIHRzOiBOdW1iZXIuaXNGaW5pdGUocmF3LnRzKSA/IHJhdy50cyA6IERhdGUubm93KCksCiAgfTsKfQoKLyoqIOaXpeacnyDihpIg5pil6IqC56ys5Yeg5aSpIHsgZGF5LCBlbW9qaSwgaGludCwgb2Zmc2V0IH3vvJvkuI3lnKjohYrmnIjkuozljYHkuInliLDlhYPlrrXkuYvpl7Tov5Tlm54gbnVsbOOAgiAqLwpleHBvcnQgZnVuY3Rpb24gc3ByaW5nRGF5T2YodmFsdWUpIHsKICBjb25zdCBkID0gdmFsdWUgaW5zdGFuY2VvZiBEYXRlID8gbWlkbmlnaHQodmFsdWUpIDogcGFyc2VJU08oU3RyaW5nKHZhbHVlKS5zbGljZSgwLCAxMCkpOwogIGZvciAoY29uc3QgaXNvIG9mIEVWRV9EQVRFUykgewogICAgY29uc3Qgb2ZmID0gTWF0aC5yb3VuZCgoZCAtIHBhcnNlSVNPKGlzbykpIC8gREFZKTsKICAgIGNvbnN0IGhpdCA9IFNQUklOR19EQVlTLmZpbmQoKHMpID0+IHMub2Zmc2V0ID09PSBvZmYpOwogICAgaWYgKGhpdCkgcmV0dXJuIGhpdDsKICB9CiAgcmV0dXJuIG51bGw7Cn0KCi8qKiDlvZPliY3mtLvliqjlkajmnJ/nmoTljYHlha3lpKnvvIh5eXl5LW1tLWRk77yJ77yM6Zmk5aSV5Y+W5pyA6L+R5oiW5LiL5LiA5Liq6Zmk5aSV77yb5Zu65a6a5ZGo5pyf77yM5LiN5o6l5Yac5Y6G5bqT44CCICovCmV4cG9ydCBmdW5jdGlvbiBzcHJpbmdDeWNsZURheXMobm93ID0gbmV3IERhdGUoKSkgewogIGNvbnN0IHN0YXR1cyA9IHNwcmluZ1N0YXR1cyhub3cpOwogIGxldCBldmUgPSBzdGF0dXMuZXZlOwogIGlmICghZXZlKSB7CiAgICBmb3IgKGNvbnN0IGlzbyBvZiBFVkVfREFURVMpIHsKICAgICAgY29uc3QgZCA9IHBhcnNlSVNPKGlzbyk7CiAgICAgIGlmIChkID49IG1pZG5pZ2h0KG5vdykpIHsgZXZlID0gZDsgYnJlYWs7IH0KICAgIH0KICB9CiAgaWYgKCFldmUpIGV2ZSA9IHBhcnNlSVNPKEVWRV9EQVRFU1tFVkVfREFURVMubGVuZ3RoIC0gMV0pOwogIGNvbnN0IGlzbyA9IChkKSA9PiBgJHtkLmdldEZ1bGxZZWFyKCl9LSR7U3RyaW5nKGQuZ2V0TW9udGgoKSArIDEpLnBhZFN0YXJ0KDIsICcwJyl9LSR7U3RyaW5nKGQuZ2V0RGF0ZSgpKS5wYWRTdGFydCgyLCAnMCcpfWA7CiAgcmV0dXJuIFNQUklOR19EQVlTLm1hcCgocykgPT4gaXNvKG5ldyBEYXRlKGV2ZS5nZXRGdWxsWWVhcigpLCBldmUuZ2V0TW9udGgoKSwgZXZlLmdldERhdGUoKSArIHMub2Zmc2V0KSkpOwp9CgovKiog5LiL5qyh5pil6IqC77yI5Yid5LiA77yJ55qE5pel5pyf77yb5bey6L+H5YWD5a615YiZ5Y+W5LiL5LiA5bm055qE6Zmk5aSV5qyh5pel44CCICovCmV4cG9ydCBmdW5jdGlvbiBuZXh0U3ByaW5nRGF0ZShub3cgPSBuZXcgRGF0ZSgpKSB7CiAgY29uc3QgdG9kYXkgPSBtaWRuaWdodChub3cpOwogIGZvciAoY29uc3QgaXNvIG9mIEVWRV9EQVRFUykgewogICAgY29uc3QgZmlyc3REYXkgPSBuZXcgRGF0ZShwYXJzZUlTTyhpc28pLmdldFRpbWUoKSArIERBWSk7CiAgICBpZiAoZmlyc3REYXkgPj0gdG9kYXkpIHJldHVybiBmaXJzdERheTsKICB9CiAgcmV0dXJuIG51bGw7Cn0KCi8qKiDmj63mmZPnirbmgIHvvJpzZWFsZWTvvIjmnKrliLDvvIkvIHJlYWR577yI5Y+v5o+t5pmT77yJLyBpbW1lZGlhdGXvvIjml6DlsIHlrZjvvInjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIHJldmVhbFN0YXRlKHdpc2gsIG5vdyA9IERhdGUubm93KCkpIHsKICBpZiAoIXdpc2g/Lm9wZW5BdCkgcmV0dXJuICdpbW1lZGlhdGUnOwogIHJldHVybiBub3cgPCB3aXNoLm9wZW5BdCA/ICdzZWFsZWQnIDogJ3JlYWR5JzsKfQoKLyoqIOKAnOi/mOaciSAzIOWkqSA0IOWwj+aXtuKAneW8j+eahOWAkuiuoeaXtuaWh+ahiOOAgiAqLwpleHBvcnQgZnVuY3Rpb24gdW50aWxUZXh0KG9wZW5BdCwgbm93ID0gRGF0ZS5ub3coKSkgewogIGxldCBtcyA9IE1hdGgubWF4KDAsIG9wZW5BdCAtIG5vdyk7CiAgY29uc3QgZGF5cyA9IE1hdGguZmxvb3IobXMgLyBEQVkpOwogIG1zIC09IGRheXMgKiBEQVk7CiAgY29uc3QgaG91cnMgPSBNYXRoLmZsb29yKG1zIC8gMzYwMDAwMCk7CiAgY29uc3QgbWlucyA9IE1hdGguZmxvb3IoKG1zICUgMzYwMDAwMCkgLyA2MDAwMCk7CiAgaWYgKGRheXMgPiAwKSByZXR1cm4gYCR7ZGF5c30g5aSpICR7aG91cnN9IOWwj+aXtmA7CiAgaWYgKGhvdXJzID4gMCkgcmV0dXJuIGAke2hvdXJzfSDlsI/ml7YgJHttaW5zfSDliIbpkp9gOwogIHJldHVybiBgJHtNYXRoLm1heCgxLCBtaW5zKX0g5YiG6ZKfYDsKfQoKLyoqIOaXtumXtOaIsyDihpIg5Lit5paH5pel5pyf77yM5aaCIDIwMjflubQy5pyINuaXpeOAgiAqLwpleHBvcnQgZnVuY3Rpb24gZm9ybWF0RGF0ZSh0cykgewogIGNvbnN0IGQgPSBuZXcgRGF0ZSh0cyk7CiAgcmV0dXJuIGAke2QuZ2V0RnVsbFllYXIoKX3lubQke2QuZ2V0TW9udGgoKSArIDF95pyIJHtkLmdldERhdGUoKX3ml6VgOwp9CgpmdW5jdGlvbiBieXRlc1RvQjY0dXJsKGJ5dGVzKSB7CiAgbGV0IGJpbiA9ICcnOwogIGZvciAoY29uc3QgYiBvZiBieXRlcykgYmluICs9IFN0cmluZy5mcm9tQ2hhckNvZGUoYik7CiAgcmV0dXJuIGJ0b2EoYmluKS5yZXBsYWNlKC9cKy9nLCAnLScpLnJlcGxhY2UoL1wvL2csICdfJykucmVwbGFjZSgvPSskLywgJycpOwp9CgpmdW5jdGlvbiBiNjR1cmxUb0J5dGVzKGNvZGUpIHsKICBjb25zdCBiNjQgPSBjb2RlLnJlcGxhY2UoLy0vZywgJysnKS5yZXBsYWNlKC9fL2csICcvJyk7CiAgY29uc3QgYmluID0gYXRvYihiNjQgKyAnPScucmVwZWF0KCg0IC0gKGI2NC5sZW5ndGggJSA0KSkgJSA0KSk7CiAgcmV0dXJuIFVpbnQ4QXJyYXkuZnJvbShiaW4sIChjKSA9PiBjLmNoYXJDb2RlQXQoMCkpOwp9CgovKiog5a+E6K+t5a+56LGhIOKGkiDlj6/mlL7ov5vpk77mjqXnmoTnn63noIHvvIhVVEYtOCBKU09OIOeahCBiYXNlNjR1cmzvvInjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIGVuY29kZVdpc2god2lzaCkgewogIGNvbnN0IHcgPSBub3JtYWxpemVXaXNoKHdpc2gpOwogIGlmICghdykgcmV0dXJuICcnOwogIHJldHVybiBieXRlc1RvQjY0dXJsKG5ldyBUZXh0RW5jb2RlcigpLmVuY29kZShKU09OLnN0cmluZ2lmeSh3KSkpOwp9CgovKiog55+t56CBIOKGkiDlr4Tor63lr7nosaHvvJvmjZ/lnY/miJbnvLrlpLHov5Tlm54gbnVsbOOAgiAqLwpleHBvcnQgZnVuY3Rpb24gZGVjb2RlV2lzaChjb2RlKSB7CiAgaWYgKHR5cGVvZiBjb2RlICE9PSAnc3RyaW5nJyB8fCAhY29kZSkgcmV0dXJuIG51bGw7CiAgdHJ5IHsKICAgIHJldHVybiBub3JtYWxpemVXaXNoKEpTT04ucGFyc2UobmV3IFRleHREZWNvZGVyKCkuZGVjb2RlKGI2NHVybFRvQnl0ZXMoY29kZSkpKSk7CiAgfSBjYXRjaCB7CiAgICByZXR1cm4gbnVsbDsKICB9Cn0KCi8qKiDku44gI2Q9eHh4IOi/meagt+eahCBoYXNoIOS4reWPluWHuuWvhOivreOAgiAqLwpleHBvcnQgZnVuY3Rpb24gcGFyc2VXaXNoSGFzaChoYXNoID0gJycpIHsKICBjb25zdCBtID0gLyg/Ol4jP3wmKWQ9KFtBLVphLXowLTlfLV0rKS8uZXhlYyhoYXNoKTsKICByZXR1cm4gbSA/IGRlY29kZVdpc2gobVsxXSkgOiBudWxsOwp9CgovKiog55So5oi357KY6LS055qE5a6M5pW06ZO+5o6l44CB6KO4IGhhc2gg5oiW55+t56CB6YO95bC96YeP6Kej5p6Q44CCICovCmV4cG9ydCBmdW5jdGlvbiB3aXNoRnJvbUlucHV0KHZhbHVlID0gJycpIHsKICBjb25zdCBzID0gU3RyaW5nKHZhbHVlKS50cmltKCk7CiAgaWYgKCFzKSByZXR1cm4gbnVsbDsKICB0cnkgewogICAgY29uc3QgdXJsID0gbmV3IFVSTChzKTsKICAgIGlmICh1cmwuaGFzaCkgcmV0dXJuIHBhcnNlV2lzaEhhc2godXJsLmhhc2gpOwogIH0gY2F0Y2ggewogICAgLyog5LiN5piv5a6M5pW0IFVSTO+8jOe7p+e7reaMieefreeggeino+aekCAqLwogIH0KICByZXR1cm4gcGFyc2VXaXNoSGFzaChzKSB8fCBkZWNvZGVXaXNoKHMpOwp9CgovKiog55Sf5oiQ5YiG5Lqr6ZO+5o6l77yaY2FyZC5odG1sI2Q9Li4uICovCmV4cG9ydCBmdW5jdGlvbiB3aXNoTGluayh3aXNoLCBiYXNlID0gbG9jYXRpb24uaHJlZikgewogIGNvbnN0IGNvZGUgPSBlbmNvZGVXaXNoKHdpc2gpOwogIGlmICghY29kZSkgcmV0dXJuICcnOwogIGNvbnN0IHVybCA9IG5ldyBVUkwoJ2NhcmQuaHRtbCcsIGJhc2UpOwogIHVybC5oYXNoID0gJ2Q9JyArIGNvZGU7CiAgcmV0dXJuIHVybC50b1N0cmluZygpOwp9CgovKiog5aSN5Yi25paH5pys77ya5LyY5YWIIENsaXBib2FyZCBBUEnvvIzlpLHotKXml7bpgIDlm54gZXhlY0NvbW1hbmTjgIIgKi8KZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGNvcHlUZXh0KHRleHQpIHsKICB0cnkgewogICAgaWYgKG5hdmlnYXRvci5jbGlwYm9hcmQpIHsKICAgICAgYXdhaXQgbmF2aWdhdG9yLmNsaXBib2FyZC53cml0ZVRleHQodGV4dCk7CiAgICAgIHJldHVybiB0cnVlOwogICAgfQogIH0gY2F0Y2ggewogICAgLyog57un57ut6LWw5YWc5bqV5pa55qGIICovCiAgfQogIGNvbnN0IHRhID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndGV4dGFyZWEnKTsKICB0YS52YWx1ZSA9IHRleHQ7CiAgdGEuc2V0QXR0cmlidXRlKCdyZWFkb25seScsICcnKTsKICB0YS5zdHlsZS5jc3NUZXh0ID0gJ3Bvc2l0aW9uOmZpeGVkO3RvcDowO2xlZnQ6MDtvcGFjaXR5OjAnOwogIGRvY3VtZW50LmJvZHkuYXBwZW5kQ2hpbGQodGEpOwogIHRhLnNlbGVjdCgpOwogIGxldCBvayA9IGZhbHNlOwogIHRyeSB7CiAgICBvayA9IGRvY3VtZW50LmV4ZWNDb21tYW5kKCdjb3B5Jyk7CiAgfSBjYXRjaCB7CiAgICBvayA9IGZhbHNlOwogIH0KICB0YS5yZW1vdmUoKTsKICByZXR1cm4gb2s7Cn0KCmV4cG9ydCBmdW5jdGlvbiB0aGVtZU9mKGtleSkgewogIHJldHVybiBUSEVNRVNba2V5XSB8fCBUSEVNRVMuZnU7Cn0KCi8qKiDkuIDmnaHlr4Tor63nmoTkuLvpopjvvJroh6rlrprkuYnkuLvpopjkvJjlhYjvvIzml6fpk77mjqXku43otbDpooTorr7nmb3lkI3ljZXjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIHRoZW1lT2ZXaXNoKHdpc2gpIHsKICBpZiAod2lzaD8udGhlbWUgPT09ICdjdXN0b20nKSB7CiAgICBjb25zdCBjdXN0b20gPSBub3JtYWxpemVUaGVtZShbd2lzaC50aGVtZUVtb2ppLCB3aXNoLnRoZW1lTmFtZV0uZmlsdGVyKEJvb2xlYW4pLmpvaW4oJyAnKSk7CiAgICBpZiAoY3VzdG9tKSByZXR1cm4geyBuYW1lOiBjdXN0b20ubmFtZSwgZW1vamk6IGN1c3RvbS5lbW9qaSwgc2VhbDogZ3JhcGhlbWVzKGN1c3RvbS5uYW1lKVswXSB9OwogIH0KICByZXR1cm4gdGhlbWVPZih3aXNoPy50aGVtZSk7Cn0KCi8qKiDnu5kgW2RhdGEtdGhlbWVdIOeUqOeahOS4u+mimCBrZXnjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIHRoZW1lS2V5KHdpc2gpIHsKICByZXR1cm4gd2lzaD8udGhlbWUgPT09ICdjdXN0b20nID8gJ2N1c3RvbScgOiBUSEVNRVNbd2lzaD8udGhlbWVdID8gd2lzaC50aGVtZSA6ICdmdSc7Cn0K
+/**
+ * 春节寄语 · 共享逻辑
+ * 做什么：寄语链接的编码/解码、春节日期与主题配置、复制文本。
+ * 怎么用：浏览器中以 <script type="module"> 引入；Node 中可直接 import（纯逻辑，无 DOM 依赖）。
+ * 数据：所有寄语都编码在链接 #d=... 里，不上传服务器。
+ */
+
+export const MAX_TEXT = 1500;
+export const MAX_NAME = 20;
+export const MAX_THEME_NAME = 8;
+
+// 除夕日期表。ponytail: 只写到 2032 年，过期后按农历补表即可。
+const EVE_DATES = [
+  '2026-02-16', '2027-02-05', '2028-01-25', '2029-02-12',
+  '2030-02-02', '2031-01-22', '2032-02-10',
+];
+const DAY = 86400000;
+
+// 从腊月二十三到正月初七，再加元宵，一共十六天。
+// offset 是相对除夕的天数：除夕 0，腊月二十三 -7，元宵 +14。
+export const SPRING_DAYS = [
+  { day: '腊月二十三', emoji: '🍬', hint: '祭灶祈福', offset: -7 },
+  { day: '腊月二十四', emoji: '🧹', hint: '扫尘迎新', offset: -6 },
+  { day: '腊月二十五', emoji: '🍲', hint: '磨豆腐，盼富足', offset: -5 },
+  { day: '腊月二十六', emoji: '🥩', hint: '备年货，添丰盛', offset: -4 },
+  { day: '腊月二十七', emoji: '🌿', hint: '洗旧岁，换新衣', offset: -3 },
+  { day: '腊月二十八', emoji: '🫓', hint: '发面蒸福气', offset: -2 },
+  { day: '腊月二十九', emoji: '🥟', hint: '蒸年食，团团圆', offset: -1 },
+  { day: '除夕', emoji: '🧧', hint: '辞旧守岁，灯火可亲', offset: 0 },
+  { day: '正月初一', emoji: '🏮', hint: '拜年道喜', offset: 1 },
+  { day: '正月初二', emoji: '🍊', hint: '回娘家，叙亲情', offset: 2 },
+  { day: '正月初三', emoji: '🌸', hint: '探亲友，迎春意', offset: 3 },
+  { day: '正月初四', emoji: '🥟', hint: '迎灶神，纳吉祥', offset: 4 },
+  { day: '正月初五', emoji: '🪙', hint: '迎财神，开门红', offset: 5 },
+  { day: '正月初六', emoji: '🎆', hint: '送旧秽，赴新程', offset: 6 },
+  { day: '正月初七', emoji: '🍡', hint: '人日安康', offset: 7 },
+  { day: '元宵', emoji: '🏮', hint: '赏灯团圆', offset: 14 },
+];
+
+export const THEMES = {
+  fu: { name: '福气', emoji: '🧧', seal: '福' },
+  chun: { name: '迎春', emoji: '🌸', seal: '春' },
+  yuan: { name: '团圆', emoji: '🏮', seal: '圆' },
+  ping: { name: '平安', emoji: '🍊', seal: '安' },
+  cai: { name: '发财', emoji: '🪙', seal: '财' },
+  xi: { name: '喜乐', emoji: '🎉', seal: '喜' },
+  shou: { name: '长寿', emoji: '🍑', seal: '寿' },
+  xue: { name: '学业', emoji: '📚', seal: '学' },
+};
+
+function midnight(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function parseISO(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** 春节状态：eve 为参照除夕；days 为距下一个除夕的天数（春节期间为 0）；inSpring 表示除夕到元宵之间。 */
+export function springStatus(now = new Date()) {
+  const today = midnight(now);
+  let prev = null;
+  let next = null;
+  for (const iso of EVE_DATES) {
+    const eve = parseISO(iso);
+    if (eve <= today) prev = eve;
+    else { next = eve; break; }
+  }
+  if (prev && Math.round((today - prev) / DAY) <= 14) return { eve: prev, days: 0, inSpring: true };
+  if (next) return { eve: next, days: Math.round((next - today) / DAY), inSpring: false };
+  return { eve: null, days: null, inSpring: false };
+}
+
+/** 按字素（grapheme）切分：肤色修饰、ZWJ 家庭 emoji、旗帜都算一个整体。 */
+function graphemes(value) {
+  const s = String(value ?? '');
+  if (typeof Intl.Segmenter !== 'function') return [...s];
+  return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
+}
+
+/** 日期 → 可独立换行的语义片段：公历日、完整农历短标签（如「腊月二十三」）；每段内部不拆字。 */
+export function dayTokens(iso, { compact = false } = {}) {
+  const [, m, d] = String(iso).split('-').map(Number);
+  const gregorian = Number.isFinite(m) && Number.isFinite(d) ? `${m}月${d}日` : '';
+  const lunar = springDayOf(iso)?.day || '';
+  return [
+    !compact && gregorian ? { text: gregorian, kind: 'greg' } : null,
+    lunar ? { text: lunar, kind: 'lunar' } : null,
+  ].filter(Boolean);
+}
+
+/** 按字素截断，避免把 emoji 劈成半个。 */
+function clip(value, max) {
+  return graphemes(String(value ?? '').trim()).slice(0, max).join('');
+}
+
+/**
+ * 去掉像 HTML 标签的 `<...>` 片段：`<b>`、`</b>`、`<img src=x>`。
+ * 只匹配「< + 字母」开头的完整标签，`2 < 3`、`<3`、`a > b` 这类正常文本原样保留。
+ * 只用于称呼/署名/主题名等标题短字段；显示仍一律走 textContent，本函数不替代转义。
+ */
+export function stripUnsafeMarkup(value) {
+  return String(value ?? '').replace(/<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?\/?>/g, '');
+}
+
+/** 标题字段里是否含有明显 HTML 标签片段（用于提交前给友好提示）。 */
+export function hasUnsafeMarkup(value) {
+  return stripUnsafeMarkup(value) !== String(value ?? '');
+}
+
+const isEmoji = (g) => /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(g);
+const isBlank = (g) => /^\s+$/u.test(g);
+
+/**
+ * 拆分「emoji + 空格 + 主题文字」，如「🎂 生日」。
+ * 开头必须是恰好一个 emoji 字素（Intl.Segmenter 取整段，不拆坏 👍🏽 / 👨‍👩‍👧 / 🇨🇳）；
+ * 主题文字忽略空白与 emoji。格式不对返回 null。
+ */
+function splitTheme(value) {
+  const parts = graphemes(stripUnsafeMarkup(String(value ?? '')).trim());
+  let i = 0;
+  while (i < parts.length && isEmoji(parts[i])) i++;
+  if (i !== 1) return null;
+  return { emoji: parts[0], nameParts: parts.slice(1).filter((g) => !isBlank(g) && !isEmoji(g)) };
+}
+
+/** 自定义主题 → { emoji, name }；主题文字 1–8 字，无效或超长返回 null。 */
+export function normalizeTheme(value) {
+  const t = splitTheme(value);
+  if (!t || !t.nameParts.length || t.nameParts.length > MAX_THEME_NAME) return null;
+  return { emoji: t.emoji, name: t.nameParts.join('') };
+}
+
+/** 有主题文字、但开头没放 emoji 时返回主题文字（用于「不强制 emoji」的温和提醒）；否则 null。 */
+export function splitThemeName(value) {
+  const parts = graphemes(stripUnsafeMarkup(String(value ?? '')).trim());
+  const name = parts.filter((g) => !isBlank(g) && !isEmoji(g));
+  if (!name.length || name.length > MAX_THEME_NAME || parts.some(isEmoji)) return null;
+  return name.join('');
+}
+
+/**
+ * 自定义主题的提交判定：
+ * 'ok' 无需处理；'warn' 只缺 emoji，第一次点先提醒；'retry' 已提醒过，继续提交；'invalid' 真非法（空、标签、超长等）。
+ */
+export function themeGate(value, warned = false) {
+  if (!String(value ?? '').trim() || normalizeTheme(value)) return 'ok';
+  if (!splitThemeName(value)) return 'invalid';
+  return warned ? 'retry' : 'warn';
+}
+
+/** 自定义主题输入框的友好错误文案；合法返回空串。 */
+export function themeError(value) {
+  if (!String(value ?? '').trim()) return '写个主题吧，例如「🎂 生日」。';
+  if (hasUnsafeMarkup(value)) return '主题里不能写 <...> 这类标签符号，直接写文字就好。';
+  const t = splitTheme(value);
+  if (!t) return '建议开头先放一个 emoji，再空一格写主题，例如「🎂 生日」。';
+  if (!t.nameParts.length) return '再写点主题文字吧，例如「🎂 生日」。';
+  if (t.nameParts.length > MAX_THEME_NAME) return `主题文字最多 ${MAX_THEME_NAME} 个字，emoji 不算哦。`;
+  return '';
+}
+
+/** 校验并补齐一条寄语；无效返回 null。openAt 为揭晓时间戳（毫秒），0 表示立即可揭晓。 */
+export function normalizeWish(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  // 称呼/署名是标题短字段：历史链接里残留的 <b> 之类标签片段在这里一次性清掉。
+  // 祝福正文保留原字符（仍以 textContent 显示），避免误改 2 < 3 这类语义。
+  const to = clip(stripUnsafeMarkup(raw.to), MAX_NAME);
+  const text = clip(raw.text, MAX_TEXT);
+  if (!to || !text) return null;
+  // 旧链接只有预设主题 key；白名单不认识就回退福气，保证旧链接永远能打开。
+  const preset = THEMES[raw.theme];
+  // 自定义主题在链接里仍拆成 themeEmoji + themeName 两个字段，旧链接照常解码
+  const custom = preset ? null : normalizeTheme([raw.themeEmoji, raw.themeName].filter(Boolean).join(' '));
+  return {
+    v: 1,
+    to,
+    text,
+    from: clip(stripUnsafeMarkup(raw.from), MAX_NAME),
+    theme: preset ? raw.theme : custom ? 'custom' : 'fu',
+    ...(custom ? { themeEmoji: custom.emoji, themeName: custom.name } : {}),
+    openAt: Number.isFinite(raw.openAt) && raw.openAt > 0 ? raw.openAt : 0,
+    ts: Number.isFinite(raw.ts) ? raw.ts : Date.now(),
+  };
+}
+
+/** 日期 → 春节第几天 { day, emoji, hint, offset }；不在腊月二十三到元宵之间返回 null。 */
+export function springDayOf(value) {
+  const d = value instanceof Date ? midnight(value) : parseISO(String(value).slice(0, 10));
+  for (const iso of EVE_DATES) {
+    const off = Math.round((d - parseISO(iso)) / DAY);
+    const hit = SPRING_DAYS.find((s) => s.offset === off);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/** 当前活动周期的十六天（yyyy-mm-dd），除夕取最近或下一个除夕；固定周期，不接农历库。 */
+export function springCycleDays(now = new Date()) {
+  const status = springStatus(now);
+  let eve = status.eve;
+  if (!eve) {
+    for (const iso of EVE_DATES) {
+      const d = parseISO(iso);
+      if (d >= midnight(now)) { eve = d; break; }
+    }
+  }
+  if (!eve) eve = parseISO(EVE_DATES[EVE_DATES.length - 1]);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return SPRING_DAYS.map((s) => iso(new Date(eve.getFullYear(), eve.getMonth(), eve.getDate() + s.offset)));
+}
+
+/** 下次春节（初一）的日期；已过元宵则取下一年的除夕次日。 */
+export function nextSpringDate(now = new Date()) {
+  const today = midnight(now);
+  for (const iso of EVE_DATES) {
+    const firstDay = new Date(parseISO(iso).getTime() + DAY);
+    if (firstDay >= today) return firstDay;
+  }
+  return null;
+}
+
+/** 揭晓状态：sealed（未到）/ ready（可揭晓）/ immediate（无封存）。 */
+export function revealState(wish, now = Date.now()) {
+  if (!wish?.openAt) return 'immediate';
+  return now < wish.openAt ? 'sealed' : 'ready';
+}
+
+/** “还有 3 天 4 小时”式的倒计时文案。 */
+export function untilText(openAt, now = Date.now()) {
+  let ms = Math.max(0, openAt - now);
+  const days = Math.floor(ms / DAY);
+  ms -= days * DAY;
+  const hours = Math.floor(ms / 3600000);
+  const mins = Math.floor((ms % 3600000) / 60000);
+  if (days > 0) return `${days} 天 ${hours} 小时`;
+  if (hours > 0) return `${hours} 小时 ${mins} 分钟`;
+  return `${Math.max(1, mins)} 分钟`;
+}
+
+/** 时间戳 → 中文日期，如 2027年2月6日。 */
+export function formatDate(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
+function bytesToB64url(bytes) {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64urlToBytes(code) {
+  const b64 = code.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+/** 寄语对象 → 可放进链接的短码（UTF-8 JSON 的 base64url）。 */
+export function encodeWish(wish) {
+  const w = normalizeWish(wish);
+  if (!w) return '';
+  return bytesToB64url(new TextEncoder().encode(JSON.stringify(w)));
+}
+
+/** 短码 → 寄语对象；损坏或缺失返回 null。 */
+export function decodeWish(code) {
+  if (typeof code !== 'string' || !code) return null;
+  try {
+    return normalizeWish(JSON.parse(new TextDecoder().decode(b64urlToBytes(code))));
+  } catch {
+    return null;
+  }
+}
+
+/** 从 #d=xxx 这样的 hash 中取出寄语。 */
+export function parseWishHash(hash = '') {
+  const m = /(?:^#?|&)d=([A-Za-z0-9_-]+)/.exec(hash);
+  return m ? decodeWish(m[1]) : null;
+}
+
+/** 用户粘贴的完整链接、裸 hash 或短码都尽量解析。 */
+export function wishFromInput(value = '') {
+  const s = String(value).trim();
+  if (!s) return null;
+  try {
+    const url = new URL(s);
+    if (url.hash) return parseWishHash(url.hash);
+  } catch {
+    /* 不是完整 URL，继续按短码解析 */
+  }
+  return parseWishHash(s) || decodeWish(s);
+}
+
+/** 生成分享链接：card.html#d=... */
+export function wishLink(wish, base = location.href) {
+  const code = encodeWish(wish);
+  if (!code) return '';
+  const url = new URL('card.html', base);
+  url.hash = 'd=' + code;
+  return url.toString();
+}
+
+/** 复制文本：优先 Clipboard API，失败时退回 execCommand。 */
+export async function copyText(text) {
+  try {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* 继续走兜底方案 */
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
+
+export function themeOf(key) {
+  return THEMES[key] || THEMES.fu;
+}
+
+/** 一条寄语的主题：自定义主题优先，旧链接仍走预设白名单。 */
+export function themeOfWish(wish) {
+  if (wish?.theme === 'custom') {
+    const custom = normalizeTheme([wish.themeEmoji, wish.themeName].filter(Boolean).join(' '));
+    if (custom) return { name: custom.name, emoji: custom.emoji, seal: graphemes(custom.name)[0] };
+  }
+  return themeOf(wish?.theme);
+}
+
+/** 给 [data-theme] 用的主题 key。 */
+export function themeKey(wish) {
+  return wish?.theme === 'custom' ? 'custom' : THEMES[wish?.theme] ? wish.theme : 'fu';
+}

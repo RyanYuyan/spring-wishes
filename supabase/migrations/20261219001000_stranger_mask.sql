@@ -1,1 +1,102 @@
-LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIOe6ouWMheWCqOiXj+mYgSDCtyDpmYznlJ/orr/lrqLnp7DosJPljYrljL/lkI0KLS0g5YGa5LuA5LmI77ya5ZyoIDIwMjYxMjE4MDAwOTAwX3dyaXRlcl9wdWJsaWMuc3FsIOS5i+S4iu+8jOWPquaUuSByb29tX3JlYWQg55qE6L6T5Ye677yaCi0tICAgKiDpmYznlJ/kurogPSDkuI3mmK/pmIHkuLvjgIHkuZ/kuI3mmK/ov5nmnaHnuqLljIXnmoTlhpnluJbkurrvvJsKLS0gICAqIOmZjOeUn+S6uueci+WIsOWPjOaWuemDveWFrOW8gOeahOe6ouWMheaXtu+8jOato+aWh+WujOaVtO+8jOensOiwk+WNiuWMv+WQje+8mgotLSAgICAg5L+d55WZ5pyA5ZCO5LiA5Liq44CM55qE44CN5Y+K5LmL5YmN55qE5YmN57yA77yM5aeT5ZCN5o2i5oiQIHh477yI5peg44CM55qE44CN5YiZ5pW05Liq5o2i5oiQIHh477yJ44CCCi0tIOWtmOWCqOeahOWOn+Wni+ensOiwk+S4jeWPmO+8m+mYgeS4u+S4juWGmeW4luS6uuacrOS6uuS7jeeci+WujOaVtOensOiwk+OAggotLQotLSDmgI7kuYjnlKjvvJrlnKjlt7LmnIkgbWlncmF0aW9uIOS5i+WQju+8jOS6jiBTdXBhYmFzZSBTUUwgRWRpdG9yIOaVtOauteaJp+ihjOS4gOasoe+8iOWPr+mHjeWkjeaJp+ihjO+8ieOAggotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5yb29tX3JlYWQoCiAgcF9yb29tX2tleSB0ZXh0LCBwX293bmVyX2tleSB0ZXh0IGRlZmF1bHQgbnVsbCwgcF92aWV3X3Rva2VucyB0ZXh0W10gZGVmYXVsdCBudWxsCikgcmV0dXJucyBqc29uYgpsYW5ndWFnZSBwbHBnc3FsIHNlY3VyaXR5IGRlZmluZXIKc2V0IHNlYXJjaF9wYXRoID0gJycKYXMgJCQKZGVjbGFyZQogIHIgcm9vbS5yb29tczsKICB2X293bmVyIGJvb2xlYW4gOj0gZmFsc2U7CiAgdl9oYXNoZXMgdGV4dFtdOwogIHZfbm93IHRpbWVzdGFtcHR6IDo9IG5vdygpOwogIHZfd2lzaGVzIGpzb25iOwogIHZfc2VhbGVkIGpzb25iOwogIHZfcmVjZWlwdHMganNvbmI7CmJlZ2luCiAgciA6PSByb29tLmZpbmQocF9yb29tX2tleSk7CiAgaWYgcF9vd25lcl9rZXkgaXMgbm90IG51bGwgdGhlbgogICAgdl9vd25lciA6PSByb29tLm93bmVyX29rKHIsIHBfb3duZXJfa2V5KTsKICBlbmQgaWY7CiAgc2VsZWN0IGNvYWxlc2NlKGFycmF5X2FnZyhyb29tLmtleV9oYXNoKHQpKSwgJ3t9JykgaW50byB2X2hhc2hlcwogICAgZnJvbSBwZ19jYXRhbG9nLnVubmVzdChjb2FsZXNjZShwX3ZpZXdfdG9rZW5zLCAne30nOjp0ZXh0W10pKSB0CiAgIHdoZXJlIHQgfiAnXlswLTlhLWZdezMyfSQnOwoKICBzZWxlY3QgY29hbGVzY2UoanNvbmJfYWdnKGpzb25iX2J1aWxkX29iamVjdCgKICAgICAgICAgICAnaWQnLCB3LmlkLCAnZGF5Jywgdy5kYXksICdzdGF0dXMnLCB3LnN0YXR1cywgJ2F0Jywgdy5jcmVhdGVkX2F0CiAgICAgICAgICkgb3JkZXIgYnkgdy5jcmVhdGVkX2F0KSwgJ1tdJzo6anNvbmIpCiAgICBpbnRvIHZfcmVjZWlwdHMKICAgIGZyb20gcm9vbS53aXNoZXMgdwogICB3aGVyZSB3LnJvb21faWQgPSByLmlkIGFuZCB3LmRlbGV0ZV9oYXNoID0gYW55KHZfaGFzaGVzKTsKCiAgc2VsZWN0IGNvYWxlc2NlKGpzb25iX2FnZyhqc29uYl9idWlsZF9vYmplY3QoCiAgICAgICAgICAgJ2lkJywgdy5pZCwgJ2RheScsIHcuZGF5LAogICAgICAgICAgICduaWNrbmFtZScsIGNhc2Ugd2hlbiB2X293bmVyIG9yIHcuZGVsZXRlX2hhc2ggPSBhbnkodl9oYXNoZXMpIHRoZW4gdy5uaWNrbmFtZQogICAgICAgICAgICAgICAgICAgICAgICAgICAgZWxzZSByZWdleHBfcmVwbGFjZSh3Lm5pY2tuYW1lLCAnXiguKueahCk/LiokJywgJ1wxJykgfHwgJ3h4JyBlbmQsCiAgICAgICAgICAgJ3RleHQnLCB3LmJvZHksICdhdCcsIHcuY3JlYXRlZF9hdCwKICAgICAgICAgICAnbWluZScsIHcuZGVsZXRlX2hhc2ggPSBhbnkodl9oYXNoZXMpLAogICAgICAgICAgICd3cml0ZXJfcHVibGljJywgdy53cml0ZXJfcHVibGljCiAgICAgICAgICkgb3JkZXIgYnkgdy5kYXksIHcuY3JlYXRlZF9hdCksICdbXSc6Ompzb25iKQogICAgaW50byB2X3dpc2hlcwogICAgZnJvbSByb29tLndpc2hlcyB3CiAgIHdoZXJlIHcucm9vbV9pZCA9IHIuaWQKICAgICBhbmQgdy5zdGF0dXMgPSAnYXBwcm92ZWQnCiAgICAgYW5kICgody5kYXkgKyB0aW1lICcwMDowMCcpIGF0IHRpbWUgem9uZSAnQXNpYS9TaGFuZ2hhaScpIDw9IHZfbm93CiAgICAgYW5kICh2X293bmVyCiAgICAgICAgICBvciB3LmRlbGV0ZV9oYXNoID0gYW55KHZfaGFzaGVzKQogICAgICAgICAgb3IgKHIub3duZXJfcHVibGljIGFuZCB3LndyaXRlcl9wdWJsaWMpKTsKCiAgc2VsZWN0IGNhc2UKICAgICAgICAgICB3aGVuIHZfb3duZXIgYW5kIG5vdCBleGlzdHMgKAogICAgICAgICAgICAgc2VsZWN0IDEgZnJvbSByb29tLndpc2hlcyB3IHdoZXJlIHcucm9vbV9pZCA9IHIuaWQKICAgICAgICAgICAgICAgYW5kIHcuc3RhdHVzID0gJ2FwcHJvdmVkJwogICAgICAgICAgICAgICBhbmQgKCh3LmRheSArIHRpbWUgJzAwOjAwJykgYXQgdGltZSB6b25lICdBc2lhL1NoYW5naGFpJykgPiB2X25vdyBhbmQgdy5kYXRlX3B1YmxpYwogICAgICAgICAgICkgdGhlbiBqc29uYl9idWlsZF9vYmplY3QoJ2NvdW50JywgKAogICAgICAgICAgICAgc2VsZWN0IGNvdW50KCopIGZyb20gcm9vbS53aXNoZXMgdyB3aGVyZSB3LnJvb21faWQgPSByLmlkCiAgICAgICAgICAgICAgIGFuZCB3LnN0YXR1cyA9ICdhcHByb3ZlZCcKICAgICAgICAgICAgICAgYW5kICgody5kYXkgKyB0aW1lICcwMDowMCcpIGF0IHRpbWUgem9uZSAnQXNpYS9TaGFuZ2hhaScpID4gdl9ub3cKICAgICAgICAgICApKQogICAgICAgICAgIHdoZW4gdl9vd25lciB0aGVuIGpzb25iX2J1aWxkX29iamVjdCgnYnlfZGF5JywgKAogICAgICAgICAgICAgc2VsZWN0IGNvYWxlc2NlKGpzb25iX29iamVjdF9hZ2cody5kYXk6OnRleHQsIGMpLCAne30nOjpqc29uYikgZnJvbSAoCiAgICAgICAgICAgICAgIHNlbGVjdCB3LmRheSwgY291bnQoKikgYyBmcm9tIHJvb20ud2lzaGVzIHcgd2hlcmUgdy5yb29tX2lkID0gci5pZAogICAgICAgICAgICAgICAgIGFuZCB3LnN0YXR1cyA9ICdhcHByb3ZlZCcKICAgICAgICAgICAgICAgICBhbmQgKCh3LmRheSArIHRpbWUgJzAwOjAwJykgYXQgdGltZSB6b25lICdBc2lhL1NoYW5naGFpJykgPiB2X25vdyBhbmQgdy5kYXRlX3B1YmxpYwogICAgICAgICAgICAgICBncm91cCBieSB3LmRheQogICAgICAgICAgICAgKSB3CiAgICAgICAgICAgKSkKICAgICAgICAgICBlbHNlIG51bGwgZW5kCiAgICBpbnRvIHZfc2VhbGVkOwoKICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KAogICAgJ3RpdGxlJywgci50aXRsZSwKICAgICdub3cnLCB2X25vdywKICAgICdvd25lcicsIHZfb3duZXIsCiAgICAnb3duZXJfcHVibGljJywgci5vd25lcl9wdWJsaWMsCiAgICAnd3JpdGVfcG9saWN5Jywgci53cml0ZV9wb2xpY3ksCiAgICAncGVuZGluZycsIGNhc2Ugd2hlbiB2X293bmVyIHRoZW4gKAogICAgICBzZWxlY3QgY291bnQoKikgZnJvbSByb29tLndpc2hlcyB3IHdoZXJlIHcucm9vbV9pZCA9IHIuaWQgYW5kIHcuc3RhdHVzID0gJ3BlbmRpbmcnCiAgICApIGVsc2UgbnVsbCBlbmQsCiAgICAnd2lzaGVzJywgdl93aXNoZXMsCiAgICAnc2VhbGVkJywgdl9zZWFsZWQsCiAgICAncmVjZWlwdHMnLCB2X3JlY2VpcHRzLAogICAgJ2RheXMnLCB0b19qc29uYihyLmRheXMpCiAgKTsKZW5kICQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMucm9vbV9yZWFkKHRleHQsIHRleHQsIHRleHRbXSkgZnJvbSBwdWJsaWM7CmRvICQkCmJlZ2luCiAgaWYgZXhpc3RzIChzZWxlY3QgMSBmcm9tIHBnX3JvbGVzIHdoZXJlIHJvbG5hbWUgPSAnYW5vbicpIHRoZW4KICAgIGV4ZWN1dGUgJ2dyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLnJvb21fcmVhZCh0ZXh0LCB0ZXh0LCB0ZXh0W10pIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQnOwogIGVuZCBpZjsKZW5kICQkOwo=
+-- ============================================================
+-- 红包储藏阁 · 陌生访客称谓半匿名
+-- 做什么：在 20261218000900_writer_public.sql 之上，只改 room_read 的输出：
+--   * 陌生人 = 不是阁主、也不是这条红包的写帖人；
+--   * 陌生人看到双方都公开的红包时，正文完整，称谓半匿名：
+--     保留最后一个「的」及之前的前缀，姓名换成 xx（无「的」则整个换成 xx）。
+-- 存储的原始称谓不变；阁主与写帖人本人仍看完整称谓。
+--
+-- 怎么用：在已有 migration 之后，于 Supabase SQL Editor 整段执行一次（可重复执行）。
+-- ============================================================
+
+create or replace function public.room_read(
+  p_room_key text, p_owner_key text default null, p_view_tokens text[] default null
+) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+  r room.rooms;
+  v_owner boolean := false;
+  v_hashes text[];
+  v_now timestamptz := now();
+  v_wishes jsonb;
+  v_sealed jsonb;
+  v_receipts jsonb;
+begin
+  r := room.find(p_room_key);
+  if p_owner_key is not null then
+    v_owner := room.owner_ok(r, p_owner_key);
+  end if;
+  select coalesce(array_agg(room.key_hash(t)), '{}') into v_hashes
+    from pg_catalog.unnest(coalesce(p_view_tokens, '{}'::text[])) t
+   where t ~ '^[0-9a-f]{32}$';
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', w.id, 'day', w.day, 'status', w.status, 'at', w.created_at
+         ) order by w.created_at), '[]'::jsonb)
+    into v_receipts
+    from room.wishes w
+   where w.room_id = r.id and w.delete_hash = any(v_hashes);
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', w.id, 'day', w.day,
+           'nickname', case when v_owner or w.delete_hash = any(v_hashes) then w.nickname
+                            else regexp_replace(w.nickname, '^(.*的)?.*$', '\1') || 'xx' end,
+           'text', w.body, 'at', w.created_at,
+           'mine', w.delete_hash = any(v_hashes),
+           'writer_public', w.writer_public
+         ) order by w.day, w.created_at), '[]'::jsonb)
+    into v_wishes
+    from room.wishes w
+   where w.room_id = r.id
+     and w.status = 'approved'
+     and ((w.day + time '00:00') at time zone 'Asia/Shanghai') <= v_now
+     and (v_owner
+          or w.delete_hash = any(v_hashes)
+          or (r.owner_public and w.writer_public));
+
+  select case
+           when v_owner and not exists (
+             select 1 from room.wishes w where w.room_id = r.id
+               and w.status = 'approved'
+               and ((w.day + time '00:00') at time zone 'Asia/Shanghai') > v_now and w.date_public
+           ) then jsonb_build_object('count', (
+             select count(*) from room.wishes w where w.room_id = r.id
+               and w.status = 'approved'
+               and ((w.day + time '00:00') at time zone 'Asia/Shanghai') > v_now
+           ))
+           when v_owner then jsonb_build_object('by_day', (
+             select coalesce(jsonb_object_agg(w.day::text, c), '{}'::jsonb) from (
+               select w.day, count(*) c from room.wishes w where w.room_id = r.id
+                 and w.status = 'approved'
+                 and ((w.day + time '00:00') at time zone 'Asia/Shanghai') > v_now and w.date_public
+               group by w.day
+             ) w
+           ))
+           else null end
+    into v_sealed;
+
+  return jsonb_build_object(
+    'title', r.title,
+    'now', v_now,
+    'owner', v_owner,
+    'owner_public', r.owner_public,
+    'write_policy', r.write_policy,
+    'pending', case when v_owner then (
+      select count(*) from room.wishes w where w.room_id = r.id and w.status = 'pending'
+    ) else null end,
+    'wishes', v_wishes,
+    'sealed', v_sealed,
+    'receipts', v_receipts,
+    'days', to_jsonb(r.days)
+  );
+end $$;
+
+revoke all on function public.room_read(text, text, text[]) from public;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'grant execute on function public.room_read(text, text, text[]) to anon, authenticated';
+  end if;
+end $$;

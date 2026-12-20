@@ -1,1 +1,345 @@
-LyoqCiAqIOaYpeiKguWvhOivrSDCtyDnuq/pgLvovpHoh6rmo4AKICog5YGa5LuA5LmI77ya6aqM6K+B6ZO+5o6l57yW56CBL+ino+eggeW+gOi/lOOAgeaNn+Wdj+i+k+WFpeOAgeWwgeWtmOaPreaZk+eKtuaAgeOAgeaYpeiKguaXpeacn+iuoeeul+OAgeS4u+mimOino+aekOOAggogKiDmgI7kuYjnlKjvvJpub2RlIHNjcmlwdHMvc2VsZi1jaGVjay5tanPvvIjkuI3kvp3otZbmtYvor5XmoYbmnrbvvIzlpLHotKXljbPpnZ7pm7bpgIDlh7rvvInjgIIKICovCgppbXBvcnQgYXNzZXJ0IGZyb20gJ25vZGU6YXNzZXJ0L3N0cmljdCc7CmltcG9ydCB7IGVudGVySW5MaXN0LCBpbmRlbnRFZGl0LCBtYXJrZG93blRvSHRtbCB9IGZyb20gJy4uL2pzL21hcmtkb3duLmpzJzsKaW1wb3J0IHsKICBkZWNvZGVXaXNoLCBlbmNvZGVXaXNoLCBoYXNVbnNhZmVNYXJrdXAsIG5leHRTcHJpbmdEYXRlLCBub3JtYWxpemVUaGVtZSwKICBub3JtYWxpemVXaXNoLCBwYXJzZVdpc2hIYXNoLCByZXZlYWxTdGF0ZSwgc3BsaXRUaGVtZU5hbWUsIHNwcmluZ1N0YXR1cywgc3RyaXBVbnNhZmVNYXJrdXAsIHRoZW1lRXJyb3IsIHRoZW1lR2F0ZSwKICB0aGVtZUtleSwgdGhlbWVPZiwgdGhlbWVPZldpc2gsIHVudGlsVGV4dCwgd2lzaEZyb21JbnB1dCwgd2lzaExpbmssIFNQUklOR19EQVlTLCBzcHJpbmdDeWNsZURheXMsIGRheVRva2VucywKfSBmcm9tICcuLi9qcy9jb21tb24uanMnOwoKLy8gTWFya2Rvd27vvJrltYzlpZfliJfooajjgIHmnInluo/liJfooajjgIHlvJXnlKjjgIHnspfkvZPjgIHku6PnoIHvvIzkuJQgSFRNTCDooqvovazkuYkKewogIGNvbnN0IGh0bWwgPSBtYXJrZG93blRvSHRtbCgnIyDmoIfpophcblxuLSDkuIBcbiAgLSDkuoxcblxuMS4g55SyXG4yLiDkuZlcblxuPiDigJTigJQg5bCP5ZGoXG5cbioq5Yqg57KXKiog5ZKMIGDku6PnoIFgXG5cbjxzY3JpcHQ+YWxlcnQoMSk8L3NjcmlwdD4nKTsKICBhc3NlcnQubWF0Y2goaHRtbCwgLzxoMz7moIfpopg8XC9oMz4vKTsKICBjb25zdCBmbGF0ID0gaHRtbC5yZXBsYWNlKC9cbi9nLCAnJyk7CiAgYXNzZXJ0Lm1hdGNoKGZsYXQsIC88dWw+PGxpPuS4gDxcL2xpPjx1bD48bGk+5LqMPFwvbGk+PFwvdWw+PFwvdWw+Lyk7CiAgYXNzZXJ0Lm1hdGNoKGZsYXQsIC88b2w+PGxpPueUsjxcL2xpPjxsaT7kuZk8XC9saT48XC9vbD4vKTsKICBhc3NlcnQubWF0Y2goaHRtbCwgLzxibG9ja3F1b3RlPuKAlOKAlCDlsI/lkag8XC9ibG9ja3F1b3RlPi8pOwogIGFzc2VydC5tYXRjaChodG1sLCAvPHN0cm9uZz7liqDnspc8XC9zdHJvbmc+IOWSjCA8Y29kZT7ku6PnoIE8XC9jb2RlPi8pOwogIGFzc2VydC5vayghaHRtbC5pbmNsdWRlcygnPHNjcmlwdD4nKSk7CiAgYXNzZXJ0Lm1hdGNoKGh0bWwsIC8mbHQ7c2NyaXB0Jmd0O2FsZXJ0XCgxXCkmbHQ7XC9zY3JpcHQmZ3Q7Lyk7Cn0KCmNvbnN0IHdpc2ggPSBub3JtYWxpemVXaXNoKHsKICB0bzogJ+WmiOWmiCcsCiAgdGV4dDogJ+aWsOW5tOWlve+8geaEv+aCqOi6q+S9k+W6t+WBpe+8jOeskeWPo+W4uOW8gCDwn6enJywKICBmcm9tOiAn5bCP5ZGoJywKICB0aGVtZTogJ3l1YW4nLAogIG9wZW5BdDogMCwKfSk7CmFzc2VydC5vayh3aXNoLCAn5pyJ5pWI5a+E6K+t5bqU6YCa6L+H5qCh6aqMJyk7CmFzc2VydC5lcXVhbCh3aXNoLnRoZW1lLCAneXVhbicpOwoKLy8g5qCh6aqM5LiO6buY6K6k5YC8CmFzc2VydC5lcXVhbChub3JtYWxpemVXaXNoKHsgdG86ICcnLCB0ZXh0OiAneCcgfSksIG51bGwsICfnvLrnp7DlkbzlupTml6DmlYgnKTsKYXNzZXJ0LmVxdWFsKG5vcm1hbGl6ZVdpc2goeyB0bzogJ2EnLCB0ZXh0OiAnICAnIH0pLCBudWxsLCAn56m65a+E6K+t5bqU5peg5pWIJyk7CmFzc2VydC5lcXVhbChub3JtYWxpemVXaXNoKHsgdG86ICdhJywgdGV4dDogJ2InLCB0aGVtZTogJ2hhY2snIH0pLnRoZW1lLCAnZnUnLCAn6Z2e5rOV5Li76aKY5Zue6YCAJyk7CgovLyDnvJbnoIEv6Kej56CB5b6A6L+U77yI5ZCr5Lit5paH5LiOIGVtb2pp77yJCmNvbnN0IGNvZGUgPSBlbmNvZGVXaXNoKHdpc2gpOwphc3NlcnQubWF0Y2goY29kZSwgL15bQS1aYS16MC05Xy1dKyQvLCAn55+t56CB5Y+q5ZCrIFVSTCDlronlhajlrZfnrKYnKTsKYXNzZXJ0LmRlZXBFcXVhbChkZWNvZGVXaXNoKGNvZGUpLCB3aXNoLCAn6Kej56CB5bqU5LiO5Y6f5a+E6K+t5a6M5YWo5LiA6Ie0Jyk7CgovLyDmjZ/lnY/ovpPlhaXkuI3mipvplJkKYXNzZXJ0LmVxdWFsKGRlY29kZVdpc2goJ25vdC12YWxpZC1iYXNlNjQhIScpLCBudWxsKTsKYXNzZXJ0LmVxdWFsKGRlY29kZVdpc2goJycpLCBudWxsKTsKYXNzZXJ0LmVxdWFsKGRlY29kZVdpc2godW5kZWZpbmVkKSwgbnVsbCk7CmFzc2VydC5lcXVhbChwYXJzZVdpc2hIYXNoKCcjZD1hYmMnKSwgbnVsbCk7CgovLyDku44gaGFzaCAvIOWujOaVtOmTvuaOpSAvIOijuOefreeggeino+aekAphc3NlcnQuZGVlcEVxdWFsKHBhcnNlV2lzaEhhc2goJyNkPScgKyBjb2RlKSwgd2lzaCk7CmFzc2VydC5kZWVwRXF1YWwod2lzaEZyb21JbnB1dChgaHR0cHM6Ly9zcHJpbmctd2lzaGVzLnZlcmNlbC5hcHAvY2FyZC5odG1sI2Q9JHtjb2RlfWApLCB3aXNoKTsKYXNzZXJ0LmRlZXBFcXVhbCh3aXNoRnJvbUlucHV0KGNvZGUpLCB3aXNoKTsKYXNzZXJ0LmVxdWFsKHdpc2hGcm9tSW5wdXQoJ+maj+S+v+S4gOauteaWh+WtlycpLCBudWxsKTsKCi8vIOWIhuS6q+mTvuaOpQpjb25zdCBsaW5rID0gd2lzaExpbmsod2lzaCwgJ2h0dHBzOi8vZXhhbXBsZS5jb20vaW5kZXguaHRtbCcpOwphc3NlcnQuZXF1YWwobGluaywgYGh0dHBzOi8vZXhhbXBsZS5jb20vY2FyZC5odG1sI2Q9JHtjb2RlfWApOwphc3NlcnQuZGVlcEVxdWFsKHBhcnNlV2lzaEhhc2gobmV3IFVSTChsaW5rKS5oYXNoKSwgd2lzaCwgJ+mTvuaOpeW+gOi/lOS4gOiHtCcpOwoKLy8g5bCB5a2YIOKGkiDliLDmnJ/mj63mmZMKY29uc3Qgc2VhbGVkID0gbm9ybWFsaXplV2lzaCh7IHRvOiAn54i4JywgdGV4dDogJ+aWsOaYpeWkp+WQiScsIG9wZW5BdDogRGF0ZS5ub3coKSArIDMgKiA4NjQwMDAwMCB9KTsKYXNzZXJ0LmVxdWFsKHJldmVhbFN0YXRlKHNlYWxlZCksICdzZWFsZWQnKTsKYXNzZXJ0LmVxdWFsKHJldmVhbFN0YXRlKHNlYWxlZCwgc2VhbGVkLm9wZW5BdCArIDEpLCAncmVhZHknKTsKYXNzZXJ0LmVxdWFsKHJldmVhbFN0YXRlKHsgLi4uc2VhbGVkLCBvcGVuQXQ6IDAgfSksICdpbW1lZGlhdGUnKTsKYXNzZXJ0Lm1hdGNoKHVudGlsVGV4dChzZWFsZWQub3BlbkF0LCBzZWFsZWQub3BlbkF0IC0gKDIgKiA4NjQwMDAwMCArIDMgKiAzNjAwMDAwKSksIC9eMiDlpKkgMyDlsI/ml7YkLyk7CmFzc2VydC5lcXVhbCh1bnRpbFRleHQoc2VhbGVkLm9wZW5BdCwgc2VhbGVkLm9wZW5BdCArIDUwMDApLCAnMSDliIbpkp8nKTsKCi8vIOaYpeiKguaXpeacn++8mumZpOWkleW9k+WkqSDihpIgMCDlpKnvvJvliJ3kuIAg4oaSIOW3sui/m+WFpeaYpeiKgu+8m+W5tOacqyDihpIg5YCS5pWw5LiL5LiA5bm0CmFzc2VydC5lcXVhbChzcHJpbmdTdGF0dXMobmV3IERhdGUoMjAyNywgMSwgNSwgMTIpKS5kYXlzLCAwLCAnMjAyNyDpmaTlpJXlupTkuLogMCDlpKknKTsKYXNzZXJ0LmVxdWFsKHNwcmluZ1N0YXR1cyhuZXcgRGF0ZSgyMDI3LCAxLCA1LCAxMikpLmluU3ByaW5nLCB0cnVlLCAn6Zmk5aSV5b2T5aSp5bey5Zyo5pil6IqC5pyf6Ze0Jyk7CmFzc2VydC5lcXVhbChzcHJpbmdTdGF0dXMobmV3IERhdGUoMjAyNywgMSwgNiwgMTIpKS5pblNwcmluZywgdHJ1ZSwgJ+WIneS4gOW6lOWkhOS6juaYpeiKguacn+mXtCcpOwphc3NlcnQuZXF1YWwoc3ByaW5nU3RhdHVzKG5ldyBEYXRlKDIwMjYsIDExLCAxKSkuZGF5cyA+IDAsIHRydWUsICflubTmnKvlupTlgJLmlbDkuIvkuIDlubQnKTsKYXNzZXJ0LmVxdWFsKG5leHRTcHJpbmdEYXRlKG5ldyBEYXRlKDIwMjcsIDAsIDEpKS5nZXRGdWxsWWVhcigpLCAyMDI3KTsKCi8vIDE1MDAg5a2X6ZW/5paH77ya5Lit5paH44CB5o2i6KGM44CBZW1vamkg5b6A6L+U5LiA6Ie0CmNvbnN0IGxvbmdUZXh0ID0gJ+WygeWygeW5s+WuiSDwn6en8J+OiScucmVwZWF0KDMwMCk7CmNvbnN0IGxvbmdXaXNoID0gbm9ybWFsaXplV2lzaCh7IHRvOiAn5aaI5aaIJywgdGV4dDogbG9uZ1RleHQsIGZyb206ICflsI/lkagnLCB0aGVtZTogJ3l1YW4nIH0pOwphc3NlcnQuZXF1YWwoWy4uLmxvbmdXaXNoLnRleHRdLmxlbmd0aCwgMTUwMCwgJ+mVv+aWh+W6lOaYryAxNTAwIOS4quWtl+espicpOwphc3NlcnQuZGVlcEVxdWFsKGRlY29kZVdpc2goZW5jb2RlV2lzaChsb25nV2lzaCkpLCBsb25nV2lzaCwgJzE1MDAg5a2X6ZW/5paH5b6A6L+U5LiA6Ie0Jyk7CmFzc2VydC5vayhkZWNvZGVXaXNoKGVuY29kZVdpc2gobG9uZ1dpc2gpKS50ZXh0LmluY2x1ZGVzKCfwn6en8J+OiScpLCAnZW1vamkg5pyq6KKr5oiq5Z2PJyk7CgovLyDotoXplb/vvJrmiKrmlq3liLAgMTUwMO+8jOS4lOS4jeWKiOW8gCBlbW9qae+8iOS7o+eQhuWvue+8iQpjb25zdCBvdmVyID0gbm9ybWFsaXplV2lzaCh7IHRvOiAnYScsIHRleHQ6ICfmmKUnLnJlcGVhdCgxNTAwKSArICfwn6en5bC+5be0JyB9KTsKYXNzZXJ0LmVxdWFsKFsuLi5vdmVyLnRleHRdLmxlbmd0aCwgMTUwMCwgJ+i2hemVv+aIquaWreS4uiAxNTAwIOWtlycpOwphc3NlcnQuZXF1YWwob3Zlci50ZXh0LmVuZHNXaXRoKCfwn6enJyksIGZhbHNlLCAn5LiN5Lya55WZ5LiL5Y2K5LiqIGVtb2ppJyk7CmFzc2VydC5lcXVhbChvdmVyLnRleHQuYXQoLTEpLCAn5pilJyk7Cgphc3NlcnQuZXF1YWwodGhlbWVPZignY2FpJykuZW1vamkgKyB0aGVtZU9mKCdjYWknKS5uYW1lLCAn8J+qmeWPkei0oicsICfkuLvpopjlvr3nq6AgPSBlbW9qaSArIOWQjeensCcpOwphc3NlcnQuZXF1YWwodGhlbWVPZignaGFjaycpLm5hbWUsICfnpo/msJQnLCAn5pyq55+l5Li76aKY5Zue6YCA56aP5rCUJyk7CgovLyDoh6rlrprkuYnkuLvpopjvvJrljZXovpPlhaXmoYbjgIxlbW9qaSArIOepuuagvCArIOS4u+mimOaWh+Wtl+OAje+8jOaWh+WtlyAx4oCTOCDlrZfvvIxlbW9qaSDkuI3orqHlhaUKYXNzZXJ0LmRlZXBFcXVhbChub3JtYWxpemVUaGVtZSgn8J+OgiDnlJ/ml6UnKSwgeyBlbW9qaTogJ/CfjoInLCBuYW1lOiAn55Sf5pelJyB9KTsKYXNzZXJ0LmRlZXBFcXVhbChub3JtYWxpemVUaGVtZSgn8J+MlSDlm6LlnIblpJwnKSwgeyBlbW9qaTogJ/CfjJUnLCBuYW1lOiAn5Zui5ZyG5aScJyB9KTsKYXNzZXJ0LmRlZXBFcXVhbChub3JtYWxpemVUaGVtZSgnIPCfkY3wn4+9ICAg6ZW/5ZG9IOeZvuWygSAnKSwgeyBlbW9qaTogJ/CfkY3wn4+9JywgbmFtZTogJ+mVv+WRveeZvuWygScgfSwgJ+iCpOiJsue7hOWQiOOAgeWkmuepuuagvCcpOwphc3NlcnQuZGVlcEVxdWFsKG5vcm1hbGl6ZVRoZW1lKCfwn5Go4oCN8J+RqeKAjfCfkacg5a62JyksIHsgZW1vamk6ICfwn5Go4oCN8J+RqeKAjfCfkacnLCBuYW1lOiAn5a62JyB9LCAnWldKIOWutuW6rSBlbW9qaSDkuI3ooqvmi4YnKTsKYXNzZXJ0LmRlZXBFcXVhbChub3JtYWxpemVUaGVtZSgn8J+HqPCfh7PkuK3lm70nKSwgeyBlbW9qaTogJ/Cfh6jwn4ezJywgbmFtZTogJ+S4reWbvScgfSwgJ+aXoOepuuagvOS5n+iupO+8jOaXl+W4nOaYr+WNleS4quWtl+e0oCcpOwphc3NlcnQub2sobm9ybWFsaXplVGhlbWUoJ/CfjoIg5LiA5LqM5LiJ5Zub5LqU5YWt5LiD5YWrJyksICfkuLvpopjmloflrZcgOCDlrZfmnInmlYgnKTsKYXNzZXJ0LmVxdWFsKG5vcm1hbGl6ZVRoZW1lKCfwn46CIOS4gOS6jOS4ieWbm+S6lOWFreS4g+WFq+S5nScpLCBudWxsLCAn5Li76aKY5paH5a2X6LaF6L+HIDgg5a2X5peg5pWIJyk7CmFzc2VydC5lcXVhbChub3JtYWxpemVUaGVtZSgn8J+OgvCfjokg55Sf5pelJyksIG51bGwsICdlbW9qaSDlj6rog73kuIDkuKonKTsKYXNzZXJ0LmVxdWFsKG5vcm1hbGl6ZVRoZW1lKCfnlJ/ml6UnKSwgbnVsbCwgJ+W8gOWktOW/hemhu+aYryBlbW9qaScpOwphc3NlcnQuZXF1YWwobm9ybWFsaXplVGhlbWUoJ/CfjoInKSwgbnVsbCwgJ+S4u+mimOaWh+Wtl+W/heWhqycpOwphc3NlcnQuZXF1YWwobm9ybWFsaXplVGhlbWUoJycpLCBudWxsLCAn56m65YC85peg5pWIJyk7CmFzc2VydC5tYXRjaCh0aGVtZUVycm9yKCfwn46CIOS4gOS6jOS4ieWbm+S6lOWFreS4g+WFq+S5nScpLCAv5pyA5aSaIDgg5Liq5a2XLywgJ+i2hemVv+e7meWHuuWPi+WlvemUmeivrycpOwphc3NlcnQuZXF1YWwodGhlbWVFcnJvcign8J+OgiDnlJ/ml6UnKSwgJycsICflkIjms5XlgLzml6DplJnor68nKTsKYXNzZXJ0Lm1hdGNoKHRoZW1lRXJyb3IoJ+eUn+aXpScpLCAv5bu66K6u5byA5aS05YWI5pS+5LiA5LiqIGVtb2ppLywgJ+e8uiBlbW9qaSDnmoTmj5DnpLrmmK/lu7rorq7or63msJQnKTsKCi8vIGVtb2ppIOS4jeW8uuWItu+8muayoSBlbW9qaSDnrKzkuIDmrKHlj6rmj5DphpLvvIznrKzkuozmrKHnu6fnu63vvJvnnJ/mraPpnZ7ms5XnmoTovpPlhaXku43nhLbmi6bmiKoKYXNzZXJ0LmVxdWFsKHRoZW1lR2F0ZSgn55Sf5pelJyksICd3YXJuJywgJ+aXoCBlbW9qaSDnrKzkuIDmrKHmj5DphpInKTsKYXNzZXJ0LmVxdWFsKHRoZW1lR2F0ZSgn55Sf5pelJywgdHJ1ZSksICdyZXRyeScsICflt7Lmj5DphpLov4fvvIznrKzkuozmrKHnu6fnu60nKTsKYXNzZXJ0LmVxdWFsKHRoZW1lR2F0ZSgn8J+OgiDnlJ/ml6UnKSwgJ29rJywgJ+WQiOazleS4u+mimOebtOaOpemAmui/hycpOwphc3NlcnQuZXF1YWwodGhlbWVHYXRlKCcnKSwgJ29rJywgJ+epuuWAvOi1sOmihOiuvuS4u+mimCcpOwphc3NlcnQuZXF1YWwodGhlbWVHYXRlKCfwn46CIOS4gOS6jOS4ieWbm+S6lOWFreS4g+WFq+S5nScpLCAnaW52YWxpZCcsICfotoXplb/ku43mi6bmiKonKTsKYXNzZXJ0LmVxdWFsKHRoZW1lR2F0ZSgn8J+OgicpLCAnaW52YWxpZCcsICflj6rmnIkgZW1vamkg5LuN5oum5oiqJyk7CmFzc2VydC5lcXVhbCh0aGVtZUdhdGUoJ+eUn+aXpScsIHRydWUpLCAncmV0cnknKTsKYXNzZXJ0LmVxdWFsKHNwbGl0VGhlbWVOYW1lKCfnlJ/ml6UnKSwgJ+eUn+aXpScpOwphc3NlcnQuZXF1YWwoc3BsaXRUaGVtZU5hbWUoJ/CfjoIg55Sf5pelJyksIG51bGwsICflt7LmnIkgZW1vamkg5LiN6LWw5o+Q6YaSJyk7Cgpjb25zdCBjdXN0b21XaXNoID0gbm9ybWFsaXplV2lzaCh7IHRvOiAn5aaI5aaIJywgdGV4dDogJ+eUn+aXpeW/q+S5kCcsIHRoZW1lOiAnY3VzdG9tJywgdGhlbWVFbW9qaTogJ/CfjoInLCB0aGVtZU5hbWU6ICfnlJ/ml6UnIH0pOwphc3NlcnQuZXF1YWwoY3VzdG9tV2lzaC50aGVtZSwgJ2N1c3RvbScpOwphc3NlcnQuZXF1YWwodGhlbWVPZldpc2goY3VzdG9tV2lzaCkuZW1vamkgKyB0aGVtZU9mV2lzaChjdXN0b21XaXNoKS5uYW1lLCAn8J+OgueUn+aXpScsICfoh6rlrprkuYnlvr3nq6AnKTsKYXNzZXJ0LmVxdWFsKHRoZW1lS2V5KGN1c3RvbVdpc2gpLCAnY3VzdG9tJyk7CmFzc2VydC5kZWVwRXF1YWwoZGVjb2RlV2lzaChlbmNvZGVXaXNoKGN1c3RvbVdpc2gpKSwgY3VzdG9tV2lzaCwgJ+iHquWumuS5ieS4u+mimOmaj+mTvuaOpeW+gOi/lCcpOwoKLy8g5pen6ZO+5o6l5YW85a6577ya5Y+q5pyJ6aKE6K6+IGtleSDnmoTpk77mjqXku43mjInnmb3lkI3ljZXop6PmnpAKY29uc3QgbGVnYWN5ID0gbm9ybWFsaXplV2lzaCh7IHRvOiAn54i4JywgdGV4dDogJ+aWsOW5tOWlvScsIHRoZW1lOiAncGluZycgfSk7CmFzc2VydC5lcXVhbChsZWdhY3kudGhlbWUsICdwaW5nJyk7CmFzc2VydC5lcXVhbChsZWdhY3kudGhlbWVFbW9qaSwgdW5kZWZpbmVkKTsKYXNzZXJ0LmRlZXBFcXVhbCh0aGVtZU9mV2lzaChsZWdhY3kpLm5hbWUsICflubPlroknKTsKYXNzZXJ0LmVxdWFsKG5vcm1hbGl6ZVdpc2goeyB0bzogJ2EnLCB0ZXh0OiAnYicsIHRoZW1lOiAnY3VzdG9tJywgdGhlbWVFbW9qaTogJ/CfjoInIH0pLnRoZW1lLCAnZnUnLCAn6Ieq5a6a5LmJ5Li76aKY57y65ZCN56ew5Zue6YCA56aP5rCUJyk7CgovLyDml6fniYjoh6rlrprkuYnpk77mjqXvvJp0aGVtZUVtb2ppL3RoZW1lTmFtZSDliIblvIDlrZjnmoTnoIHku43og73op6PnoIEKY29uc3QgbGVnYWN5Q3VzdG9tID0gZW5jb2RlV2lzaCh7IHRvOiAn5aaIJywgdGV4dDogJ+eUn+aXpeW/q+S5kCcsIHRoZW1lOiAnY3VzdG9tJywgdGhlbWVFbW9qaTogJ/CfjoInLCB0aGVtZU5hbWU6ICfnlJ/ml6UnIH0pOwpjb25zdCBsZWdhY3lEZWNvZGVkID0gZGVjb2RlV2lzaChsZWdhY3lDdXN0b20pOwphc3NlcnQuZXF1YWwobGVnYWN5RGVjb2RlZC50aGVtZSwgJ2N1c3RvbScpOwphc3NlcnQuZXF1YWwodGhlbWVPZldpc2gobGVnYWN5RGVjb2RlZCkuZW1vamkgKyB0aGVtZU9mV2lzaChsZWdhY3lEZWNvZGVkKS5uYW1lLCAn8J+OgueUn+aXpScsICfml6foh6rlrprkuYnpk77mjqXku43lhbzlrrknKTsKCi8vIOagh+mimOWtl+autea4heeQhu+8muWPquWOu+WDjyBIVE1MIOagh+etvueahCA8Li4uPu+8jOato+W4uOavlOi+gy9lbW9qaSDmlofmnKzkuI3liqjvvJvmraPmlofkv53nlZnljp/mlocKYXNzZXJ0LmVxdWFsKHN0cmlwVW5zYWZlTWFya3VwKCfmnIvlj4sgPGI+eDwvYj4nKSwgJ+aci+WPiyB4Jyk7CmFzc2VydC5lcXVhbChzdHJpcFVuc2FmZU1hcmt1cCgnPGltZyBzcmM9eCBvbmVycm9yPWFsZXJ0KDEpPuWdj+S6uicpLCAn5Z2P5Lq6Jyk7CmFzc2VydC5lcXVhbChzdHJpcFVuc2FmZU1hcmt1cCgnMiA8IDMg5LiUIGEgPiBiJyksICcyIDwgMyDkuJQgYSA+IGInLCAn5q+U6L6D56ym5LiN5piv5qCH562+Jyk7CmFzc2VydC5lcXVhbChzdHJpcFVuc2FmZU1hcmt1cCgnPDMg54ix5L2gJyksICc8MyDniLHkvaAnLCAn5b+D5b2i5LiN6KKr6K+v5LykJyk7CmFzc2VydC5lcXVhbChoYXNVbnNhZmVNYXJrdXAoJ+WmiOWmiDxiPicpLCB0cnVlKTsKYXNzZXJ0LmVxdWFsKGhhc1Vuc2FmZU1hcmt1cCgn5aaI5aaIJyksIGZhbHNlKTsKY29uc3QgdGFnZ2VkID0gbm9ybWFsaXplV2lzaCh7IHRvOiAnPGI+5pyL5Y+LPC9iPiDwn5iAJywgZnJvbTogJzxiPuWdj+S6ujwvYj4nLCB0ZXh0OiAn56Wd56aPIDxiPuato+aWhzwvYj4g5L+d55WZIDIgPCAzJywgdGhlbWU6ICdmdScgfSk7CmFzc2VydC5lcXVhbCh0YWdnZWQudG8sICfmnIvlj4sg8J+YgCcpOwphc3NlcnQuZXF1YWwodGFnZ2VkLmZyb20sICflnY/kuronKTsKYXNzZXJ0LmVxdWFsKHRhZ2dlZC50ZXh0LCAn56Wd56aPIDxiPuato+aWhzwvYj4g5L+d55WZIDIgPCAzJywgJ+ato+aWh+S4jeaUueWGmeivreS5iScpOwphc3NlcnQuZGVlcEVxdWFsKGRlY29kZVdpc2goZW5jb2RlV2lzaCh0YWdnZWQpKSwgdGFnZ2VkLCAn5riF55CG5ZCO55qE5qCH6aKY6ZqP6ZO+5o6l5b6A6L+UJyk7CmFzc2VydC5tYXRjaCh0aGVtZUVycm9yKCfwn46CIDxiPueUn+aXpTwvYj4nKSwgL+agh+etvuespuWPty8sICfkuLvpopjph4znmoTmoIfnrb7nu5nlh7rlj4vlpb3mj5DnpLonKTsKCi8vIC0tLS0tLS0tLS0g5YWx5Lqr5oi/6Ze057qv6YC76L6RIC0tLS0tLS0tLS0KewogIGNvbnN0IHsKICAgIGNoZWNrUm9vbVBheWxvYWQsIGNsZWFuQm9keSwgY2xlYW5OaWNrbmFtZSwgY2xlYW5Ub2tlbiwgY29kZVNoYXBlT2ssIGRheUVtb2ppLCBkYXlMYWJlbCwgZGF5U2hvcnRMYWJlbCwgZGVmYXVsdERheXMsIGVycm9yVGV4dCwgaGFzUHJvZmFuaXR5LCByb29tS2V5RnJvbUlucHV0LAogICAgbm9ybWFsaXplQ29kZSwgbm9ybWFsaXplUmVjb3ZlcnksIHBhcnNlUm9vbUhhc2gsIHJhbmRvbUtleSwgcmFuZG9tVVVJRCwgcmVjb3ZlcnlGcm9tSW5wdXQsIHJvb21Db25maWcsIHJvb21MaW5rLCBycGNFcnJvckNvZGUsIHNob3VsZEF1dG9zYXZlLCBzbGlkZURvbmUsIHNsaWRlUmF0aW8sIHN5bmNEcmFmdHMsIHRvZGF5SVNPLAogIH0gPSBhd2FpdCBpbXBvcnQoJy4uL2pzL3Jvb20tY29tbW9uLmpzJyk7CgogIC8vIOWIoOmZpOWHreivgeS4juaBouWkjeeggeW9kuS4gOWMlu+8iOS4juaVsOaNruW6kyByb29tLnJlY292ZXJ5X25vcm0g5LiA6Ie077yJCiAgYXNzZXJ0LmVxdWFsKGNsZWFuVG9rZW4oJyAgQTFCMicgKyAnQycucmVwZWF0KDI4KSArICcgJyksICdhMWIyJyArICdjJy5yZXBlYXQoMjgpLCAndG9rZW4g5Y6756m655m96L2s5bCP5YaZJyk7CiAgYXNzZXJ0LmVxdWFsKGNsZWFuVG9rZW4oJ3h5eicpLCAnJywgJ3Rva2VuIOW9oueKtuS4jeWvuScpOwogIGFzc2VydC5lcXVhbChub3JtYWxpemVSZWNvdmVyeSgnICBTbm93eV9CZWxsLS00MiAnKSwgJ3Nub3d5LWJlbGwtNDInLCAn5oGi5aSN56CB5b2S5LiA5YyWJyk7CiAgYXNzZXJ0LmVxdWFsKGVycm9yVGV4dCgnZGVsZXRlX2RlbmllZCcpLCAn6L+Z5p2h57qi5YyF5LiN6IO96L+Z5qC35pON5L2c44CCJyk7CiAgYXNzZXJ0LmVxdWFsKHJwY0Vycm9yQ29kZSh7IG1lc3NhZ2U6ICdpbnZhbGlkX3Rva2VuJyB9KSwgJ2ludmFsaWRfdG9rZW4nKTsKCiAgY29uc3Qga2V5ID0gJ2EnLnJlcGVhdCgzMik7CiAgYXNzZXJ0LmRlZXBFcXVhbChwYXJzZVJvb21IYXNoKGAjcj0ke2tleX0mbz0xJnQ9JUU2JTg4JTkxJUU1JUFFJUI2YCksIHsgcm9vbUtleToga2V5LCBvd25lcjogdHJ1ZSwgdGl0bGU6ICfmiJHlrrYnIH0pOwogIGFzc2VydC5kZWVwRXF1YWwocGFyc2VSb29tSGFzaChgI3I9JHtrZXkudG9VcHBlckNhc2UoKX1gKSwgeyByb29tS2V5OiBrZXksIG93bmVyOiBmYWxzZSwgdGl0bGU6ICcnIH0sICflpKflhpkga2V5IOW9kuS4gCcpOwogIGFzc2VydC5lcXVhbChwYXJzZVJvb21IYXNoKCcjcj1zaG9ydCcpLCBudWxsLCAn55+tIGtleSDml6DmlYgnKTsKICBhc3NlcnQuZXF1YWwocGFyc2VSb29tSGFzaCgnI3I9JyArICdnJy5yZXBlYXQoMzIpKSwgbnVsbCwgJ+mdnuWNgeWFrei/m+WItuaXoOaViCcpOwogIGFzc2VydC5lcXVhbChwYXJzZVJvb21IYXNoKCcnKSwgbnVsbCk7CgogIGNvbnN0IGxpbmsgPSByb29tTGluayhrZXksICdodHRwczovL2V4YW1wbGUuY29tL2luZGV4Lmh0bWwnLCB7IHRpdGxlOiAn5oiR5a62Jywgb3duZXI6IHRydWUgfSk7CiAgYXNzZXJ0LmVxdWFsKGxpbmssIGBodHRwczovL2V4YW1wbGUuY29tL3Jvb20uaHRtbCNyPSR7a2V5fSZ0PSVFNiU4OCU5MSVFNSVBRSVCNiZvPTFgKTsKICBhc3NlcnQuZXF1YWwocGFyc2VSb29tSGFzaChuZXcgVVJMKGxpbmspLmhhc2gpLnJvb21LZXksIGtleSwgJ+mTvuaOpeW+gOi/lCcpOwogIGFzc2VydC5lcXVhbChyb29tTGluayhrZXksICdodHRwczovL2V4YW1wbGUuY29tLycpLmluY2x1ZGVzKCcjcj0nICsga2V5KSwgdHJ1ZSk7CgogIC8vIOmaj+acuiBrZXnvvJozMiDlrZfoioIg4oaSIDY0IOS9jeWNgeWFrei/m+WItu+8jOS4pOasoeS4jeWQjAogIGNvbnN0IGsxID0gcmFuZG9tS2V5KCk7CiAgYXNzZXJ0Lm1hdGNoKGsxLCAvXlswLTlhLWZdezY0fSQvLCAn5oi/6Ze0IGtleSDmmK8gMjU2LWJpdCcpOwogIGFzc2VydC5ub3RFcXVhbChrMSwgcmFuZG9tS2V5KCkpOwogIGFzc2VydC5tYXRjaChyYW5kb21VVUlEKCksIC9eWzAtOWEtZl17OH0tWzAtOWEtZl17NH0tNFswLTlhLWZdezN9LVs4OWFiXVswLTlhLWZdezN9LVswLTlhLWZdezEyfSQvKTsKCiAgLy8g6YWN572u5qCh6aqM77ya57y66YWN572uIC8g6Z2eIGh0dHBzIC8g5b2i54q25LiN5a+5IC8g5LiN5pivIGFub24KICBjb25zdCBqd3QgPSAocGF5bG9hZCkgPT4gYGV5SmhiR2NpT2lKSVV6STFOaUo5LiR7YnRvYShKU09OLnN0cmluZ2lmeShwYXlsb2FkKSkucmVwbGFjZSgvXCsvZywgJy0nKS5yZXBsYWNlKC9cLy9nLCAnXycpLnJlcGxhY2UoLz0rJC8sICcnKX0uc2lnYDsKICBhc3NlcnQuZXF1YWwocm9vbUNvbmZpZygnJykuZXJyb3IsICdtaXNzaW5nJywgJ+acqumFjee9ruaXtuaYjuehruaKpemUme+8jOS4jeWBh+ijheWPr+eUqCcpOwogIGFzc2VydC5lcXVhbChyb29tQ29uZmlnKCc/c3VwYWJhc2U9aHR0cDovL3gudGVzdCZhbm9uPScgKyBqd3QoeyByb2xlOiAnYW5vbicgfSkpLmVycm9yLCAnYmFkX3VybCcpOwogIGFzc2VydC5lcXVhbChyb29tQ29uZmlnKCc/c3VwYWJhc2U9aHR0cDovL2xvY2FsaG9zdDo1NDMyMSZhbm9uPScgKyBqd3QoeyByb2xlOiAnYW5vbicgfSkpLmVycm9yLCAnJywgJ+acrOWcsOW8gOWPkeWFgeiuuCBodHRwOi8vbG9jYWxob3N0Jyk7CiAgYXNzZXJ0LmVxdWFsKHJvb21Db25maWcoJz9zdXBhYmFzZT1odHRwczovL3guc3VwYWJhc2UuY28mYW5vbj1ub3BlJykuZXJyb3IsICdiYWRfa2V5Jyk7CiAgYXNzZXJ0LmVxdWFsKHJvb21Db25maWcoJz9zdXBhYmFzZT1odHRwczovL3guc3VwYWJhc2UuY28mYW5vbj0nICsgand0KHsgcm9sZTogJ3NlcnZpY2Vfcm9sZScgfSkpLmVycm9yLCAnbm90X2Fub24nLCAn5ouS57udIHNlcnZpY2Vfcm9sZScpOwogIGFzc2VydC5lcXVhbChyb29tQ29uZmlnKCc/c3VwYWJhc2U9aHR0cHM6Ly94LnN1cGFiYXNlLmNvJmFub249c2JfcHVibGlzaGFibGVfQWJDMTIzXy14eXonKS5lcnJvciwgJycsICfmjqXlj5fmlrDniYggcHVibGlzaGFibGUga2V5Jyk7CiAgYXNzZXJ0LmVxdWFsKHJvb21Db25maWcoJz9zdXBhYmFzZT1odHRwczovL3guc3VwYWJhc2UuY28mYW5vbj1zYl9zZWNyZXRfQWJDMTIzXy14eXonKS5lcnJvciwgJ2JhZF9rZXknLCAn5ouS57udIHNlY3JldCBrZXknKTsKICBhc3NlcnQuZXF1YWwocm9vbUNvbmZpZygnP3N1cGFiYXNlPWh0dHBzOi8veC5zdXBhYmFzZS5jby8mYW5vbj0nICsgand0KHsgcm9sZTogJ2Fub24nIH0pKS5lcnJvciwgJycpOwogIGFzc2VydC5lcXVhbChyb29tQ29uZmlnKCc/c3VwYWJhc2U9aHR0cHM6Ly94LnN1cGFiYXNlLmNvJmFub249JyArIGp3dCh7IHJvbGU6ICdhbm9uJyB9KSkudXJsLCAnaHR0cHM6Ly94LnN1cGFiYXNlLmNvJywgJ+WOu+aOiee7k+WwvuaWnOadoCcpOwoKICAvLyDmmLXnp7AgLyDmraPmlofmuIXmtJfkuI7plb/luqYKICBhc3NlcnQuZXF1YWwoY2xlYW5OaWNrbmFtZSgnICDlsI/lkaggICcpLCAn5bCP5ZGoJyk7CiAgYXNzZXJ0LmVxdWFsKGNsZWFuTmlja25hbWUoJ2FcdTAwMDBiJyksICdhYicsICfljrvmjonmjqfliLblrZfnrKYnKTsKICBhc3NlcnQuZXF1YWwoWy4uLmNsZWFuTmlja25hbWUoJ+WQjScucmVwZWF0KDMwKSldLmxlbmd0aCwgMjAsICfmmLXnp7DmiKrmlq3liLAgMjAg5a2XJyk7CiAgYXNzZXJ0LmVxdWFsKGNsZWFuQm9keSgnICDkvaDlpb1cbuS4lueVjCAgJyksICfkvaDlpb1cbuS4lueVjCcsICfkv53nlZnmjaLooYwnKTsKICBhc3NlcnQuZXF1YWwoWy4uLmNsZWFuQm9keSgn5pilJy5yZXBlYXQoMTYwMCkpXS5sZW5ndGgsIDE1MDAsICfmraPmlofmiKrmlq3liLAgMTUwMCDlrZcnKTsKCiAgLy8gcGF5bG9hZCDlvaLnirbvvJrmnKrmj63mmZPmnaHnm67mlbTmnaHkuI3or6Xlh7rnjrDvvJt3aXNoZXMg5Y+q5pS+5bey5o+t5pmT55qECiAgY29uc3QgZ29vZCA9IHsKICAgIHRpdGxlOiAn5oiR5a62Jywgbm93OiAnMjAyNi0xMi0xOFQwMDowMDowMFonLCBvd25lcjogZmFsc2UsIG93bmVyX3B1YmxpYzogZmFsc2UsCiAgICBkYXlzOiBbJzIwMjctMDItMDUnLCAnMjAyNy0wMi0wNiddLAogICAgd2lzaGVzOiBbeyBpZDogMSwgZGF5OiAnMjAyNy0wMi0wNicsIG5pY2tuYW1lOiAn5bCP5ZGoJywgdGV4dDogJ+aWsOW5tOWlvScsIGF0OiAneCcsIG1pbmU6IGZhbHNlLCB3cml0ZXJfcHVibGljOiBmYWxzZSB9XSwKICAgIHNlYWxlZDogeyBjb3VudDogMSB9LAogIH07CiAgYXNzZXJ0LmRlZXBFcXVhbChjaGVja1Jvb21QYXlsb2FkKGdvb2QpLCBbXSwgJ+WQiOazlSBwYXlsb2FkJyk7CiAgYXNzZXJ0Lm1hdGNoKGNoZWNrUm9vbVBheWxvYWQoeyAuLi5nb29kLCB3aXNoZXM6IFt7IC4uLmdvb2Qud2lzaGVzWzBdLCB0ZXh0OiAnJyB9XSB9KS5qb2luKCksIC/npZ3npo/mraPmlofnvLrlpLEvKTsKICBhc3NlcnQubWF0Y2goY2hlY2tSb29tUGF5bG9hZCh7IC4uLmdvb2QsIHdpc2hlczogW3sgLi4uZ29vZC53aXNoZXNbMF0sIHdyaXRlcl9wdWJsaWM6IHVuZGVmaW5lZCB9XSB9KS5qb2luKCksIC/nvLrlsJEgd3JpdGVyX3B1YmxpYy8pOwogIGFzc2VydC5tYXRjaChjaGVja1Jvb21QYXlsb2FkKHsgLi4uZ29vZCwgc2VhbGVkOiB7IHRleHQ6ICfms4TpnLInIH0gfSkuam9pbigpLCAv5pyq5o+t5pmT5p2h55uu5rOE5ryP5LqG5q2j5paHLyk7CiAgYXNzZXJ0Lm1hdGNoKGNoZWNrUm9vbVBheWxvYWQoeyAuLi5nb29kLCBzZWFsZWQ6IHsgY291bnQ6ICd4JyB9IH0pLmpvaW4oKSwgL3NlYWxlZCDorqHmlbDnsbvlnovplJnor68vKTsKICBhc3NlcnQubWF0Y2goY2hlY2tSb29tUGF5bG9hZCh7IC4uLmdvb2QsIHdpc2hlczogbnVsbCB9KS5qb2luKCksIC93aXNoZXMg57G75Z6L6ZSZ6K+vLyk7CiAgYXNzZXJ0Lm1hdGNoKGNoZWNrUm9vbVBheWxvYWQobnVsbCkuam9pbigpLCAv5LiN5piv5a+56LGhLyk7CgogIC8vIOehruiupOegge+8muW9kuS4gOWMluS4juW9oueKtu+8iOWOu+aOiSAwL08vMS9JL0zvvIkKICBhc3NlcnQuZXF1YWwobm9ybWFsaXplQ29kZSgnIGFiLTIzIDQgJyksICdBQjIzNCcpOwogIGFzc2VydC5lcXVhbChjb2RlU2hhcGVPaygnQUIyMzQ1JyksIHRydWUpOwogIGFzc2VydC5lcXVhbChjb2RlU2hhcGVPaygnYWIyMzQ1JyksIHRydWUsICflsI/lhpnkuZ/orqQnKTsKICBhc3NlcnQuZXF1YWwoY29kZVNoYXBlT2soJ0FCMjM0JyksIGZhbHNlLCAn5b+F6aG7IDYg5L2NJyk7CiAgYXNzZXJ0LmVxdWFsKGNvZGVTaGFwZU9rKCdBQjBPMTUnKSwgZmFsc2UsICfkuI3lhYHorrggMC9PLzEvTCcpOwogIGFzc2VydC5lcXVhbChjb2RlU2hhcGVPaygnJyksIGZhbHNlKTsKCiAgLy8g5Zue5omn5ZCM5q2l5pys5py66I2J56i/77ya5Y+q5pS554q25oCB77yM5LiN56Kw5q2j5paH77yb6KKr5ouS55qE56uL5Yi76YCa55+l5LiA5qyhCiAgY29uc3QgZHJhZnRzID0gWwogICAgeyBpZDogMSwgc3RhdHVzOiAncGVuZGluZycsIGJvZHk6ICfojYnnqL/kuIAnLCBkYXk6ICcyMDI3LTAyLTA1JyB9LAogICAgeyBpZDogMiwgc3RhdHVzOiAncGVuZGluZycsIGJvZHk6ICfojYnnqL/kuownLCBkYXk6ICcyMDI3LTAyLTA2JyB9LAogICAgeyBpZDogMywgc3RhdHVzOiAncmVqZWN0ZWQnLCBib2R5OiAn5bey5aSE55CGJywgZGF5OiAnMjAyNy0wMi0wNycgfSwKICBdOwogIGNvbnN0IHN5bmNlZCA9IHN5bmNEcmFmdHMoZHJhZnRzLCBbCiAgICB7IGlkOiAxLCBzdGF0dXM6ICdhcHByb3ZlZCcgfSwgeyBpZDogMiwgc3RhdHVzOiAncmVqZWN0ZWQnIH0sIHsgaWQ6IDMsIHN0YXR1czogJ3JlamVjdGVkJyB9LAogIF0pOwogIGFzc2VydC5kZWVwRXF1YWwoc3luY2VkLmZyZXNoUmVqZWN0ZWQsIFsyXSwgJ+WPquacieWImuiiq+aLkueahOmAmuefpeS4gOasoScpOwogIGFzc2VydC5lcXVhbChzeW5jZWQuZHJhZnRzWzBdLnN0YXR1cywgJ2FwcHJvdmVkJyk7CiAgYXNzZXJ0LmVxdWFsKHN5bmNlZC5kcmFmdHNbMV0uc3RhdHVzLCAncmVqZWN0ZWQnKTsKICBhc3NlcnQuZXF1YWwoc3luY2VkLmRyYWZ0c1sxXS5ib2R5LCAn6I2J56i/5LqMJywgJ+WbnuaJp+WQjOatpeS4jeeisOato+aWhycpOwogIGFzc2VydC5kZWVwRXF1YWwoc3luY0RyYWZ0cyhkcmFmdHMsIFtdKS5kcmFmdHMsIGRyYWZ0cywgJ+ayoeacieWbnuaJp+aXtuWOn+agt+i/lOWbnicpOwoKICAvLyDlm57miaflvaLnirbvvJrnu53kuI3luKbmraPmlocKICBjb25zdCB3aXRoUmVjZWlwdHMgPSB7IC4uLmdvb2QsIHdyaXRlX3BvbGljeTogJ2FwcHJvdmFsJywgcGVuZGluZzogMCwgcmVjZWlwdHM6IFt7IGlkOiAxLCBkYXk6ICcyMDI3LTAyLTA1Jywgc3RhdHVzOiAncGVuZGluZycsIGF0OiAneCcgfV0gfTsKICBhc3NlcnQuZGVlcEVxdWFsKGNoZWNrUm9vbVBheWxvYWQod2l0aFJlY2VpcHRzKSwgW10sICflkIjms5Xlm57miacnKTsKICBhc3NlcnQubWF0Y2goY2hlY2tSb29tUGF5bG9hZCh7IC4uLndpdGhSZWNlaXB0cywgcmVjZWlwdHM6IFt7IGlkOiAxLCBzdGF0dXM6ICdwZW5kaW5nJywgdGV4dDogJ+azhOa8jycgfV0gfSkuam9pbigpLCAv5Zue5omn5rOE5ryP5LqG5q2j5paHLyk7CiAgYXNzZXJ0Lm1hdGNoKGNoZWNrUm9vbVBheWxvYWQoeyAuLi53aXRoUmVjZWlwdHMsIHJlY2VpcHRzOiBbeyBpZDogMSwgc3RhdHVzOiAnd2VpcmQnIH1dIH0pLmpvaW4oKSwgL+WbnuaJp+eKtuaAgemUmeivry8pOwogIGFzc2VydC5tYXRjaChjaGVja1Jvb21QYXlsb2FkKHsgLi4ud2l0aFJlY2VpcHRzLCB3cml0ZV9wb2xpY3k6ICdjbG9zZWQnIH0pLmpvaW4oKSwgL3dyaXRlX3BvbGljeSDnsbvlnovplJnor68vKTsKCiAgLy8g6ZSZ6K+v56CBCiAgYXNzZXJ0Lm1hdGNoKGVycm9yVGV4dCgncm9vbV9ub3RfZm91bmQnKSwgL+S4jeWtmOWcqOaIluW3sui/h+acny8pOwogIGFzc2VydC5tYXRjaChlcnJvclRleHQoJ3JhdGVfbGltaXRlZCcpLCAv5aSq6aKR57mBLyk7CiAgYXNzZXJ0LmVxdWFsKGVycm9yVGV4dCgnd2VpcmRfY29kZScpLCAn5Ye65LqG54K56Zeu6aKY77yM56iN5ZCO5YaN6K+V44CCJywgJ+acquefpemUmeivr+eggeS4jeaKiuWGhemDqOivjeaatOmcsue7meeUqOaItycpOwogIGFzc2VydC5lcXVhbChycGNFcnJvckNvZGUoeyBtZXNzYWdlOiAncmF0ZV9saW1pdGVkJyB9KSwgJ3JhdGVfbGltaXRlZCcpOwogIGFzc2VydC5lcXVhbChycGNFcnJvckNvZGUobmV3IEVycm9yKCdib29tJykpLnN0YXJ0c1dpdGgoJ2Jvb20nKSwgdHJ1ZSk7CgogIC8vIOiEj+ivneajgOa1i++8iOS4juaVsOaNruW6kyByb29tLnByb2Zhbml0eV9oaXQg5ZCM5LiA5aWX6KeE5YiZ77yb5ZCv5Y+R5byP77yM5Y+q5L+d6K+B6L+Z5Lqb5qC35L6L77yJCiAgZm9yIChjb25zdCBiYWQgb2YgWyflgrsg6YC8JywgJ+WCu+mAvCcsICd0bWQnLCAnVC5NLkQnLCAnZi51LmMuaycsICdmdWNrJywgJ3NoMXQnLCAncyBoIGkgdCcsICckaGl0J10pIHsKICAgIGFzc2VydC5lcXVhbChoYXNQcm9mYW5pdHkoYmFkKSwgdHJ1ZSwgYOW6lOWRveS4re+8miR7YmFkfWApOwogIH0KICBmb3IgKGNvbnN0IGZpbmUgb2YgWyfojYnojpMnLCAnaGVsbG8nLCAn5paw5bm05b+r5LmQJywgJ3NoaXJ0JywgJ2NsYXNzaWMnLCAnJ10pIHsKICAgIGFzc2VydC5lcXVhbChoYXNQcm9mYW5pdHkoZmluZSksIGZhbHNlLCBg5LiN5bqU6K+v5Lyk77yaJHtmaW5lfWApOwogIH0KICBhc3NlcnQubWF0Y2goZXJyb3JUZXh0KCdjb250ZW50X2Jsb2NrZWQnKSwgL+a8j+WIpOaIluivr+WIpC8pOwoKICAvLyDml6XmnJ/lsZXnpLrkuI7pu5jorqTml6XmnJ8KICBhc3NlcnQuZXF1YWwoZGF5TGFiZWwoJzIwMjctMDItMDUnKSwgJzLmnIg15pelIMK3IOmZpOWklScpOwogIGFzc2VydC5lcXVhbChkYXlTaG9ydExhYmVsKCcyMDI3LTAxLTI5JyksICfohYrmnIjkuozljYHkuIknKTsKICBhc3NlcnQuZXF1YWwoZGF5U2hvcnRMYWJlbCgnMjAyNy0wMi0wNicpLCAn5q2j5pyI5Yid5LiAJyk7CiAgYXNzZXJ0LmVxdWFsKGRheVNob3J0TGFiZWwoJzIwMjctMDItMDUnKSwgJ+mZpOWklScpOwogIGFzc2VydC5lcXVhbChkYXlTaG9ydExhYmVsKCcyMDI3LTAyLTE5JyksICflhYPlrrUnKTsKICBhc3NlcnQuZGVlcEVxdWFsKGRheVRva2VucygnMjAyNy0wMS0yOScpLm1hcCgodCkgPT4gdC50ZXh0KSwgWycx5pyIMjnml6UnLCAn6IWK5pyI5LqM5Y2B5LiJJ10sICflj6rmi4bkuKTku73vvJrlhazljobml6UgKyDlrozmlbTlhpzljobmoIfnrb4nKTsKICBhc3NlcnQuZGVlcEVxdWFsKGRheVRva2VucygnMjAyNy0wMi0wNicsIHsgY29tcGFjdDogdHJ1ZSB9KS5tYXAoKHQpID0+IHQudGV4dCksIFsn5q2j5pyI5Yid5LiAJ10pOwogIGFzc2VydC5kZWVwRXF1YWwoZGF5VG9rZW5zKCcyMDI3LTAyLTA1JykubWFwKCh0KSA9PiB0LnRleHQpLCBbJzLmnIg15pelJywgJ+mZpOWklSddKTsKICBhc3NlcnQuZGVlcEVxdWFsKGRheVRva2VucygnMjAyNy0wMi0xOScsIHsgY29tcGFjdDogdHJ1ZSB9KS5tYXAoKHQpID0+IHQudGV4dCksIFsn5YWD5a61J10pOwogIGFzc2VydC5lcXVhbChkYXlMYWJlbCgnMjAyNy0wMi0wNicpLCAnMuaciDbml6Ugwrcg5q2j5pyI5Yid5LiAJyk7CiAgYXNzZXJ0LmVxdWFsKGRheUxhYmVsKCcyMDI3LTAzLTAxJyksICcz5pyIMeaXpScpOwogIGFzc2VydC5lcXVhbChkYXlFbW9qaSgnMjAyNy0wMi0wNicpLCAn8J+PricpOwogIGNvbnN0IGRheXMgPSBkZWZhdWx0RGF5cyhEYXRlLnBhcnNlKCcyMDI2LTEyLTE4VDAwOjAwOjAwWicpKTsKICBhc3NlcnQuZXF1YWwoZGF5cy5sZW5ndGgsIDE2LCAn6buY6K6k5piv6IWK5pyI5LqM5Y2B5LiJ5Yiw5YWD5a615YWx5Y2B5YWt5aSpJyk7CiAgYXNzZXJ0LmVxdWFsKG5ldyBTZXQoZGF5cykuc2l6ZSwgMTYsICfpu5jorqTml6XmnJ/kuI3ph43lpI0nKTsKICBhc3NlcnQuZGVlcEVxdWFsKGRheXMsIHNwcmluZ0N5Y2xlRGF5cyhuZXcgRGF0ZSgnMjAyNi0xMi0xOFQwMDowMDowMFonKSksICfkuI7mtLvliqjlkajmnJ/kuIDoh7QnKTsKICBhc3NlcnQuZXF1YWwoU1BSSU5HX0RBWVMubGVuZ3RoLCAxNiwgJ+WNgeWFreS4quaXpeacn+agvCcpOwogIGFzc2VydC5lcXVhbChTUFJJTkdfREFZU1swXS5oaW50LCAn56Wt54G256WI56aPJyk7CiAgYXNzZXJ0LmVxdWFsKFNQUklOR19EQVlTWzZdLmhpbnQsICfokrjlubTpo5/vvIzlm6Llm6LlnIYnKTsKICBhc3NlcnQuZXF1YWwoU1BSSU5HX0RBWVNbN10uZGF5LCAn6Zmk5aSVJyk7CiAgYXNzZXJ0Lm9rKCFTUFJJTkdfREFZUy5zb21lKChpdGVtKSA9PiAv5p2AfOihgHzogokvLnRlc3QoaXRlbS5oaW50KSksICfmsJHkv5fku4vnu43kuI3lkKvooYDohaXmjqrovp4nKTsKICBhc3NlcnQuZXF1YWwoU1BSSU5HX0RBWVMuYXQoLTEpLmhpbnQsICfotY/nga/lm6LlnIYnKTsKICBhc3NlcnQuZXF1YWwocm9vbUtleUZyb21JbnB1dChgI3I9JHtrZXl9YCksIGtleSwgJ+ijuCBoYXNoIOS5n+iupCcpOwogIGFzc2VydC5lcXVhbChyb29tS2V5RnJvbUlucHV0KGtleSksIGtleSwgJ+ijuOe8luWPt+S5n+iupCcpOwogIGFzc2VydC5lcXVhbChyb29tS2V5RnJvbUlucHV0KGxpbmspLCBrZXksICflrozmlbTpk77mjqXkuZ/orqQnKTsKICBhc3NlcnQuZXF1YWwocm9vbUtleUZyb21JbnB1dCgn6ZqP5L6/5LiA5q615paH5a2XJyksIG51bGwpOwogIGFzc2VydC5tYXRjaCh0b2RheUlTTyhEYXRlLnBhcnNlKCcyMDI2LTEyLTE4VDAwOjAwOjAwWicpKSwgL14yMDI2LTEyLTE4JC8pOwoKICAvLyDmgaLlpI3noIHop6PmnpDvvJrpk77mjqUgKyDmgaLlpI3noIHjgIHlkITnp43liIbpmpTlhpnms5XjgIHlhajop5LmlbDlrZfvvJvnuq/pk77mjqUv6KO456CB5LiN6K+v5YikCiAgY29uc3QgcmsgPSAnYScucmVwZWF0KDMyKTsKICBjb25zdCBybGluayA9IGBodHRwczovL3gudGVzdC92YXVsdC5odG1sI3I9JHtya31gOwogIGFzc2VydC5lcXVhbChyZWNvdmVyeUZyb21JbnB1dChgJHtybGlua30gaGFyZHktbWFwbGUtMTkyYCksICdoYXJkeS1tYXBsZS0xOTInKTsKICBhc3NlcnQuZXF1YWwocmVjb3ZlcnlGcm9tSW5wdXQoJ0hhcmR5X01hcGxlXzE5MicpLCAnaGFyZHktbWFwbGUtMTkyJywgJ+Wkp+Wwj+WGmS/kuIvliJLnur/lvZLkuIAnKTsKICBhc3NlcnQuZXF1YWwocmVjb3ZlcnlGcm9tSW5wdXQoJ3Nub3d5IGJlbGwgNDInKSwgJ3Nub3d5LWJlbGwtNDInLCAn56m65qC85b2S5LiAJyk7CiAgYXNzZXJ0LmVxdWFsKHJlY292ZXJ5RnJvbUlucHV0KGAke3JsaW5rfSBoYXJkeS1tYXBsZS3vvJHvvJnvvJJgKSwgJ2hhcmR5LW1hcGxlLTE5MicsICflhajop5LmlbDlrZcnKTsKICBhc3NlcnQuZXF1YWwocmVjb3ZlcnlGcm9tSW5wdXQoJ3Nub3d5LWJlbGwtbW91bnRhaW4tNDInKSwgJ3Nub3d5LWJlbGwtbW91bnRhaW4tNDInLCAn5aSa6K+N55+t6K+tJyk7CiAgYXNzZXJ0LmVxdWFsKHJlY292ZXJ5RnJvbUlucHV0KHJsaW5rKSwgJycsICfnuq/pk77mjqXkuI3or6/liKQnKTsKICBhc3NlcnQuZXF1YWwocmVjb3ZlcnlGcm9tSW5wdXQocmspLCAnJywgJ+ijuCAzMiDkvY3nvJblj7fkuI3or6/liKQnKTsKICBhc3NlcnQuZXF1YWwocmVjb3ZlcnlGcm9tSW5wdXQoJycpLCAnJyk7CgogIC8vIOa7keWKqOehruiupO+8mua7keWIsOacgOWPs++8iOKJpTk4Je+8ieW5tuS/neaMgSAyMDAwbXMg5omN566X5a6M5oiQCiAgYXNzZXJ0LmVxdWFsKHNsaWRlUmF0aW8oMCwgMTAwKSwgMCk7CiAgYXNzZXJ0LmVxdWFsKHNsaWRlUmF0aW8oMTUwLCAxMDApLCAxLCAn6LaF5Ye65Y+z56uv5aS55YiwIDEnKTsKICBhc3NlcnQuZXF1YWwoc2xpZGVSYXRpbyg1MCwgMCksIDAsICfml6Dnqbrpl7Tml7bkuI3nrpflrozmiJAnKTsKICBhc3NlcnQuZXF1YWwoc2xpZGVEb25lKDEsIDE5OTkpLCBmYWxzZSwgJ+S4jei2syAyIOenkuS4jeinpuWPkScpOwogIGFzc2VydC5lcXVhbChzbGlkZURvbmUoMSwgMjAwMCksIHRydWUpOwogIGFzc2VydC5lcXVhbChzbGlkZURvbmUoMC41LCA1MDAwKSwgZmFsc2UsICfmsqHmu5HliLDlupXkuI3op6blj5EnKTsKCiAgLy8g6Ieq5Yqo57yT5a2Y6IqC5rWB77ya5q+PIDYwIOenkuacgOWkmuS4gOasoQogIGFzc2VydC5lcXVhbChzaG91bGRBdXRvc2F2ZSgwLCA1OV8wMDApLCBmYWxzZSk7CiAgYXNzZXJ0LmVxdWFsKHNob3VsZEF1dG9zYXZlKDAsIDYwXzAwMCksIHRydWUpOwogIGFzc2VydC5lcXVhbChzaG91bGRBdXRvc2F2ZSg2MF8wMDAsIDkwXzAwMCksIGZhbHNlKTsKICBhc3NlcnQuZXF1YWwoc2hvdWxkQXV0b3NhdmUoNjBfMDAwLCAxMjBfMDAwKSwgdHJ1ZSk7Cn0KCi8vIC0tLS0tLS0tLS0g5a+E6K+t6L6T5YWl6L6F5Yqp77yaVGFiIOe8qei/myAvIOWIl+ihqOihjOWbnui9piAtLS0tLS0tLS0tCnsKICAvLyBUYWLvvJrmlbTooYzliqDkuIDnuqfnvKnov5vvvIxTaGlmdCtUYWIg6YCA5ZueCiAgY29uc3QgdHdvID0gJ+esrOS4gOihjFxu56ys5LqM6KGMJzsKICBjb25zdCB0YWJiZWQgPSBpbmRlbnRFZGl0KHR3bywgMCwgdHdvLmxlbmd0aCk7CiAgYXNzZXJ0LmVxdWFsKHRhYmJlZC52YWx1ZSwgJyAg56ys5LiA6KGMXG4gIOesrOS6jOihjCcsICfpgInkuK3lpJrooYzml7bmr4/ooYzpg73nvKnov5snKTsKICBhc3NlcnQuZXF1YWwoaW5kZW50RWRpdCh0YWJiZWQudmFsdWUsIDAsIHRhYmJlZC52YWx1ZS5sZW5ndGgsIHsgb3V0ZGVudDogdHJ1ZSB9KS52YWx1ZSwgdHdvKTsKICBhc3NlcnQuZXF1YWwoaW5kZW50RWRpdCgn5Y2V6KGMJywgMiwgMikudmFsdWUsICcgIOWNleihjCcsICflhYnmoIfmiYDlnKjooYzkuZ/kvJrnvKnov5snKTsKICAvLyBUYWIg5ZCO55qE57yp6L+b5Zyo5riy5p+T5pe25oyJ5bGC57qn5bWM5aWXCiAgYXNzZXJ0Lm1hdGNoKG1hcmtkb3duVG9IdG1sKCctIOS4gFxuXHQtIOS6jCcpLnJlcGxhY2UoL1xuL2csICcnKSwgLzx1bD48bGk+5LiAPFwvbGk+PHVsPjxsaT7kuow8XC9saT48XC91bD48XC91bD4vKTsKCiAgLy8g5YiX6KGo6aG55pyJ5YaF5a6577ya5Zue6L2m57ut5YaZ5ZCM57G75Z6L5qCH6K6w77yM5pyJ5bqP5YiX6KGo57yW5Y+3ICsxCiAgYXNzZXJ0LmRlZXBFcXVhbChlbnRlckluTGlzdCgnLSDoi7nmnpwnLCA0KSwgeyB2YWx1ZTogJy0g6Iu55p6cXG4tICcsIGN1cnNvcjogNyB9KTsKICBhc3NlcnQuZGVlcEVxdWFsKGVudGVySW5MaXN0KCcxLiDnlLInLCA0KSwgeyB2YWx1ZTogJzEuIOeUslxuMi4gJywgY3Vyc29yOiA4IH0pOwogIGFzc2VydC5kZWVwRXF1YWwoZW50ZXJJbkxpc3QoJyAgLSDlrZDpobknLCA2KSwgeyB2YWx1ZTogJyAgLSDlrZDpoblcbiAgLSAnLCBjdXJzb3I6IDExIH0sICfkv53nlZnnvKnov5snKTsKICAvLyDnqbrliJfooajpobnlho3lm57ovabvvJrlj5bmtojmoIforrDvvIzpgIDlh7rliJfooagKICBhc3NlcnQuZGVlcEVxdWFsKGVudGVySW5MaXN0KCctIOiLueaenFxuLSAnLCA4KSwgeyB2YWx1ZTogJy0g6Iu55p6cXG4nLCBjdXJzb3I6IDUgfSk7CiAgLy8g5pmu6YCa6KGM5LiN5oum5oiqCiAgYXNzZXJ0LmVxdWFsKGVudGVySW5MaXN0KCfmma7pgJrmloflrZcnLCA0KSwgbnVsbCk7Cn0KCmNvbnNvbGUubG9nKCfinIUgc2VsZi1jaGVjayDlhajpg6jpgJrov4cnKTsK
+/**
+ * 春节寄语 · 纯逻辑自检
+ * 做什么：验证链接编码/解码往返、损坏输入、封存揭晓状态、春节日期计算、主题解析。
+ * 怎么用：node scripts/self-check.mjs（不依赖测试框架，失败即非零退出）。
+ */
+
+import assert from 'node:assert/strict';
+import { enterInList, indentEdit, markdownToHtml } from '../js/markdown.js';
+import {
+  decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
+  normalizeWish, parseWishHash, revealState, splitThemeName, springStatus, stripUnsafeMarkup, themeError, themeGate,
+  themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink, SPRING_DAYS, springCycleDays, dayTokens,
+} from '../js/common.js';
+
+// Markdown：嵌套列表、有序列表、引用、粗体、代码，且 HTML 被转义
+{
+  const html = markdownToHtml('# 标题\n\n- 一\n  - 二\n\n1. 甲\n2. 乙\n\n> —— 小周\n\n**加粗** 和 `代码`\n\n<script>alert(1)</script>');
+  assert.match(html, /<h3>标题<\/h3>/);
+  const flat = html.replace(/\n/g, '');
+  assert.match(flat, /<ul><li>一<\/li><ul><li>二<\/li><\/ul><\/ul>/);
+  assert.match(flat, /<ol><li>甲<\/li><li>乙<\/li><\/ol>/);
+  assert.match(html, /<blockquote>—— 小周<\/blockquote>/);
+  assert.match(html, /<strong>加粗<\/strong> 和 <code>代码<\/code>/);
+  assert.ok(!html.includes('<script>'));
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+}
+
+const wish = normalizeWish({
+  to: '妈妈',
+  text: '新年好！愿您身体康健，笑口常开 🧧',
+  from: '小周',
+  theme: 'yuan',
+  openAt: 0,
+});
+assert.ok(wish, '有效寄语应通过校验');
+assert.equal(wish.theme, 'yuan');
+
+// 校验与默认值
+assert.equal(normalizeWish({ to: '', text: 'x' }), null, '缺称呼应无效');
+assert.equal(normalizeWish({ to: 'a', text: '  ' }), null, '空寄语应无效');
+assert.equal(normalizeWish({ to: 'a', text: 'b', theme: 'hack' }).theme, 'fu', '非法主题回退');
+
+// 编码/解码往返（含中文与 emoji）
+const code = encodeWish(wish);
+assert.match(code, /^[A-Za-z0-9_-]+$/, '短码只含 URL 安全字符');
+assert.deepEqual(decodeWish(code), wish, '解码应与原寄语完全一致');
+
+// 损坏输入不抛错
+assert.equal(decodeWish('not-valid-base64!!'), null);
+assert.equal(decodeWish(''), null);
+assert.equal(decodeWish(undefined), null);
+assert.equal(parseWishHash('#d=abc'), null);
+
+// 从 hash / 完整链接 / 裸短码解析
+assert.deepEqual(parseWishHash('#d=' + code), wish);
+assert.deepEqual(wishFromInput(`https://spring-wishes.vercel.app/card.html#d=${code}`), wish);
+assert.deepEqual(wishFromInput(code), wish);
+assert.equal(wishFromInput('随便一段文字'), null);
+
+// 分享链接
+const link = wishLink(wish, 'https://example.com/index.html');
+assert.equal(link, `https://example.com/card.html#d=${code}`);
+assert.deepEqual(parseWishHash(new URL(link).hash), wish, '链接往返一致');
+
+// 封存 → 到期揭晓
+const sealed = normalizeWish({ to: '爸', text: '新春大吉', openAt: Date.now() + 3 * 86400000 });
+assert.equal(revealState(sealed), 'sealed');
+assert.equal(revealState(sealed, sealed.openAt + 1), 'ready');
+assert.equal(revealState({ ...sealed, openAt: 0 }), 'immediate');
+assert.match(untilText(sealed.openAt, sealed.openAt - (2 * 86400000 + 3 * 3600000)), /^2 天 3 小时$/);
+assert.equal(untilText(sealed.openAt, sealed.openAt + 5000), '1 分钟');
+
+// 春节日期：除夕当天 → 0 天；初一 → 已进入春节；年末 → 倒数下一年
+assert.equal(springStatus(new Date(2027, 1, 5, 12)).days, 0, '2027 除夕应为 0 天');
+assert.equal(springStatus(new Date(2027, 1, 5, 12)).inSpring, true, '除夕当天已在春节期间');
+assert.equal(springStatus(new Date(2027, 1, 6, 12)).inSpring, true, '初一应处于春节期间');
+assert.equal(springStatus(new Date(2026, 11, 1)).days > 0, true, '年末应倒数下一年');
+assert.equal(nextSpringDate(new Date(2027, 0, 1)).getFullYear(), 2027);
+
+// 1500 字长文：中文、换行、emoji 往返一致
+const longText = '岁岁平安 🧧🎉'.repeat(300);
+const longWish = normalizeWish({ to: '妈妈', text: longText, from: '小周', theme: 'yuan' });
+assert.equal([...longWish.text].length, 1500, '长文应是 1500 个字符');
+assert.deepEqual(decodeWish(encodeWish(longWish)), longWish, '1500 字长文往返一致');
+assert.ok(decodeWish(encodeWish(longWish)).text.includes('🧧🎉'), 'emoji 未被截坏');
+
+// 超长：截断到 1500，且不劈开 emoji（代理对）
+const over = normalizeWish({ to: 'a', text: '春'.repeat(1500) + '🧧尾巴' });
+assert.equal([...over.text].length, 1500, '超长截断为 1500 字');
+assert.equal(over.text.endsWith('🧧'), false, '不会留下半个 emoji');
+assert.equal(over.text.at(-1), '春');
+
+assert.equal(themeOf('cai').emoji + themeOf('cai').name, '🪙发财', '主题徽章 = emoji + 名称');
+assert.equal(themeOf('hack').name, '福气', '未知主题回退福气');
+
+// 自定义主题：单输入框「emoji + 空格 + 主题文字」，文字 1–8 字，emoji 不计入
+assert.deepEqual(normalizeTheme('🎂 生日'), { emoji: '🎂', name: '生日' });
+assert.deepEqual(normalizeTheme('🌕 团圆夜'), { emoji: '🌕', name: '团圆夜' });
+assert.deepEqual(normalizeTheme(' 👍🏽   长命 百岁 '), { emoji: '👍🏽', name: '长命百岁' }, '肤色组合、多空格');
+assert.deepEqual(normalizeTheme('👨‍👩‍👧 家'), { emoji: '👨‍👩‍👧', name: '家' }, 'ZWJ 家庭 emoji 不被拆');
+assert.deepEqual(normalizeTheme('🇨🇳中国'), { emoji: '🇨🇳', name: '中国' }, '无空格也认，旗帜是单个字素');
+assert.ok(normalizeTheme('🎂 一二三四五六七八'), '主题文字 8 字有效');
+assert.equal(normalizeTheme('🎂 一二三四五六七八九'), null, '主题文字超过 8 字无效');
+assert.equal(normalizeTheme('🎂🎉 生日'), null, 'emoji 只能一个');
+assert.equal(normalizeTheme('生日'), null, '开头必须是 emoji');
+assert.equal(normalizeTheme('🎂'), null, '主题文字必填');
+assert.equal(normalizeTheme(''), null, '空值无效');
+assert.match(themeError('🎂 一二三四五六七八九'), /最多 8 个字/, '超长给出友好错误');
+assert.equal(themeError('🎂 生日'), '', '合法值无错误');
+assert.match(themeError('生日'), /建议开头先放一个 emoji/, '缺 emoji 的提示是建议语气');
+
+// emoji 不强制：没 emoji 第一次只提醒，第二次继续；真正非法的输入仍然拦截
+assert.equal(themeGate('生日'), 'warn', '无 emoji 第一次提醒');
+assert.equal(themeGate('生日', true), 'retry', '已提醒过，第二次继续');
+assert.equal(themeGate('🎂 生日'), 'ok', '合法主题直接通过');
+assert.equal(themeGate(''), 'ok', '空值走预设主题');
+assert.equal(themeGate('🎂 一二三四五六七八九'), 'invalid', '超长仍拦截');
+assert.equal(themeGate('🎂'), 'invalid', '只有 emoji 仍拦截');
+assert.equal(themeGate('生日', true), 'retry');
+assert.equal(splitThemeName('生日'), '生日');
+assert.equal(splitThemeName('🎂 生日'), null, '已有 emoji 不走提醒');
+
+const customWish = normalizeWish({ to: '妈妈', text: '生日快乐', theme: 'custom', themeEmoji: '🎂', themeName: '生日' });
+assert.equal(customWish.theme, 'custom');
+assert.equal(themeOfWish(customWish).emoji + themeOfWish(customWish).name, '🎂生日', '自定义徽章');
+assert.equal(themeKey(customWish), 'custom');
+assert.deepEqual(decodeWish(encodeWish(customWish)), customWish, '自定义主题随链接往返');
+
+// 旧链接兼容：只有预设 key 的链接仍按白名单解析
+const legacy = normalizeWish({ to: '爸', text: '新年好', theme: 'ping' });
+assert.equal(legacy.theme, 'ping');
+assert.equal(legacy.themeEmoji, undefined);
+assert.deepEqual(themeOfWish(legacy).name, '平安');
+assert.equal(normalizeWish({ to: 'a', text: 'b', theme: 'custom', themeEmoji: '🎂' }).theme, 'fu', '自定义主题缺名称回退福气');
+
+// 旧版自定义链接：themeEmoji/themeName 分开存的码仍能解码
+const legacyCustom = encodeWish({ to: '妈', text: '生日快乐', theme: 'custom', themeEmoji: '🎂', themeName: '生日' });
+const legacyDecoded = decodeWish(legacyCustom);
+assert.equal(legacyDecoded.theme, 'custom');
+assert.equal(themeOfWish(legacyDecoded).emoji + themeOfWish(legacyDecoded).name, '🎂生日', '旧自定义链接仍兼容');
+
+// 标题字段清理：只去像 HTML 标签的 <...>，正常比较/emoji 文本不动；正文保留原文
+assert.equal(stripUnsafeMarkup('朋友 <b>x</b>'), '朋友 x');
+assert.equal(stripUnsafeMarkup('<img src=x onerror=alert(1)>坏人'), '坏人');
+assert.equal(stripUnsafeMarkup('2 < 3 且 a > b'), '2 < 3 且 a > b', '比较符不是标签');
+assert.equal(stripUnsafeMarkup('<3 爱你'), '<3 爱你', '心形不被误伤');
+assert.equal(hasUnsafeMarkup('妈妈<b>'), true);
+assert.equal(hasUnsafeMarkup('妈妈'), false);
+const tagged = normalizeWish({ to: '<b>朋友</b> 😀', from: '<b>坏人</b>', text: '祝福 <b>正文</b> 保留 2 < 3', theme: 'fu' });
+assert.equal(tagged.to, '朋友 😀');
+assert.equal(tagged.from, '坏人');
+assert.equal(tagged.text, '祝福 <b>正文</b> 保留 2 < 3', '正文不改写语义');
+assert.deepEqual(decodeWish(encodeWish(tagged)), tagged, '清理后的标题随链接往返');
+assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标签给出友好提示');
+
+// ---------- 共享房间纯逻辑 ----------
+{
+  const {
+    checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, dayShortLabel, defaultDays, errorText, hasProfanity, roomKeyFromInput,
+    normalizeCode, normalizeRecovery, parseRoomHash, randomKey, randomUUID, recoveryFromInput, roomConfig, roomLink, rpcErrorCode, shouldAutosave, slideDone, slideRatio, syncDrafts, todayISO,
+  } = await import('../js/room-common.js');
+
+  // 删除凭证与恢复码归一化（与数据库 room.recovery_norm 一致）
+  assert.equal(cleanToken('  A1B2' + 'C'.repeat(28) + ' '), 'a1b2' + 'c'.repeat(28), 'token 去空白转小写');
+  assert.equal(cleanToken('xyz'), '', 'token 形状不对');
+  assert.equal(normalizeRecovery('  Snowy_Bell--42 '), 'snowy-bell-42', '恢复码归一化');
+  assert.equal(errorText('delete_denied'), '这条红包不能这样操作。');
+  assert.equal(rpcErrorCode({ message: 'invalid_token' }), 'invalid_token');
+
+  const key = 'a'.repeat(32);
+  assert.deepEqual(parseRoomHash(`#r=${key}&o=1&t=%E6%88%91%E5%AE%B6`), { roomKey: key, owner: true, title: '我家' });
+  assert.deepEqual(parseRoomHash(`#r=${key.toUpperCase()}`), { roomKey: key, owner: false, title: '' }, '大写 key 归一');
+  assert.equal(parseRoomHash('#r=short'), null, '短 key 无效');
+  assert.equal(parseRoomHash('#r=' + 'g'.repeat(32)), null, '非十六进制无效');
+  assert.equal(parseRoomHash(''), null);
+
+  const link = roomLink(key, 'https://example.com/index.html', { title: '我家', owner: true });
+  assert.equal(link, `https://example.com/room.html#r=${key}&t=%E6%88%91%E5%AE%B6&o=1`);
+  assert.equal(parseRoomHash(new URL(link).hash).roomKey, key, '链接往返');
+  assert.equal(roomLink(key, 'https://example.com/').includes('#r=' + key), true);
+
+  // 随机 key：32 字节 → 64 位十六进制，两次不同
+  const k1 = randomKey();
+  assert.match(k1, /^[0-9a-f]{64}$/, '房间 key 是 256-bit');
+  assert.notEqual(k1, randomKey());
+  assert.match(randomUUID(), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+
+  // 配置校验：缺配置 / 非 https / 形状不对 / 不是 anon
+  const jwt = (payload) => `eyJhbGciOiJIUzI1NiJ9.${btoa(JSON.stringify(payload)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}.sig`;
+  assert.equal(roomConfig('').error, 'missing', '未配置时明确报错，不假装可用');
+  assert.equal(roomConfig('?supabase=http://x.test&anon=' + jwt({ role: 'anon' })).error, 'bad_url');
+  assert.equal(roomConfig('?supabase=http://localhost:54321&anon=' + jwt({ role: 'anon' })).error, '', '本地开发允许 http://localhost');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=nope').error, 'bad_key');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=' + jwt({ role: 'service_role' })).error, 'not_anon', '拒绝 service_role');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=sb_publishable_AbC123_-xyz').error, '', '接受新版 publishable key');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=sb_secret_AbC123_-xyz').error, 'bad_key', '拒绝 secret key');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co/&anon=' + jwt({ role: 'anon' })).error, '');
+  assert.equal(roomConfig('?supabase=https://x.supabase.co&anon=' + jwt({ role: 'anon' })).url, 'https://x.supabase.co', '去掉结尾斜杠');
+
+  // 昵称 / 正文清洗与长度
+  assert.equal(cleanNickname('  小周  '), '小周');
+  assert.equal(cleanNickname('a\u0000b'), 'ab', '去掉控制字符');
+  assert.equal([...cleanNickname('名'.repeat(30))].length, 20, '昵称截断到 20 字');
+  assert.equal(cleanBody('  你好\n世界  '), '你好\n世界', '保留换行');
+  assert.equal([...cleanBody('春'.repeat(1600))].length, 1500, '正文截断到 1500 字');
+
+  // payload 形状：未揭晓条目整条不该出现；wishes 只放已揭晓的
+  const good = {
+    title: '我家', now: '2026-12-18T00:00:00Z', owner: false, owner_public: false,
+    days: ['2027-02-05', '2027-02-06'],
+    wishes: [{ id: 1, day: '2027-02-06', nickname: '小周', text: '新年好', at: 'x', mine: false, writer_public: false }],
+    sealed: { count: 1 },
+  };
+  assert.deepEqual(checkRoomPayload(good), [], '合法 payload');
+  assert.match(checkRoomPayload({ ...good, wishes: [{ ...good.wishes[0], text: '' }] }).join(), /祝福正文缺失/);
+  assert.match(checkRoomPayload({ ...good, wishes: [{ ...good.wishes[0], writer_public: undefined }] }).join(), /缺少 writer_public/);
+  assert.match(checkRoomPayload({ ...good, sealed: { text: '泄露' } }).join(), /未揭晓条目泄漏了正文/);
+  assert.match(checkRoomPayload({ ...good, sealed: { count: 'x' } }).join(), /sealed 计数类型错误/);
+  assert.match(checkRoomPayload({ ...good, wishes: null }).join(), /wishes 类型错误/);
+  assert.match(checkRoomPayload(null).join(), /不是对象/);
+
+  // 确认码：归一化与形状（去掉 0/O/1/I/L）
+  assert.equal(normalizeCode(' ab-23 4 '), 'AB234');
+  assert.equal(codeShapeOk('AB2345'), true);
+  assert.equal(codeShapeOk('ab2345'), true, '小写也认');
+  assert.equal(codeShapeOk('AB234'), false, '必须 6 位');
+  assert.equal(codeShapeOk('AB0O15'), false, '不允许 0/O/1/L');
+  assert.equal(codeShapeOk(''), false);
+
+  // 回执同步本机草稿：只改状态，不碰正文；被拒的立刻通知一次
+  const drafts = [
+    { id: 1, status: 'pending', body: '草稿一', day: '2027-02-05' },
+    { id: 2, status: 'pending', body: '草稿二', day: '2027-02-06' },
+    { id: 3, status: 'rejected', body: '已处理', day: '2027-02-07' },
+  ];
+  const synced = syncDrafts(drafts, [
+    { id: 1, status: 'approved' }, { id: 2, status: 'rejected' }, { id: 3, status: 'rejected' },
+  ]);
+  assert.deepEqual(synced.freshRejected, [2], '只有刚被拒的通知一次');
+  assert.equal(synced.drafts[0].status, 'approved');
+  assert.equal(synced.drafts[1].status, 'rejected');
+  assert.equal(synced.drafts[1].body, '草稿二', '回执同步不碰正文');
+  assert.deepEqual(syncDrafts(drafts, []).drafts, drafts, '没有回执时原样返回');
+
+  // 回执形状：绝不带正文
+  const withReceipts = { ...good, write_policy: 'approval', pending: 0, receipts: [{ id: 1, day: '2027-02-05', status: 'pending', at: 'x' }] };
+  assert.deepEqual(checkRoomPayload(withReceipts), [], '合法回执');
+  assert.match(checkRoomPayload({ ...withReceipts, receipts: [{ id: 1, status: 'pending', text: '泄漏' }] }).join(), /回执泄漏了正文/);
+  assert.match(checkRoomPayload({ ...withReceipts, receipts: [{ id: 1, status: 'weird' }] }).join(), /回执状态错误/);
+  assert.match(checkRoomPayload({ ...withReceipts, write_policy: 'closed' }).join(), /write_policy 类型错误/);
+
+  // 错误码
+  assert.match(errorText('room_not_found'), /不存在或已过期/);
+  assert.match(errorText('rate_limited'), /太频繁/);
+  assert.equal(errorText('weird_code'), '出了点问题，稍后再试。', '未知错误码不把内部词暴露给用户');
+  assert.equal(rpcErrorCode({ message: 'rate_limited' }), 'rate_limited');
+  assert.equal(rpcErrorCode(new Error('boom')).startsWith('boom'), true);
+
+  // 脏话检测（与数据库 room.profanity_hit 同一套规则；启发式，只保证这些样例）
+  for (const bad of ['傻 逼', '傻逼', 'tmd', 'T.M.D', 'f.u.c.k', 'fuck', 'sh1t', 's h i t', '$hit']) {
+    assert.equal(hasProfanity(bad), true, `应命中：${bad}`);
+  }
+  for (const fine of ['草莓', 'hello', '新年快乐', 'shirt', 'classic', '']) {
+    assert.equal(hasProfanity(fine), false, `不应误伤：${fine}`);
+  }
+  assert.match(errorText('content_blocked'), /漏判或误判/);
+
+  // 日期展示与默认日期
+  assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');
+  assert.equal(dayShortLabel('2027-01-29'), '腊月二十三');
+  assert.equal(dayShortLabel('2027-02-06'), '正月初一');
+  assert.equal(dayShortLabel('2027-02-05'), '除夕');
+  assert.equal(dayShortLabel('2027-02-19'), '元宵');
+  assert.deepEqual(dayTokens('2027-01-29').map((t) => t.text), ['1月29日', '腊月二十三'], '只拆两份：公历日 + 完整农历标签');
+  assert.deepEqual(dayTokens('2027-02-06', { compact: true }).map((t) => t.text), ['正月初一']);
+  assert.deepEqual(dayTokens('2027-02-05').map((t) => t.text), ['2月5日', '除夕']);
+  assert.deepEqual(dayTokens('2027-02-19', { compact: true }).map((t) => t.text), ['元宵']);
+  assert.equal(dayLabel('2027-02-06'), '2月6日 · 正月初一');
+  assert.equal(dayLabel('2027-03-01'), '3月1日');
+  assert.equal(dayEmoji('2027-02-06'), '🏮');
+  const days = defaultDays(Date.parse('2026-12-18T00:00:00Z'));
+  assert.equal(days.length, 16, '默认是腊月二十三到元宵共十六天');
+  assert.equal(new Set(days).size, 16, '默认日期不重复');
+  assert.deepEqual(days, springCycleDays(new Date('2026-12-18T00:00:00Z')), '与活动周期一致');
+  assert.equal(SPRING_DAYS.length, 16, '十六个日期格');
+  assert.equal(SPRING_DAYS[0].hint, '祭灶祈福');
+  assert.equal(SPRING_DAYS[6].hint, '蒸年食，团团圆');
+  assert.equal(SPRING_DAYS[7].day, '除夕');
+  assert.ok(!SPRING_DAYS.some((item) => /杀|血|肉/.test(item.hint)), '民俗介绍不含血腥措辞');
+  assert.equal(SPRING_DAYS.at(-1).hint, '赏灯团圆');
+  assert.equal(roomKeyFromInput(`#r=${key}`), key, '裸 hash 也认');
+  assert.equal(roomKeyFromInput(key), key, '裸编号也认');
+  assert.equal(roomKeyFromInput(link), key, '完整链接也认');
+  assert.equal(roomKeyFromInput('随便一段文字'), null);
+  assert.match(todayISO(Date.parse('2026-12-18T00:00:00Z')), /^2026-12-18$/);
+
+  // 恢复码解析：链接 + 恢复码、各种分隔写法、全角数字；纯链接/裸码不误判
+  const rk = 'a'.repeat(32);
+  const rlink = `https://x.test/vault.html#r=${rk}`;
+  assert.equal(recoveryFromInput(`${rlink} hardy-maple-192`), 'hardy-maple-192');
+  assert.equal(recoveryFromInput('Hardy_Maple_192'), 'hardy-maple-192', '大小写/下划线归一');
+  assert.equal(recoveryFromInput('snowy bell 42'), 'snowy-bell-42', '空格归一');
+  assert.equal(recoveryFromInput(`${rlink} hardy-maple-１９２`), 'hardy-maple-192', '全角数字');
+  assert.equal(recoveryFromInput('snowy-bell-mountain-42'), 'snowy-bell-mountain-42', '多词短语');
+  assert.equal(recoveryFromInput(rlink), '', '纯链接不误判');
+  assert.equal(recoveryFromInput(rk), '', '裸 32 位编号不误判');
+  assert.equal(recoveryFromInput(''), '');
+
+  // 滑动确认：滑到最右（≥98%）并保持 2000ms 才算完成
+  assert.equal(slideRatio(0, 100), 0);
+  assert.equal(slideRatio(150, 100), 1, '超出右端夹到 1');
+  assert.equal(slideRatio(50, 0), 0, '无空间时不算完成');
+  assert.equal(slideDone(1, 1999), false, '不足 2 秒不触发');
+  assert.equal(slideDone(1, 2000), true);
+  assert.equal(slideDone(0.5, 5000), false, '没滑到底不触发');
+
+  // 自动缓存节流：每 60 秒最多一次
+  assert.equal(shouldAutosave(0, 59_000), false);
+  assert.equal(shouldAutosave(0, 60_000), true);
+  assert.equal(shouldAutosave(60_000, 90_000), false);
+  assert.equal(shouldAutosave(60_000, 120_000), true);
+}
+
+// ---------- 寄语输入辅助：Tab 缩进 / 列表行回车 ----------
+{
+  // Tab：整行加一级缩进，Shift+Tab 退回
+  const two = '第一行\n第二行';
+  const tabbed = indentEdit(two, 0, two.length);
+  assert.equal(tabbed.value, '  第一行\n  第二行', '选中多行时每行都缩进');
+  assert.equal(indentEdit(tabbed.value, 0, tabbed.value.length, { outdent: true }).value, two);
+  assert.equal(indentEdit('单行', 2, 2).value, '  单行', '光标所在行也会缩进');
+  // Tab 后的缩进在渲染时按层级嵌套
+  assert.match(markdownToHtml('- 一\n\t- 二').replace(/\n/g, ''), /<ul><li>一<\/li><ul><li>二<\/li><\/ul><\/ul>/);
+
+  // 列表项有内容：回车续写同类型标记，有序列表编号 +1
+  assert.deepEqual(enterInList('- 苹果', 4), { value: '- 苹果\n- ', cursor: 7 });
+  assert.deepEqual(enterInList('1. 甲', 4), { value: '1. 甲\n2. ', cursor: 8 });
+  assert.deepEqual(enterInList('  - 子项', 6), { value: '  - 子项\n  - ', cursor: 11 }, '保留缩进');
+  // 空列表项再回车：取消标记，退出列表
+  assert.deepEqual(enterInList('- 苹果\n- ', 8), { value: '- 苹果\n', cursor: 5 });
+  // 普通行不拦截
+  assert.equal(enterInList('普通文字', 4), null);
+}
+
+console.log('✅ self-check 全部通过');

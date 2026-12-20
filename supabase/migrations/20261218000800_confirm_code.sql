@@ -1,1 +1,159 @@
-LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIOe6ouWMheWCqOiXj+mYgSDCtyA2IOS9jeaYk+ivu+ehruiupOegge+8mumYgeS4u+aJueWHhiAvIOaLkue7nQotLSDlgZrku4DkuYjvvJrlnKggMjAyNjEyMTgwMDA3MDBfd3JpdGVfcG9saWN5LnNxbCDkuYvkuIrov73liqDvvJoKLS0gICAxLiDmnI3liqHnq6/nlJ/miJAgNiDkvY3mmJPor7vnoIHvvIjlrZfmr43ooajljrvmjokgMC9PLzEvSS9M77yJ77yM5piO5paH5Y+q5ZyoIHJvb21fYWRkX3dpc2gg55qE5ZON5bqU6YeM6L+U5Zue5LiA5qyh77ybCi0tICAgICAg5pWw5o2u5bqT5Y+q5a2YIHNoYTI1NuOAguWGmeW4luS6uuaKiuWug+S/neWtmOWcqOacrOacuiBsb2NhbFN0b3JhZ2XvvIzovaznu5npmIHkuLvjgIIKLS0gICAyLiByb29tX3Jldmlld193aXNoKHJvb21fa2V5LCBvd25lcl9rZXksIGNvZGUsIGFwcHJvdmUp77ya6ZiB5Li75YetIG93bmVyIGtleS/mgaLlpI3noIHovpPlhaXnoIHvvIwKLS0gICAgICDmibnlh4bmiJbmi5Lnu53jgILkuIDmrKHmgKfnirbmgIHovaznp7vvvIjlj6rmnIkgcGVuZGluZyDog73ooqvlpITnkIbvvInvvIzlk43lupTlj6rmnIkge3N0YXR1c33vvIznu53kuI3ov5Tlm57mraPmlofjgIIKLS0gICAzLiDnoIHlj6rmmK/lrqHmoLjlm57miafvvJrkuI3mmK/pmIHkuLvlh63mja7vvIzkuI3og73nmbvlvZXjgIHkuI3og73mlLnlgqjol4/pmIHjgIHkuI3og73pooTop4jmraPmlofjgILplJnor6/noIHnu5/kuIDkuLoKLS0gICAgICBpbnZhbGlkX2NvZGXvvIjkuI3lkYror4nosIPnlKjogIXnoIHmmK/lkKblrZjlnKjov4fvvInvvIzlubblgZrmr48gSVAgLyDmr4/lgqjol4/pmIHpmZDpgJ/jgIIKLS0KLS0g5oCO5LmI55So77ya5Zyo5bey5pyJIG1pZ3JhdGlvbiDkuYvlkI7vvIzkuo4gU3VwYWJhc2UgU1FMIEVkaXRvciDmlbTmrrXmiafooYzkuIDmrKHvvIjlj6/ph43lpI3miafooYzvvInjgIIKLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgotLSAtLS0tLS0tLS0tIOWIlyAtLS0tLS0tLS0tCmFsdGVyIHRhYmxlIHJvb20ud2lzaGVzIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBjb25maXJtX2hhc2ggdGV4dDsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgd2lzaGVzX2NvbmZpcm1faWR4IG9uIHJvb20ud2lzaGVzIChyb29tX2lkLCBjb25maXJtX2hhc2gpOwoKLS0gLS0tLS0tLS0tLSDnoa7orqTnoIHvvJrlvZLkuIDljJbjgIHnlJ/miJAgLS0tLS0tLS0tLQoKLS0g5b2S5LiA5YyW77ya5Y675o6J5YiG6ZqU56ym44CB6L2s5aSn5YaZ77yI55So5oi35oqE56CB5pe25bi45bim56m65qC85oiW5qiq57q/77yJ44CCCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHJvb20uY29uZmlybV9ub3JtKHBfY29kZSB0ZXh0KSByZXR1cm5zIHRleHQKbGFuZ3VhZ2Ugc3FsIGltbXV0YWJsZQpzZXQgc2VhcmNoX3BhdGggPSAnJwphcyAkJAogIHNlbGVjdCBwZ19jYXRhbG9nLnVwcGVyKAogICAgICAgICAgIHBnX2NhdGFsb2cucmVnZXhwX3JlcGxhY2UocGdfY2F0YWxvZy5idHJpbShjb2FsZXNjZShwX2NvZGUsICcnKSksICdbXjAtOUEtWmEtel0nLCAnJywgJ2cnKSkKJCQ7CgotLSA2IOS9jeaYk+ivu+egge+8muWtl+avjeihqOWOu+aOiSAwL08vMS9JL0zvvIznlKggVVVJRCDnmoTljYHlha3ov5vliLblrZfoioLlj5blgLzjgIIKLS0gcG9ueXRhaWw6IDI1NiAlIDMxIOaciei9u+W+ruWPluaooeWBj+W3ru+8m+eggeWPquaYr+efreaXtuWuoeaguOWbnuaJp++8iOS4gOasoeaApyArIOmZkOmAn++8ie+8jOS4jemcgOimgeWdh+WMgOmaj+acuuOAggpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiByb29tLm5ld19jb25maXJtX2NvZGUoKSByZXR1cm5zIHRleHQKbGFuZ3VhZ2UgcGxwZ3NxbCB2b2xhdGlsZQpzZXQgc2VhcmNoX3BhdGggPSAnJwphcyAkJApkZWNsYXJlCiAgYWxwaGFiZXQgdGV4dCA6PSAnMjM0NTY3ODlBQkNERUZHSEpLTU5QUVJTVFVWV1hZWic7CiAgaCB0ZXh0IDo9IHBnX2NhdGFsb2cucmVwbGFjZShnZW5fcmFuZG9tX3V1aWQoKTo6dGV4dCwgJy0nLCAnJyk7CiAgdiB0ZXh0IDo9ICcnOwogIG4gaW50OwpiZWdpbgogIGZvciBpIGluIDEuLjYgbG9vcAogICAgbiA6PSAoJ3gnIHx8IHBnX2NhdGFsb2cuc3Vic3RyKGgsIGkgKiAyIC0gMSwgMikpOjpiaXQoOCk6OmludDsKICAgIHYgOj0gdiB8fCBwZ19jYXRhbG9nLnN1YnN0cihhbHBoYWJldCwgMSArIChuICUgcGdfY2F0YWxvZy5sZW5ndGgoYWxwaGFiZXQpKSwgMSk7CiAgZW5kIGxvb3A7CiAgcmV0dXJuIHY7CmVuZCAkJDsKCi0tIC0tLS0tLS0tLS0g5YaZ57qi5YyF77yaYXBwcm92YWwg5qih5byP5LiL6L+U5Zue5LiA5qyh5oCn56Gu6K6k56CBIC0tLS0tLS0tLS0KZHJvcCBmdW5jdGlvbiBpZiBleGlzdHMgcHVibGljLnJvb21fYWRkX3dpc2godGV4dCwgZGF0ZSwgdGV4dCwgdGV4dCwgYm9vbGVhbiwgYm9vbGVhbik7CmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5yb29tX2FkZF93aXNoKAogIHBfcm9vbV9rZXkgdGV4dCwgcF9kYXkgZGF0ZSwgcF9uaWNrbmFtZSB0ZXh0LCBwX3RleHQgdGV4dCwKICBwX3B1YmxpYyBib29sZWFuIGRlZmF1bHQgZmFsc2UsIHBfZGF0ZV9wdWJsaWMgYm9vbGVhbiBkZWZhdWx0IHRydWUKKSByZXR1cm5zIGpzb25iCmxhbmd1YWdlIHBscGdzcWwgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSAnJwphcyAkJApkZWNsYXJlCiAgciByb29tLnJvb21zOwogIHZfbmFtZSB0ZXh0OwogIHZfdGV4dCB0ZXh0OwogIHZfaWQgYmlnaW50OwogIHZfYXQgdGltZXN0YW1wdHo7CiAgdl90b2tlbiB0ZXh0OwogIHZfY29kZSB0ZXh0OwogIHZfc3RhdHVzIHRleHQ7CmJlZ2luCiAgciA6PSByb29tLmZpbmQocF9yb29tX2tleSk7CiAgaWYgcF9kYXkgaXMgbnVsbCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ21pc3NpbmdfZGF5JzsKICBlbmQgaWY7CiAgaWYgcF9kYXkgPCByb29tLnRvZGF5KCkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXlfcGFzc2VkJzsKICBlbmQgaWY7CiAgaWYgcF9kYXkgPiByb29tLnRvZGF5KCkgKyA0MDAgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXlfb3V0X29mX3JhbmdlJzsKICBlbmQgaWY7CiAgdl9uYW1lIDo9IHJvb20ucmVxdWlyZV90ZXh0KHBfbmlja25hbWUsICduaWNrbmFtZScsIDIwKTsKICB2X3RleHQgOj0gcm9vbS5yZXF1aXJlX3RleHQocF90ZXh0LCAndGV4dCcsIDE1MDApOwogIGlmIHJvb20ucHJvZmFuaXR5X2hpdCh2X25hbWUpIG9yIHJvb20ucHJvZmFuaXR5X2hpdCh2X3RleHQpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnY29udGVudF9ibG9ja2VkJzsKICBlbmQgaWY7CiAgcGVyZm9ybSByb29tLmNoZWNrX3JhdGUoJ3dyaXRlfCcgfHwgci5pZCB8fCAnfCcgfHwgcm9vbS5pcF90YWcoKSwgMjAsIDYwKTsKICBwZXJmb3JtIHJvb20uY2hlY2tfcmF0ZSgncm9vbXwnIHx8IHIuaWQsIDYwLCA2MCk7CgogIHBlcmZvcm0gcGdfYWR2aXNvcnlfeGFjdF9sb2NrKGhhc2h0ZXh0KHIuaWQ6OnRleHQpKTsKCiAgaWYgKHNlbGVjdCBjb3VudCgqKSBmcm9tIHJvb20ud2lzaGVzIHcgd2hlcmUgdy5yb29tX2lkID0gci5pZCkgPj0gMTIwIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAncm9vbV9mdWxsJzsKICBlbmQgaWY7CiAgaWYgKHNlbGVjdCBjb3VudCgqKSBmcm9tIHJvb20ud2lzaGVzIHcgd2hlcmUgdy5yb29tX2lkID0gci5pZCBhbmQgdy5kYXkgPSBwX2RheSkgPj0gMTUgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXlfZnVsbCc7CiAgZW5kIGlmOwoKICB2X3Rva2VuIDo9IHBnX2NhdGFsb2cuc3Vic3RyKAogICAgZW5jb2RlKHBnX2NhdGFsb2cuc2hhMjU2KHBnX2NhdGFsb2cuY29udmVydF90byhnZW5fcmFuZG9tX3V1aWQoKTo6dGV4dCB8fCBnZW5fcmFuZG9tX3V1aWQoKTo6dGV4dCwgJ1VURjgnKSksICdoZXgnKSwKICAgIDEsIDMyKTsKICBpZiByLndyaXRlX3BvbGljeSA9ICdhcHByb3ZhbCcgdGhlbgogICAgdl9jb2RlIDo9IHJvb20ubmV3X2NvbmZpcm1fY29kZSgpOwogICAgdl9zdGF0dXMgOj0gJ3BlbmRpbmcnOwogIGVsc2UKICAgIHZfY29kZSA6PSBudWxsOwogICAgdl9zdGF0dXMgOj0gJ2FwcHJvdmVkJzsKICBlbmQgaWY7CgogIGluc2VydCBpbnRvIHJvb20ud2lzaGVzIChyb29tX2lkLCBkYXksIG5pY2tuYW1lLCBib2R5LCBkZWxldGVfaGFzaCwgd3JpdGVyX3B1YmxpYywgZGF0ZV9wdWJsaWMsIHN0YXR1cywgY29uZmlybV9oYXNoKQogIHZhbHVlcyAoci5pZCwgcF9kYXksIHZfbmFtZSwgdl90ZXh0LCByb29tLmtleV9oYXNoKHZfdG9rZW4pLCBjb2FsZXNjZShwX3B1YmxpYywgZmFsc2UpLAogICAgICAgICAgY29hbGVzY2UocF9kYXRlX3B1YmxpYywgdHJ1ZSksIHZfc3RhdHVzLAogICAgICAgICAgY2FzZSB3aGVuIHZfY29kZSBpcyBudWxsIHRoZW4gbnVsbCBlbHNlIHJvb20ua2V5X2hhc2godl9jb2RlKSBlbmQpCiAgcmV0dXJuaW5nIGlkLCBjcmVhdGVkX2F0IGludG8gdl9pZCwgdl9hdDsKCiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgKICAgICdpZCcsIHZfaWQsICdhdCcsIHZfYXQsICd0b2tlbicsIHZfdG9rZW4sICdzdGF0dXMnLCB2X3N0YXR1cywgJ2NvbmZpcm1fY29kZScsIHZfY29kZQogICk7CmVuZCAkJDsKCi0tIC0tLS0tLS0tLS0g6ZiB5Li777ya5oyJ56Gu6K6k56CB5om55YeGL+aLkue7ne+8iOS4gOasoeaAp++8m+WTjeW6lOWPquacieeKtuaAge+8jOayoeacieato+aWh++8iSAtLS0tLS0tLS0tCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5yb29tX3Jldmlld193aXNoKAogIHBfcm9vbV9rZXkgdGV4dCwgcF9vd25lcl9rZXkgdGV4dCwgcF9jb2RlIHRleHQsIHBfYXBwcm92ZSBib29sZWFuCikgcmV0dXJucyBqc29uYgpsYW5ndWFnZSBwbHBnc3FsIHNlY3VyaXR5IGRlZmluZXIKc2V0IHNlYXJjaF9wYXRoID0gJycKYXMgJCQKZGVjbGFyZQogIHIgcm9vbS5yb29tczsKICB2X2NvZGUgdGV4dDsKICB2X3N0YXR1cyB0ZXh0OwpiZWdpbgogIHIgOj0gcm9vbS5maW5kKHBfcm9vbV9rZXkpOwogIGlmIG5vdCByb29tLm93bmVyX29rKHIsIHBfb3duZXJfa2V5KSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ293bmVyX2RlbmllZCc7CiAgZW5kIGlmOwogIHBlcmZvcm0gcm9vbS5jaGVja19yYXRlKCdyZXZpZXd8JyB8fCByLmlkIHx8ICd8JyB8fCByb29tLmlwX3RhZygpLCAyMCwgNjApOwogIHBlcmZvcm0gcm9vbS5jaGVja19yYXRlKCdyZXZpZXdyb29tfCcgfHwgci5pZCwgNjAsIDYwKTsKICB2X2NvZGUgOj0gcm9vbS5jb25maXJtX25vcm0ocF9jb2RlKTsKICAtLSDkuI7nlJ/miJDnlKjnmoTlrZfmr43ooajkuIDoh7TvvJo2IOS9je+8jOS4lOS4jeWQqyAwL08vMS9JL0zjgIIKICBpZiB2X2NvZGUgIX4gJ15bMi05QS1ISi1LTS1OUC1aXXs2fSQnIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnaW52YWxpZF9jb2RlJzsKICBlbmQgaWY7CiAgdXBkYXRlIHJvb20ud2lzaGVzIHcKICAgICBzZXQgc3RhdHVzID0gY2FzZSB3aGVuIGNvYWxlc2NlKHBfYXBwcm92ZSwgZmFsc2UpIHRoZW4gJ2FwcHJvdmVkJyBlbHNlICdyZWplY3RlZCcgZW5kCiAgIHdoZXJlIHcucm9vbV9pZCA9IHIuaWQgYW5kIHcuY29uZmlybV9oYXNoID0gcm9vbS5rZXlfaGFzaCh2X2NvZGUpIGFuZCB3LnN0YXR1cyA9ICdwZW5kaW5nJwogICByZXR1cm5pbmcgdy5zdGF0dXMgaW50byB2X3N0YXR1czsKICAtLSDplJnor6/noIHkuI7lt7LlpITnkIbnu5/kuIDvvJrkuI3lkYror4nosIPnlKjogIXnoIHmmK/lkKblrZjlnKjov4fjgIIKICBpZiB2X3N0YXR1cyBpcyBudWxsIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnaW52YWxpZF9jb2RlJzsKICBlbmQgaWY7CiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnc3RhdHVzJywgdl9zdGF0dXMpOwplbmQgJCQ7CgotLSAtLS0tLS0tLS0tIOadg+mZkO+8muS7jeaYryBTRUNVUklUWSBERUZJTkVSICsgYW5vbiBncmFudCAtLS0tLS0tLS0tCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLnJvb21fYWRkX3dpc2godGV4dCwgZGF0ZSwgdGV4dCwgdGV4dCwgYm9vbGVhbiwgYm9vbGVhbikgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLnJvb21fcmV2aWV3X3dpc2godGV4dCwgdGV4dCwgdGV4dCwgYm9vbGVhbikgZnJvbSBwdWJsaWM7CmRvICQkCmJlZ2luCiAgaWYgZXhpc3RzIChzZWxlY3QgMSBmcm9tIHBnX3JvbGVzIHdoZXJlIHJvbG5hbWUgPSAnYW5vbicpIHRoZW4KICAgIGV4ZWN1dGUgJ2dyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLnJvb21fYWRkX3dpc2godGV4dCwgZGF0ZSwgdGV4dCwgdGV4dCwgYm9vbGVhbiwgYm9vbGVhbikgdG8gYW5vbiwgYXV0aGVudGljYXRlZCc7CiAgICBleGVjdXRlICdncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5yb29tX3Jldmlld193aXNoKHRleHQsIHRleHQsIHRleHQsIGJvb2xlYW4pIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQnOwogIGVuZCBpZjsKZW5kICQkOwo=
+-- ============================================================
+-- 红包储藏阁 · 6 位易读确认码：阁主批准 / 拒绝
+-- 做什么：在 20261218000700_write_policy.sql 之上追加：
+--   1. 服务端生成 6 位易读码（字母表去掉 0/O/1/I/L），明文只在 room_add_wish 的响应里返回一次；
+--      数据库只存 sha256。写帖人把它保存在本机 localStorage，转给阁主。
+--   2. room_review_wish(room_key, owner_key, code, approve)：阁主凭 owner key/恢复码输入码，
+--      批准或拒绝。一次性状态转移（只有 pending 能被处理），响应只有 {status}，绝不返回正文。
+--   3. 码只是审核回执：不是阁主凭据，不能登录、不能改储藏阁、不能预览正文。错误码统一为
+--      invalid_code（不告诉调用者码是否存在过），并做每 IP / 每储藏阁限速。
+--
+-- 怎么用：在已有 migration 之后，于 Supabase SQL Editor 整段执行一次（可重复执行）。
+-- ============================================================
+
+-- ---------- 列 ----------
+alter table room.wishes add column if not exists confirm_hash text;
+create index if not exists wishes_confirm_idx on room.wishes (room_id, confirm_hash);
+
+-- ---------- 确认码：归一化、生成 ----------
+
+-- 归一化：去掉分隔符、转大写（用户抄码时常带空格或横线）。
+create or replace function room.confirm_norm(p_code text) returns text
+language sql immutable
+set search_path = ''
+as $$
+  select pg_catalog.upper(
+           pg_catalog.regexp_replace(pg_catalog.btrim(coalesce(p_code, '')), '[^0-9A-Za-z]', '', 'g'))
+$$;
+
+-- 6 位易读码：字母表去掉 0/O/1/I/L，用 UUID 的十六进制字节取值。
+-- ponytail: 256 % 31 有轻微取模偏差；码只是短时审核回执（一次性 + 限速），不需要均匀随机。
+create or replace function room.new_confirm_code() returns text
+language plpgsql volatile
+set search_path = ''
+as $$
+declare
+  alphabet text := '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  h text := pg_catalog.replace(gen_random_uuid()::text, '-', '');
+  v text := '';
+  n int;
+begin
+  for i in 1..6 loop
+    n := ('x' || pg_catalog.substr(h, i * 2 - 1, 2))::bit(8)::int;
+    v := v || pg_catalog.substr(alphabet, 1 + (n % pg_catalog.length(alphabet)), 1);
+  end loop;
+  return v;
+end $$;
+
+-- ---------- 写红包：approval 模式下返回一次性确认码 ----------
+drop function if exists public.room_add_wish(text, date, text, text, boolean, boolean);
+create or replace function public.room_add_wish(
+  p_room_key text, p_day date, p_nickname text, p_text text,
+  p_public boolean default false, p_date_public boolean default true
+) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+  r room.rooms;
+  v_name text;
+  v_text text;
+  v_id bigint;
+  v_at timestamptz;
+  v_token text;
+  v_code text;
+  v_status text;
+begin
+  r := room.find(p_room_key);
+  if p_day is null then
+    raise exception 'missing_day';
+  end if;
+  if p_day < room.today() then
+    raise exception 'day_passed';
+  end if;
+  if p_day > room.today() + 400 then
+    raise exception 'day_out_of_range';
+  end if;
+  v_name := room.require_text(p_nickname, 'nickname', 20);
+  v_text := room.require_text(p_text, 'text', 1500);
+  if room.profanity_hit(v_name) or room.profanity_hit(v_text) then
+    raise exception 'content_blocked';
+  end if;
+  perform room.check_rate('write|' || r.id || '|' || room.ip_tag(), 20, 60);
+  perform room.check_rate('room|' || r.id, 60, 60);
+
+  perform pg_advisory_xact_lock(hashtext(r.id::text));
+
+  if (select count(*) from room.wishes w where w.room_id = r.id) >= 120 then
+    raise exception 'room_full';
+  end if;
+  if (select count(*) from room.wishes w where w.room_id = r.id and w.day = p_day) >= 15 then
+    raise exception 'day_full';
+  end if;
+
+  v_token := pg_catalog.substr(
+    encode(pg_catalog.sha256(pg_catalog.convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')), 'hex'),
+    1, 32);
+  if r.write_policy = 'approval' then
+    v_code := room.new_confirm_code();
+    v_status := 'pending';
+  else
+    v_code := null;
+    v_status := 'approved';
+  end if;
+
+  insert into room.wishes (room_id, day, nickname, body, delete_hash, writer_public, date_public, status, confirm_hash)
+  values (r.id, p_day, v_name, v_text, room.key_hash(v_token), coalesce(p_public, false),
+          coalesce(p_date_public, true), v_status,
+          case when v_code is null then null else room.key_hash(v_code) end)
+  returning id, created_at into v_id, v_at;
+
+  return jsonb_build_object(
+    'id', v_id, 'at', v_at, 'token', v_token, 'status', v_status, 'confirm_code', v_code
+  );
+end $$;
+
+-- ---------- 阁主：按确认码批准/拒绝（一次性；响应只有状态，没有正文） ----------
+create or replace function public.room_review_wish(
+  p_room_key text, p_owner_key text, p_code text, p_approve boolean
+) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+  r room.rooms;
+  v_code text;
+  v_status text;
+begin
+  r := room.find(p_room_key);
+  if not room.owner_ok(r, p_owner_key) then
+    raise exception 'owner_denied';
+  end if;
+  perform room.check_rate('review|' || r.id || '|' || room.ip_tag(), 20, 60);
+  perform room.check_rate('reviewroom|' || r.id, 60, 60);
+  v_code := room.confirm_norm(p_code);
+  -- 与生成用的字母表一致：6 位，且不含 0/O/1/I/L。
+  if v_code !~ '^[2-9A-HJ-KM-NP-Z]{6}$' then
+    raise exception 'invalid_code';
+  end if;
+  update room.wishes w
+     set status = case when coalesce(p_approve, false) then 'approved' else 'rejected' end
+   where w.room_id = r.id and w.confirm_hash = room.key_hash(v_code) and w.status = 'pending'
+   returning w.status into v_status;
+  -- 错误码与已处理统一：不告诉调用者码是否存在过。
+  if v_status is null then
+    raise exception 'invalid_code';
+  end if;
+  return jsonb_build_object('status', v_status);
+end $$;
+
+-- ---------- 权限：仍是 SECURITY DEFINER + anon grant ----------
+revoke all on function public.room_add_wish(text, date, text, text, boolean, boolean) from public;
+revoke all on function public.room_review_wish(text, text, text, boolean) from public;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'grant execute on function public.room_add_wish(text, date, text, text, boolean, boolean) to anon, authenticated';
+    execute 'grant execute on function public.room_review_wish(text, text, text, boolean) to anon, authenticated';
+  end if;
+end $$;

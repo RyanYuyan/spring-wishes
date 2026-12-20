@@ -1,1 +1,15 @@
-ewogICIkc2NoZW1hIjogImh0dHBzOi8vb3BlbmFwaS52ZXJjZWwuc2gvdmVyY2VsLmpzb24iLAogICJvdXRwdXREaXJlY3RvcnkiOiAiLiIsCiAgImNsZWFuVXJscyI6IHRydWUsCiAgInRyYWlsaW5nU2xhc2giOiBmYWxzZSwKICAiaGVhZGVycyI6IFsKICAgIHsKICAgICAgInNvdXJjZSI6ICIvKC4qKSIsCiAgICAgICJoZWFkZXJzIjogWwogICAgICAgIHsgImtleSI6ICJYLUNvbnRlbnQtVHlwZS1PcHRpb25zIiwgInZhbHVlIjogIm5vc25pZmYiIH0sCiAgICAgICAgeyAia2V5IjogIlJlZmVycmVyLVBvbGljeSIsICJ2YWx1ZSI6ICJzdHJpY3Qtb3JpZ2luLXdoZW4tY3Jvc3Mtb3JpZ2luIiB9CiAgICAgIF0KICAgIH0KICBdCn0K
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
