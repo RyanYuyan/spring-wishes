@@ -476,6 +476,15 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }
 .hint { font-size: 0.82rem; color: #8a6a5a; margin: 0; }
+.hint--center { text-align: center; }
+/* 输入框 + 复制按钮同一行：按钮不换行、不占整行，窄屏也不溢出 */
+.copy-row { display: flex; gap: 0.5rem; align-items: center; }
+.copy-row input { flex: 1 1 auto; min-width: 0; }
+.copy-row .btn { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 379px) {
+  .copy-row { gap: 0.35rem; }
+  .copy-row .btn { padding: 0.45rem 0.55rem; font-size: 0.8rem; }
+}
 .error { color: #a00d12; font-size: 0.88rem; font-weight: 700; min-height: 1.3em; margin: 0.2rem 0 0.6rem; }
 
 .fieldset-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }

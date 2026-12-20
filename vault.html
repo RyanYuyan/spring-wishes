@@ -59,7 +59,7 @@
 
     <!-- 创建成功：链接与恢复码只在这里显示 -->
     <section id="created-panel" class="panel" aria-labelledby="created-title" hidden>
-      <h2 id="created-title">我的祝福储藏阁建好了</h2>
+      <h2 id="created-title">祝福储藏阁建好了</h2>
       <div class="field">
         <label for="created-room-link">储藏阁链接（发给家人朋友）</label>
         <input id="created-room-link" type="text" readonly>
@@ -69,19 +69,20 @@
         <button id="go-room" class="btn btn--small btn--ghost" type="button">进入储藏阁</button>
       </div>
       <div class="field owner-only">
-        <label for="created-owner-link">阁主专属链接（只给自己，能管理储藏阁）</label>
-        <input id="created-owner-link" type="text" readonly>
-      </div>
-      <div class="fieldset-row owner-only">
-        <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制阁主专属链接</button>
+        <label for="created-owner-link">阁主专属链接</label>
+        <p class="hint hint--center">禁止分享！用于管理储藏阁。</p>
+        <div class="copy-row">
+          <input id="created-owner-link" type="text" readonly>
+          <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制链接</button>
+        </div>
       </div>
       <div class="field recovery-box">
-        <label for="created-recovery">阁主恢复码（跨设备找回，只显示这一次）</label>
-        <input id="created-recovery" type="text" readonly>
-        <div class="fieldset-row">
+        <label for="created-recovery">阁主恢复码</label>
+        <p class="hint hint--center">跨设备找回用，只显示这一次。换设备或清缓存后可用它解锁阁主视图，请自行保存。</p>
+        <div class="copy-row">
+          <input id="created-recovery" type="text" readonly>
           <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">🗝 复制恢复码</button>
         </div>
-        <p class="hint">换设备或清缓存后，用这串恢复码解锁阁主视图。请自行保存。</p>
       </div>
     </section>
 
