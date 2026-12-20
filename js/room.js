@@ -8,7 +8,7 @@
  */
 
 import {
-  STORE_KEYS, cleanNickname, dayLabel, dayShortLabel, errorText, hasProfanity,
+  STORE_KEYS, cleanNickname, dayLabel, dayTokens, errorText, hasProfanity,
   parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode,
 } from './room-common.js';
 import { SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
@@ -117,7 +117,13 @@ SPRING_DAYS.forEach((item, i) => {
   input.addEventListener('change', () => { selectedDay = iso; });
   const labelText = document.createElement('span');
   labelText.className = 'day-text';
-  labelText.textContent = `${item.emoji} ${matchMedia('(max-width: 520px)').matches ? dayShortLabel(iso) : dayLabel(iso)}`;
+  const compact = matchMedia('(max-width: 640px)').matches;
+  for (const token of dayTokens(iso, { compact })) {
+    const span = document.createElement('span');
+    span.className = `date-${token.kind}`;
+    span.textContent = token.text;
+    labelText.append(span);
+  }
   label.append(input, labelText);
   dayGrid.append(label);
 });

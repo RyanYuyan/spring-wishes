@@ -245,14 +245,13 @@ export function dayLabel(iso) {
   return `${m}月${d}日${spring ? ` · ${spring.short || spring.day}` : ''}`;
 }
 
-/** 日期 → 窄屏短标签，例如「腊月 二十八」「正月 初一」。 */
+export { dayTokens } from './common.js';
+
+/** 日期 → 短标签（整段不拆字）。 */
 export function dayShortLabel(iso) {
   const spring = springDayOf(iso);
-  if (!spring) return `${Number(String(iso).slice(5, 7))}月${Number(String(iso).slice(8, 10))}日`;
-  return spring.short || spring.day;
+  return spring?.short || spring.day || `${Number(String(iso).slice(5, 7))}月${Number(String(iso).slice(8, 10))}日`;
 }
-
-/** 日期 → 福袋 emoji。 */
 export function dayEmoji(iso) {
   return springDayOf(iso)?.emoji || SPRING_DAYS[0].emoji;
 }

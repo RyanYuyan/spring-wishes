@@ -79,6 +79,20 @@ function graphemes(value) {
   return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
 }
 
+/** 日期 → 可独立换行的语义片段：公历日、农历月、农历日；每段内部不拆字。 */
+export function dayTokens(iso, { compact = false } = {}) {
+  const [, m, d] = String(iso).split('-').map(Number);
+  const gregorian = Number.isFinite(m) && Number.isFinite(d) ? `${m}月${d}日` : '';
+  const spring = springDayOf(iso);
+  const short = spring?.short || spring?.day || '';
+  const [lunarMonth, lunarDay] = short.includes(' ') ? short.split(' ') : ['', short];
+  return [
+    !compact && gregorian ? { text: gregorian, kind: 'greg' } : null,
+    lunarMonth ? { text: lunarMonth, kind: 'lunar-month' } : null,
+    lunarDay ? { text: lunarDay, kind: 'lunar-day' } : null,
+  ].filter(Boolean);
+}
+
 /** 按字素截断，避免把 emoji 劈成半个。 */
 function clip(value, max) {
   return graphemes(String(value ?? '').trim()).slice(0, max).join('');

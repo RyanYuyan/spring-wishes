@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {
   decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
   normalizeWish, parseWishHash, revealState, splitThemeName, springStatus, stripUnsafeMarkup, themeError, themeGate,
-  themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink, SPRING_DAYS, springCycleDays,
+  themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink, SPRING_DAYS, springCycleDays, dayTokens,
 } from '../js/common.js';
 
 const wish = normalizeWish({
@@ -255,6 +255,8 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');
   assert.equal(dayShortLabel('2027-01-29'), '腊月 二十三');
   assert.equal(dayShortLabel('2027-02-06'), '正月 初一');
+  assert.deepEqual(dayTokens('2027-01-29').map((t) => t.text), ['1月29日', '腊月', '二十三']);
+  assert.deepEqual(dayTokens('2027-02-06', { compact: true }).map((t) => t.text), ['正月', '初一']);
   assert.equal(dayLabel('2027-03-01'), '3月1日');
   assert.equal(dayEmoji('2027-02-06'), '🏮');
   const days = defaultDays(Date.parse('2026-12-18T00:00:00Z'));

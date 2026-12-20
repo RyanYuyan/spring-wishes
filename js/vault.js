@@ -8,8 +8,8 @@
  */
 
 import {
-  MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, codeShapeOk, dayEmoji, dayLabel,
-  defaultDays, dayShortLabel, errorText, normalizeCode, normalizeRecovery, parseRoomHash, roomConfig, roomKeyFromInput,
+  MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, codeShapeOk, dayEmoji, dayLabel, dayShortLabel,
+  defaultDays, errorText, normalizeCode, normalizeRecovery, parseRoomHash, roomConfig, roomKeyFromInput,
   roomLink, rpcErrorCode,
 } from './room-common.js';
 import { springCycleDays } from './common.js';
