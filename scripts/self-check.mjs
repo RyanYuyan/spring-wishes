@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import {
   decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
-  normalizeWish, parseWishHash, revealState, springStatus, stripUnsafeMarkup, themeError,
+  normalizeWish, parseWishHash, revealState, splitThemeName, springStatus, stripUnsafeMarkup, themeError, themeGate,
   themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink,
 } from '../js/common.js';
 
@@ -93,6 +93,18 @@ assert.equal(normalizeTheme('🎂'), null, '主题文字必填');
 assert.equal(normalizeTheme(''), null, '空值无效');
 assert.match(themeError('🎂 一二三四五六七八九'), /最多 8 个字/, '超长给出友好错误');
 assert.equal(themeError('🎂 生日'), '', '合法值无错误');
+assert.match(themeError('生日'), /建议开头先放一个 emoji/, '缺 emoji 的提示是建议语气');
+
+// emoji 不强制：没 emoji 第一次只提醒，第二次继续；真正非法的输入仍然拦截
+assert.equal(themeGate('生日'), 'warn', '无 emoji 第一次提醒');
+assert.equal(themeGate('生日', true), 'retry', '已提醒过，第二次继续');
+assert.equal(themeGate('🎂 生日'), 'ok', '合法主题直接通过');
+assert.equal(themeGate(''), 'ok', '空值走预设主题');
+assert.equal(themeGate('🎂 一二三四五六七八九'), 'invalid', '超长仍拦截');
+assert.equal(themeGate('🎂'), 'invalid', '只有 emoji 仍拦截');
+assert.equal(themeGate('生日', true), 'retry');
+assert.equal(splitThemeName('生日'), '生日');
+assert.equal(splitThemeName('🎂 生日'), null, '已有 emoji 不走提醒');
 
 const customWish = normalizeWish({ to: '妈妈', text: '生日快乐', theme: 'custom', themeEmoji: '🎂', themeName: '生日' });
 assert.equal(customWish.theme, 'custom');

@@ -4,7 +4,7 @@
  * 怎么用：index.html 自动加载，无需参数。
  */
 
-import { SPRING_DAYS, THEMES, hasUnsafeMarkup, nextSpringDate, normalizeTheme, normalizeWish, springStatus, themeError, wishLink } from './common.js';
+import { SPRING_DAYS, THEMES, hasUnsafeMarkup, nextSpringDate, normalizeTheme, normalizeWish, springStatus, themeError, themeGate, wishLink } from './common.js';
 import { roomConfig } from './room-common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -84,6 +84,16 @@ if (spring) dateInput.value = `${spring.getFullYear()}-${pad(spring.getMonth() +
 dateInput.min = new Date().toISOString().slice(0, 10);
 
 /* ---------- 表单提交 ---------- */
+const submitBtn = document.querySelector('#wish-form button[type="submit"]');
+const SUBMIT_TEXT = submitBtn.textContent;
+// 没填 emoji 不拦死：第一次点只提醒，按钮改成「忽略提醒，继续封存祝福」，再点才提交。
+// ponytail: 提醒状态只在缺 emoji 时保留；改回合法的自定义主题会复位。
+let emojiWarned = false;
+$('theme-custom').addEventListener('input', () => {
+  emojiWarned = false;
+  submitBtn.textContent = SUBMIT_TEXT;
+});
+
 $('wish-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const error = $('form-error');
@@ -96,11 +106,21 @@ $('wish-form').addEventListener('submit', (event) => {
     return;
   }
   const custom = customRaw.trim() ? normalizeTheme(customRaw) : null;
-  if (customRaw.trim() && !custom) {
+  const gate = themeGate(customRaw, emojiWarned);
+  if (gate === 'warn') {
+    // 只缺 emoji：不拦死，先温和提醒一次，按钮改成「忽略提醒，继续封存祝福」。
+    emojiWarned = true;
+    error.textContent = '没放 emoji 也没关系，主题会用默认的福气样式。';
+    submitBtn.textContent = '忽略提醒，继续封存祝福';
+    return;
+  }
+  if (gate === 'invalid') {
     error.textContent = themeError(customRaw);
     $('theme-custom').focus();
     return;
   }
+  emojiWarned = false;
+  submitBtn.textContent = SUBMIT_TEXT;
   const picked = custom ? 'custom' : (document.querySelector('input[name="theme"]:checked')?.value || 'fu');
   // 称呼/署名只是标题文字，不认 HTML；发现 <...> 标签片段就提示改写，别让它进分享链接。
   for (const [id, label] of [['to', '称呼'], ['from', '署名']]) {

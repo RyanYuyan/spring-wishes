@@ -110,12 +110,30 @@ export function normalizeTheme(value) {
   return { emoji: t.emoji, name: t.nameParts.join('') };
 }
 
+/** 有主题文字、但开头没放 emoji 时返回主题文字（用于「不强制 emoji」的温和提醒）；否则 null。 */
+export function splitThemeName(value) {
+  const parts = graphemes(stripUnsafeMarkup(String(value ?? '')).trim());
+  const name = parts.filter((g) => !isBlank(g) && !isEmoji(g));
+  if (!name.length || name.length > MAX_THEME_NAME || parts.some(isEmoji)) return null;
+  return name.join('');
+}
+
+/**
+ * 自定义主题的提交判定：
+ * 'ok' 无需处理；'warn' 只缺 emoji，第一次点先提醒；'retry' 已提醒过，继续提交；'invalid' 真非法（空、标签、超长等）。
+ */
+export function themeGate(value, warned = false) {
+  if (!String(value ?? '').trim() || normalizeTheme(value)) return 'ok';
+  if (!splitThemeName(value)) return 'invalid';
+  return warned ? 'retry' : 'warn';
+}
+
 /** 自定义主题输入框的友好错误文案；合法返回空串。 */
 export function themeError(value) {
   if (!String(value ?? '').trim()) return '写个主题吧，例如「🎂 生日」。';
   if (hasUnsafeMarkup(value)) return '主题里不能写 <...> 这类标签符号，直接写文字就好。';
   const t = splitTheme(value);
-  if (!t) return '开头先放一个 emoji，再空一格写主题，例如「🎂 生日」。';
+  if (!t) return '建议开头先放一个 emoji，再空一格写主题，例如「🎂 生日」。';
   if (!t.nameParts.length) return '再写点主题文字吧，例如「🎂 生日」。';
   if (t.nameParts.length > MAX_THEME_NAME) return `主题文字最多 ${MAX_THEME_NAME} 个字，emoji 不算哦。`;
   return '';

@@ -70,7 +70,29 @@ a { color: var(--gold-soft); }
 .skip-link:focus { left: 0; }
 
 /* ---------- 顶部：灯笼 + 标题 ---------- */
-.hero { text-align: center; padding-top: 0.5rem; }
+.hero { text-align: center; padding-top: 0.5rem; position: relative; }
+
+/* 返回首页：独立导航，固定在 hero 左上角，不压标题 */
+.hero-back {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  text-align: left;
+  z-index: 2;
+}
+.hero-back a {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 193, 78, 0.65);
+  background: rgba(122, 13, 18, 0.55);
+  color: #ffe7ad;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hero-back a:hover { background: rgba(122, 13, 18, 0.85); border-color: var(--gold); }
 
 .lanterns {
   display: flex;
@@ -188,12 +210,30 @@ summary:focus-visible {
 }
 .btn--ghost {
   --bg: transparent;
-  --fg: var(--gold-soft);
-  border: 1px solid rgba(242, 193, 78, 0.55);
+  --fg: #ffe7ad;
+  border: 1.5px solid rgba(242, 193, 78, 0.85);
   box-shadow: none;
 }
+/* 纸面板（浅底）里的描边按钮：金边看不清，改用深棕字 + 春节红边 */
+.panel .btn--ghost {
+  --fg: var(--red-deep);
+  border-color: rgba(179, 20, 27, 0.7);
+  background: rgba(255, 246, 230, 0.6);
+}
+.panel .btn--ghost:hover { background: rgba(242, 193, 78, 0.28); border-color: var(--red); }
 .btn--small { padding: 0.45rem 0.95rem; font-size: 0.88rem; }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+/* 禁用：不只靠透明度，保留虚线边和浅底，一眼看出点不了 */
+.btn:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  --bg: #e9d9bf;
+  --fg: #6b5347;
+  border: 1.5px dashed #a98a6a;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.btn:disabled.btn--ghost { --bg: transparent; --fg: #8a6a5a; border-color: #b39a80; }
 
 .actions {
   display: flex;
