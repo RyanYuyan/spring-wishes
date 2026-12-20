@@ -9,7 +9,7 @@
 
 import {
   MAX_DAYS, MAX_TITLE, STORE_KEYS, checkRoomPayload, codeShapeOk, dayEmoji, dayLabel,
-  defaultDays, errorText, normalizeCode, normalizeRecovery, parseRoomHash, roomConfig, roomKeyFromInput,
+  defaultDays, dayShortLabel, errorText, normalizeCode, normalizeRecovery, parseRoomHash, roomConfig, roomKeyFromInput,
   roomLink, rpcErrorCode,
 } from './room-common.js';
 import { springCycleDays } from './common.js';
@@ -110,7 +110,7 @@ function renderGrid(payload) {
     const cell = el('div', 'vault-cell');
     cell.dataset.day = day;
     const head = el('div', 'vault-cell-head');
-    head.append(el('span', 'vault-emoji', dayEmoji(day)), el('span', 'vault-day', dayLabel(day)));
+    head.append(el('span', 'vault-emoji', dayEmoji(day)), el('span', 'vault-day', dayShortLabel(day)));
     cell.append(head);
 
     const packets = el('div', 'vault-packets');
@@ -228,32 +228,41 @@ function vaultDays() {
   const left = cycle.filter((d) => d >= today);
   return left.length ? left : cycle;
 }
-function toggleForm(which) {
-  const register = $('register-form');
-  const recover = $('recover-form');
-  register.hidden = which !== 'register' || !register.hidden;
-  recover.hidden = which !== 'recover' || !recover.hidden;
-  $('register-toggle').setAttribute('aria-expanded', String(!register.hidden));
-  $('recover-toggle').setAttribute('aria-expanded', String(!recover.hidden));
-  (which === 'register' ? $('room-name') : $('recover-input'))?.focus();
-}
-$('register-toggle').addEventListener('click', () => toggleForm('register'));
-$('recover-toggle').addEventListener('click', () => toggleForm('recover'));
+const registerDialog = $('register-dialog');
+const recoverDialog = $('recover-dialog');
+$('register-toggle').addEventListener('click', () => {
+  registerDialog.showModal();
+  $('room-name').focus();
+});
+$('recover-toggle').addEventListener('click', () => {
+  recoverDialog.showModal();
+  $('recover-input').focus();
+});
+[registerDialog, recoverDialog].forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
 
 $('register-form').addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (event.submitter?.value === 'cancel') {
+    registerDialog.close();
+    return;
+  }
   const title = $('room-name').value.trim().slice(0, MAX_TITLE);
   if (!title) return showToast('给祝福储藏阁起个名字');
   const btn = $('create-btn');
   btn.disabled = true;
   try {
     const days = vaultDays();
-  const res = await rpc('room_create', { p_title: title, p_days: days });
+    const res = await rpc('room_create', { p_title: title, p_days: days });
     const owners = readStore(STORE_KEYS.owner, {});
     owners[res.room_key] = res.owner_key;
     writeStore(STORE_KEYS.owner, owners);
     roomKey = res.room_key;
     ownerSecret = res.owner_key;
+    registerDialog.close();
     $('vault-entry').hidden = true;
     $('created-panel').hidden = false;
     $('created-room-link').value = roomLink(res.room_key, location.href, { title: res.title });
@@ -267,9 +276,13 @@ $('register-form').addEventListener('submit', async (event) => {
   }
 });
 
-// 找回：直接填储藏阁码（链接 / 裸编号），有阁主恢复码时一并粘贴即可解锁管理。
+// 打开：直接填储藏阁码（链接 / 裸编号），有阁主恢复码时一并粘贴即可解锁管理。
 $('recover-form').addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (event.submitter?.value === 'cancel') {
+    recoverDialog.close();
+    return;
+  }
   const raw = $('recover-input').value.trim();
   if (!raw) return showToast('先输入您的祝福储藏阁码');
   const key = roomKeyFromInput(raw);
@@ -278,6 +291,7 @@ $('recover-form').addEventListener('submit', async (event) => {
   roomKey = key;
   ownerSecret = phraseMatch ? normalizeRecovery(phraseMatch[0]) : '';
   history.replaceState(null, '', `#r=${key}${ownerSecret ? '&o=1' : ''}`);
+  recoverDialog.close();
   if (ownerSecret) {
     try {
       await rpc('room_owner_recover', { p_room_key: key, p_recovery: ownerSecret });

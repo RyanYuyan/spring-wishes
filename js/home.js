@@ -7,6 +7,7 @@
 import { SPRING_DAYS, springCycleDays } from './common.js';
 
 const $ = (id) => document.getElementById(id);
+const compact = matchMedia('(max-width: 520px)').matches;
 
 // 首页收到来源/日期参数时，原样带到送礼页，老链接的参数不丢。
 $('cta-gift').href = 'room.html' + location.search;
@@ -21,7 +22,7 @@ SPRING_DAYS.forEach((item, i) => {
   btn.setAttribute('aria-label', `${item.day}，${item.hint}，去写祝福`);
   btn.innerHTML = '<span class="p-emoji" aria-hidden="true"></span><span class="p-day"></span><span class="p-hint"></span>';
   btn.querySelector('.p-emoji').textContent = item.emoji;
-  btn.querySelector('.p-day').textContent = item.day;
+  btn.querySelector('.p-day').textContent = compact ? item.short || item.day : item.day;
   btn.querySelector('.p-hint').textContent = item.hint;
   btn.addEventListener('click', () => {
     const params = new URLSearchParams(location.search);

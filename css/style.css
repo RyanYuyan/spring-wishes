@@ -292,7 +292,14 @@ summary:focus-visible {
 }
 .fu-pocket:hover { border-color: var(--gold); background: rgba(255, 246, 230, 0.16); transform: translateY(-2px); }
 .fu-pocket .p-emoji { font-size: 1.55rem; line-height: 1.2; }
-.fu-pocket .p-day { font-family: var(--serif); font-weight: 700; color: var(--gold-soft); }
+.p-day {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
 .fu-pocket .p-hint {
   font-size: 0.74rem;
   line-height: 1.45;
@@ -764,8 +771,9 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
   .pockets, .pockets--16 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (max-width: 379px) {
-  .pockets--16 { gap: 0.45rem; }
-  .pockets--16 .fu-pocket { padding: 0.55rem 0.2rem 0.5rem; }
+  .pockets--16 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .pockets--16 .fu-pocket { padding: 0.55rem 0.25rem 0.5rem; }
+  .pockets--16 .fu-pocket .p-day { font-size: 0.75rem; }
   .pockets--16 .fu-pocket .p-hint { font-size: 0.66rem; }
 }
 
@@ -777,12 +785,13 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.45rem; }
 .day-chip {
   position: relative;
-  display: inline-flex; align-items: center; gap: 0.3rem;
+  display: inline-flex; align-items: flex-start; gap: 0.3rem;
   min-height: 2.5rem; padding: 0.3rem 0.65rem;
-  border: 1.5px solid #e3c9a8; border-radius: 999px;
+  border: 1.5px solid #e3c9a8; border-radius: 0.9rem;
   background: #fffdf8; color: var(--ink); font-size: 0.88rem; cursor: pointer;
   min-width: 0; line-height: 1.35; text-align: left;
 }
+.day-text { min-width: 0; }
 .day-chip:has(input:checked) { background: var(--red); border-color: var(--red); color: #fff4d6; }
 .day-chip:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
 .day-chip input { position: absolute; opacity: 0; pointer-events: none; }
@@ -817,6 +826,29 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .vault-entry-actions { display: grid; gap: 0.7rem; }
 .vault-entry form { margin-top: 1rem; display: grid; gap: 0.7rem; }
 
+.entry-dialog {
+  width: min(430px, calc(100vw - 2rem));
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fffaf0, #fff1d6);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.entry-dialog::backdrop { background: rgba(34, 3, 6, 0.72); }
+.entry-dialog h2 { font-family: var(--serif); color: var(--red-deep); margin: 0 1.5rem 1rem 0; }
+.dialog-close {
+  float: right;
+  appearance: none;
+  width: 2.25rem; height: 2.25rem;
+  border: 1.5px solid rgba(179, 20, 27, 0.5);
+  border-radius: 50%;
+  background: #fffdf8;
+  color: var(--red-deep);
+  font-weight: 700;
+  cursor: pointer;
+}
+
 /* 储藏阁：木质外框 + 十六格 */
 .vault-bar { display: flex; align-items: center; justify-content: center; margin-top: 1.2rem; }
 .vault-title { font-family: var(--serif); color: var(--gold-soft); margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
@@ -845,7 +877,7 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
   box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.4), inset 0 -6px 12px rgba(107, 61, 28, 0.28);
 }
 .vault-cell-head { display: flex; align-items: center; gap: 0.2rem; font-size: 0.68rem; color: #4a2410; }
-.vault-day { font-weight: 700; overflow-wrap: anywhere; }
+.vault-day { font-weight: 700; white-space: nowrap; font-size: 0.7rem; letter-spacing: -0.02em; }
 .vault-packets { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
 .vault-empty { color: #8a6a4a; font-size: 0.7rem; }
 .vault-sealed { font-size: 0.66rem; color: #5a2a10; background: repeating-linear-gradient(135deg, #f3d9a8 0 6px, #e7c58c 6px 12px); border-radius: 6px; padding: 0.1rem 0.3rem; }

@@ -238,11 +238,18 @@ export function hasProfanity(text) {
   return PROFANITY_WORDS.test(flat);
 }
 
-/** 日期 → 「2月5日 · 除夕」。 */
+/** 日期 → 「2月5日 · 除夕」；农历短标签整体换行，不拆语义。 */
 export function dayLabel(iso) {
   const [, m, d] = String(iso).split('-').map(Number);
   const spring = springDayOf(iso);
-  return `${m}月${d}日${spring ? ` · ${spring.day}` : ''}`;
+  return `${m}月${d}日${spring ? ` · ${spring.short || spring.day}` : ''}`;
+}
+
+/** 日期 → 窄屏短标签，例如「腊月 二十八」「正月 初一」。 */
+export function dayShortLabel(iso) {
+  const spring = springDayOf(iso);
+  if (!spring) return `${Number(String(iso).slice(5, 7))}月${Number(String(iso).slice(8, 10))}日`;
+  return spring.short || spring.day;
 }
 
 /** 日期 → 福袋 emoji。 */

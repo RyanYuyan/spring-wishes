@@ -142,7 +142,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 // ---------- 共享房间纯逻辑 ----------
 {
   const {
-    checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, defaultDays, errorText, hasProfanity, roomKeyFromInput,
+    checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, dayShortLabel, defaultDays, errorText, hasProfanity, roomKeyFromInput,
     normalizeCode, normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, syncDrafts, todayISO,
   } = await import('../js/room-common.js');
 
@@ -252,7 +252,9 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.match(errorText('content_blocked'), /漏判或误判/);
 
   // 日期展示与默认日期
-  assert.equal(dayLabel('2027-02-05'), '2月5日 · 腊月三十（除夕）');
+  assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');
+  assert.equal(dayShortLabel('2027-01-29'), '腊月 二十三');
+  assert.equal(dayShortLabel('2027-02-06'), '正月 初一');
   assert.equal(dayLabel('2027-03-01'), '3月1日');
   assert.equal(dayEmoji('2027-02-06'), '🏮');
   const days = defaultDays(Date.parse('2026-12-18T00:00:00Z'));
@@ -260,8 +262,11 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(new Set(days).size, 16, '默认日期不重复');
   assert.deepEqual(days, springCycleDays(new Date('2026-12-18T00:00:00Z')), '与活动周期一致');
   assert.equal(SPRING_DAYS.length, 16, '十六个日期格');
-  assert.equal(SPRING_DAYS[0].hint, '祭灶');
-  assert.equal(SPRING_DAYS.at(-1).hint, '赏灯');
+  assert.equal(SPRING_DAYS[0].hint, '祭灶祈福');
+  assert.equal(SPRING_DAYS[6].hint, '蒸年食，团团圆');
+  assert.equal(SPRING_DAYS[7].day, '除夕');
+  assert.ok(!SPRING_DAYS.some((item) => /杀|血|肉/.test(item.hint)), '民俗介绍不含血腥措辞');
+  assert.equal(SPRING_DAYS.at(-1).hint, '赏灯团圆');
   assert.equal(roomKeyFromInput(`#r=${key}`), key, '裸 hash 也认');
   assert.equal(roomKeyFromInput(key), key, '裸编号也认');
   assert.equal(roomKeyFromInput(link), key, '完整链接也认');

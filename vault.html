@@ -28,26 +28,34 @@
     <section id="vault-entry" class="panel vault-entry" aria-labelledby="entry-title" hidden>
       <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
       <div class="vault-entry-actions">
-        <button id="register-toggle" class="btn btn--block" type="button" aria-expanded="false" aria-controls="register-form">🏮 注册我的祝福储藏阁</button>
-        <button id="recover-toggle" class="btn btn--ghost btn--block" type="button" aria-expanded="false" aria-controls="recover-form">🔑 找回我的祝福储藏阁</button>
+        <button id="register-toggle" class="btn btn--block" type="button" aria-haspopup="dialog">🏮 创建祝福储藏阁</button>
+        <button id="recover-toggle" class="btn btn--ghost btn--block" type="button" aria-haspopup="dialog">🔑 打开祝福储藏阁</button>
       </div>
+    </section>
 
-      <form id="register-form" hidden novalidate>
+    <dialog id="register-dialog" class="entry-dialog" aria-labelledby="register-dialog-title">
+      <form id="register-form" method="dialog" novalidate>
+        <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
+        <h2 id="register-dialog-title">创建祝福储藏阁</h2>
         <div class="field">
           <label for="room-name">给祝福储藏阁起个名字</label>
           <input id="room-name" type="text" maxlength="30" autocomplete="off" placeholder="我家的春晚祝福" required>
         </div>
-        <button id="create-btn" class="btn btn--block" type="submit">🏮 创建祝福储藏阁，生成链接</button>
+        <button id="create-btn" class="btn btn--block" type="submit" value="create">🚪 创建</button>
       </form>
+    </dialog>
 
-      <form id="recover-form" hidden novalidate>
+    <dialog id="recover-dialog" class="entry-dialog" aria-labelledby="recover-dialog-title">
+      <form id="recover-form" method="dialog" novalidate>
+        <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
+        <h2 id="recover-dialog-title">打开祝福储藏阁</h2>
         <div class="field">
           <label for="recover-input">祝福储藏阁码</label>
           <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入您的祝福储藏阁码">
-          <p class="hint">可以粘贴储藏阁链接；有阁主恢复码时，和链接一起粘贴即可解锁管理。</p>
         </div>
+        <button class="btn btn--block" type="submit" value="open">🧰 打开</button>
       </form>
-    </section>
+    </dialog>
 
     <!-- 创建成功：链接与恢复码只在这里显示 -->
     <section id="created-panel" class="panel" aria-labelledby="created-title" hidden>
