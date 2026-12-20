@@ -292,7 +292,7 @@ $('register-form').addEventListener('submit', async (event) => {
     ownerSecret = res.owner_key;
     registerDialog.close();
     $('vault-entry').hidden = true;
-    $('created-panel').hidden = false;
+    $('created-panel').showModal();
     $('created-room-link').value = roomLink(res.room_key, location.href, { title: res.title });
     $('created-owner-link').value = roomLink(res.room_key, location.href, { owner: true, title: res.title });
     // 恢复短语只返回这一次：只显示，不写入 URL、不写进本机存储。
@@ -361,8 +361,14 @@ $('copy-created-room').addEventListener('click', () => copy($('created-room-link
 $('copy-created-owner').addEventListener('click', () => copy($('created-owner-link').value, '阁主专属链接已复制，自己收好'));
 $('copy-created-recovery').addEventListener('click', () => copy($('created-recovery').value, '恢复码已复制，自己收好'));
 $('go-room').addEventListener('click', () => {
+  $('created-panel').close();
   const key = roomKeyFromInput($('created-room-link').value);
   location.href = `vault.html#r=${key}&o=1`;
+});
+// 关闭创建成功弹窗：收起弹窗并进入储藏阁视图（链接与找寻码只显示这一次）。
+$('created-panel').addEventListener('close', () => {
+  if (roomKey) loadVault();
+  else $('vault-entry').hidden = false;
 });
 // 切换储藏阁：回到只显示「创建 / 打开」入口的状态，本机记住的 key 不受影响。
 $('switch-vault').addEventListener('click', () => {
