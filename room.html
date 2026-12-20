@@ -3,209 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>红包储藏阁 · 多人一起写，到期一起看</title>
-  <meta name="description" content="一个链接，多人写祝福红包，跨设备同步，到期才揭晓。">
+  <title>准备一个祝福红包 · 春节寄语</title>
+  <meta name="description" content="拿到朋友的祝福储藏阁链接后，在这里写下祝福红包。">
   <meta name="theme-color" content="#7a0d12">
   <meta name="robots" content="noindex">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧧</text></svg>">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="gift">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <main id="main" class="wrap">
     <header class="hero">
       <nav class="hero-back" aria-label="返回首页"><a href="index.html">← 回首页</a></nav>
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
-      <p class="kicker">新春 · 红包储藏阁</p>
-      <h1 id="room-title">红包储藏阁</h1>
+      <h1>准备一个祝福红包</h1>
     </header>
 
     <div id="config-error" class="panel config-error" role="alert" hidden>
-      红包储藏阁暂时还没开放。单条红包不受影响，回首页就能继续送祝福。
+      祝福储藏阁暂时还没开放，稍后再试。
     </div>
 
-    <!-- 没有储藏阁链接时：先分清楚「给朋友送祝福」和「我的储藏阁」 -->
-    <section id="create-panel" class="panel" aria-labelledby="create-title" hidden>
-      <h2 id="create-title">红包储藏阁</h2>
-      <div class="mode-switch" role="group" aria-label="选择要做什么">
-        <button id="mode-gift" class="mode-btn" type="button" aria-pressed="true">🧧 给朋友送祝福</button>
-        <button id="mode-mine" class="mode-btn" type="button" aria-pressed="false">🏮 我的红包储藏阁</button>
-      </div>
+    <section class="panel" aria-labelledby="gift-title">
+      <h2 id="gift-title">送给朋友</h2>
+      <form id="gift-form" novalidate>
+        <div class="field">
+          <label for="gift-link">朋友的祝福储藏阁链接<span class="req" aria-hidden="true">*</span></label>
+          <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴朋友的祝福储藏阁链接" required>
+          <p id="gift-room-title" class="hint" role="status"></p>
+        </div>
 
-      <div id="gift-panel">
-        <p class="hint">朋友把储藏阁链接发给你了？粘贴链接打开，就能在里面的日期写下祝福并送出红包。</p>
-        <form id="gift-form" novalidate>
+        <div class="row-2">
           <div class="field">
-            <label for="gift-link">朋友发来的储藏阁链接</label>
-            <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="https://…/room.html#r=…" required>
+            <label for="to">称呼<span class="req" aria-hidden="true">*</span></label>
+            <input id="to" name="to" type="text" maxlength="20" autocomplete="off" placeholder="辛苦的老几 / 亲爱的妈妈" required>
           </div>
-          <p id="gift-error" class="error" role="alert"></p>
-          <div class="fieldset-row">
-            <button id="gift-btn" class="btn" type="submit">🧧 打开并送祝福</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="mine-panel" hidden>
-        <p class="hint">开一个自己的储藏阁：一个链接发给家人朋友，大家各自写祝福，到期一起揭晓。</p>
-        <form id="create-form" novalidate>
           <div class="field">
-            <label for="room-name">给储藏阁起个名字</label>
-            <input id="room-name" type="text" maxlength="30" autocomplete="off" placeholder="我家的春晚祝福" required>
+            <label for="from">署名<span class="req" aria-hidden="true">*</span></label>
+            <input id="from" name="from" type="text" maxlength="20" autocomplete="off" placeholder="想你的小周 / 心疼你的梅" required>
           </div>
-          <fieldset class="day-picker-field">
-            <legend>选日期（1–9 天，可多选）</legend>
-            <div id="day-picker" class="chips"></div>
-          </fieldset>
-          <div class="fieldset-row">
-            <button id="create-btn" class="btn" type="submit">🏮 创建储藏阁，生成链接</button>
+        </div>
+
+        <div class="field">
+          <label for="text">寄语<span class="req" aria-hidden="true">*</span></label>
+          <textarea id="text" name="text" maxlength="1500" placeholder="新年好！愿你这一年……" required></textarea>
+          <div id="counter" class="counter">0 / 1500</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">揭晓日期<span class="req" aria-hidden="true">*</span></span>
+          <div id="day-grid" class="day-grid" role="radiogroup" aria-label="揭晓日期"></div>
+        </div>
+
+        <fieldset class="theme-picker">
+          <legend>红包主题<span class="req" aria-hidden="true">*</span></legend>
+          <div id="theme-row" class="theme-row"></div>
+          <div class="field theme-custom">
+            <label for="theme-custom">🎨 自定义</label>
+            <input id="theme-custom" type="text" autocomplete="off" enterkeyhint="done" placeholder="🎂 生日快乐、🌕 团圆夜">
           </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- 创建成功 -->
-    <section id="created-panel" class="panel" aria-labelledby="created-title" hidden>
-      <h2 id="created-title">我的红包储藏阁建好了</h2>
-      <div class="field">
-        <label for="created-room-link">储藏阁链接（发给家人朋友）</label>
-        <input id="created-room-link" type="text" readonly>
-      </div>
-      <div class="fieldset-row">
-        <button id="copy-created-room" class="btn btn--small" type="button">🔗 复制分享链接</button>
-        <button id="go-room" class="btn btn--small btn--ghost" type="button">进入储藏阁</button>
-      </div>
-      <div class="field owner-only">
-        <label for="created-owner-link">阁主专属链接（只给自己，能管理储藏阁和删除）</label>
-        <input id="created-owner-link" type="text" readonly>
-      </div>
-      <div class="fieldset-row owner-only">
-        <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制阁主专属链接</button>
-      </div>
-      <div class="field recovery-box">
-        <label for="created-recovery">阁主恢复码（跨设备找回，只显示这一次）</label>
-        <input id="created-recovery" type="text" readonly>
-        <div class="fieldset-row">
-          <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">🗝 复制恢复码</button>
-        </div>
-        <p class="hint">换设备或清缓存后，用这串恢复码解锁阁主视图。请自行保存。</p>
-      </div>
-    </section>
-
-    <!-- 储藏阁视图：主行动是送祝福；「我的红包储藏阁」是单独的个人空间 -->
-    <div id="room-view" hidden>
-      <section id="join-panel" class="panel" aria-labelledby="join-title" hidden>
-        <h2 id="join-title">送给这里的祝福</h2>
-        <p id="join-owner-hint" class="hint" hidden>你是阁主：可以改标题、日期、写策略，设置公开或删除储藏阁。揭晓后你能看到全部正文。</p>
-        <div class="field">
-          <label for="nickname">你的昵称</label>
-          <input id="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="小周">
-        </div>
-        <p class="hint">昵称会显示在祝福上，最多 20 字。存在本机，下次自动填。</p>
-      </section>
-
-      <section aria-labelledby="days-title">
-        <h2 id="days-title" class="section-title">挑一天，写下祝福</h2>
-        <p class="section-note">未揭晓的红包不显示内容；到期后按身份显示。日期属于每个红包，一天可以写多个。</p>
-        <ul id="days" class="days"></ul>
-      </section>
-
-      <section id="drafts-panel" class="panel" aria-labelledby="drafts-title" hidden>
-        <h2 id="drafts-title">我的红包草稿</h2>
-        <p class="hint">待确认 / 被拒的红包正文与确认码只在本机浏览器。清缓存或换设备就找不回。想长期保存，可以 <a id="go-own-room" href="room.html#mine">开一个自己的红包储藏阁</a>。</p>
-        <div id="drafts" class="wishes"></div>
-      </section>
-
-      <div class="space-divider" role="separator" aria-hidden="true"><span>🏮 我的红包储藏阁</span></div>
-
-      <section id="share-panel" class="panel personal-space" aria-labelledby="share-title" hidden>
-        <h2 id="share-title">分享这个储藏阁</h2>
-        <div class="field">
-          <label for="share-link">储藏阁链接</label>
-          <input id="share-link" type="text" readonly>
-        </div>
-        <div class="fieldset-row">
-          <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
-        </div>
-        <div id="owner-link-row" class="field owner-only" hidden>
-          <label for="owner-link">阁主专属链接（管理和删除用，别分享）</label>
-          <input id="owner-link" type="text" readonly>
-        </div>
-        <div class="fieldset-row">
-          <button id="copy-owner-link" class="btn btn--small btn--ghost" type="button" hidden>🔑 复制阁主专属链接</button>
-        </div>
-      </section>
-
-      <section id="recover-panel" class="panel personal-space" aria-labelledby="recover-title">
-        <h2 id="recover-title">我是阁主</h2>
-        <p class="hint" style="margin-bottom:0.6rem">在别的设备上？输入创建储藏阁时拿到的阁主恢复码（如 snowy-bell-42）解锁管理。阁主只在揭晓后能看全部正文。</p>
-        <form id="recover-form">
-          <div class="field">
-            <label for="recover-input">阁主恢复码</label>
-            <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="snowy-bell-42">
-          </div>
-          <div class="fieldset-row">
-            <button class="btn btn--small" type="submit">🔓 解锁阁主视图</button>
-          </div>
-        </form>
-      </section>
-
-      <section id="owner-panel" class="panel owner-only personal-space" aria-labelledby="owner-title-label" hidden>
-        <h2 id="owner-title-label">阁主设置</h2>
-        <p id="owner-preview" class="hint"></p>
-        <div class="field">
-          <label for="owner-title">储藏阁名</label>
-          <input id="owner-title" type="text" maxlength="30">
-        </div>
-        <div class="field">
-          <label for="owner-policy">谁能写祝福</label>
-          <select id="owner-policy">
-            <option value="open">任何人都可以写</option>
-            <option value="approval">先给我确认（发帖人把 6 位确认码发给我）</option>
-          </select>
-        </div>
-        <fieldset class="day-picker-field">
-          <legend>储藏阁的日期（旧版入口；现在日期跟着每条红包走）</legend>
-          <div id="owner-days" class="chips"></div>
         </fieldset>
+
+        <p id="form-error" class="error" role="alert"></p>
+
         <div class="fieldset-row">
-          <button id="owner-save" class="btn btn--small" type="button">保存</button>
-          <button id="owner-delete" class="btn btn--small btn--danger" type="button">删除储藏阁</button>
+          <button class="btn" type="submit">🧧 封存祝福，送出红包</button>
+          <button class="btn btn--ghost" type="reset">清空</button>
         </div>
-        <label class="chip"><input id="owner-public" type="checkbox"> 到期后允许其他访客看公开的祝福（双方都同意才可见）</label>
-      </section>
+      </form>
+    </section>
 
-      <section id="review-panel" class="panel owner-only personal-space" aria-labelledby="review-title" hidden>
-        <h2 id="review-title">按确认码审核</h2>
-        <p class="hint" style="margin-bottom:0.6rem">发帖人会把 6 位确认码发给你（不含 0/O/1/I/L）。<span id="owner-pending"></span>批准后红包进入储藏阁；拒绝后发帖人本机会收到通知，草稿仍归他。</p>
-        <form id="review-form">
-          <div class="field">
-            <label for="review-code">确认码</label>
-            <input id="review-code" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="AB23CD">
-          </div>
-          <div class="fieldset-row">
-            <button class="btn btn--small" type="submit" value="approve">✅ 批准</button>
-            <button class="btn btn--small btn--danger" type="submit" value="reject">✖ 拒绝</button>
-          </div>
-        </form>
-      </section>
-    </div>
-
-    <section id="room-error" class="panel" role="alert" hidden></section>
+    <section id="drafts-panel" class="panel" aria-labelledby="drafts-title" hidden>
+      <h2 id="drafts-title">我的红包草稿</h2>
+      <p class="hint">待确认 / 被拒的红包正文与确认码只在本机浏览器。清缓存或换设备就找不回。</p>
+      <div id="drafts" class="wishes"></div>
+    </section>
 
     <details class="help">
       <summary>常见问题与安全说明</summary>
       <ul>
-        <li>红包在揭晓日期之前打不开，谁也不显示正文，连写祝福的人自己也不行。到日子一起揭晓。</li>
-        <li>揭晓后：阁主能看到全部祝福；写祝福的人能看到自己写的那条。想让其他访客也看到，需要写的人和阁主都同意公开。目前还不会向全站推送。</li>
-        <li>红包送出后不能修改、也不能删除。写着「私密回执」的那串信息只在本机，换设备或清缓存就找不回了。</li>
-        <li>不文明用语会自动检查，可能漏判或误判，不是百分之百。</li>
-        <li>储藏阁链接是一串随机字符，别人猜不到；但拿到链接的人都能加入。</li>
-        <li>阁主恢复码请自己抄好，输错太多次会被暂时限速。红包在送出前可以随便改。</li>
-        <li>传输过程有加密保护。不过链接会被拿到的人看到内容，网络服务商等中间环节也可能看到，请不要写密码、身份证号等敏感信息。</li>
-        <li>这是给家人朋友的惊喜，不是加密保险箱。</li>
-        <li>免费服务长期没人用会被暂停，届时链接要等恢复后才能打开。</li>
+        <li>红包封存到你选的那天，到日子之前只显示“祝福已封存”，看不到内容，连你自己也看不到。</li>
+        <li>红包送出后不能修改、也不能删除，请在送出前检查一遍。</li>
+        <li>需要阁主确认的储藏阁，送出后会给你一个 6 位确认码，把它发给阁主即可。</li>
+        <li>链接很长是正常的，转发时请用「复制链接」按钮，不要手选地址栏。</li>
+        <li>传输过程有加密保护，但拿到链接的人最终能看到内容，请不要写密码、身份证号等敏感信息。</li>
       </ul>
     </details>
 
@@ -216,7 +97,6 @@
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <!-- 部署时填写 js/room-config.js；不要把任何密钥提交到仓库。 -->
   <script src="js/room-config.js"></script>
   <script
     src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"

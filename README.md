@@ -34,17 +34,19 @@ node scripts/self-check.mjs   # 纯逻辑：编解码往返、封存/揭晓、�
 ## 目录
 
 ```
-index.html        首页：福袋 / 送祝福红包 / 红包储藏阁入口
+index.html        首页：欢迎语 / 两个入口 / 16 个祝福储藏阁格子
 card.html         红包页：#d= 解析 → 封存或揭晓
-room.html         红包储藏阁页：创建 / 写多个祝福红包 / 到期揭晓 / 阁主设置
+room.html         送礼页：粘贴朋友的储藏阁链接，写祝福红包
+vault.html        我的祝福储藏阁：注册 / 找回 / 十六格储藏阁 / 阁主管理
 css/style.css     红金主题、动画（尊重 prefers-reduced-motion）
 js/common.js      编解码、春节日期、主题配置
 js/home.js        首页交互
 js/card.js        红包页交互
 js/envelope.js    红包揭晓组件 + 烟花
-js/room-common.js 红包储藏阁纯逻辑（配置、校验、payload 检查、文案）
-js/room.js        红包储藏阁页交互（Supabase RPC）
-js/room-config.js 红包储藏阁的 Supabase 地址与 anon key（部署时填写，留空则页面提示未配置）
+js/room-common.js 祝福储藏阁纯逻辑（配置、校验、payload 检查、文案）
+js/room.js        送礼页交互（Supabase RPC）
+js/vault.js       我的祝福储藏阁页交互（Supabase RPC）
+js/room-config.js 祝福储藏阁的 Supabase 地址与公开 key（部署时填写，留空则页面提示未配置）
 supabase/migrations/*.sql  建表 + RPC + RLS（按时间戳顺序在 SQL Editor 执行）
 supabase/tests/room.sql  数据库集成自检（需本地临时 PostgreSQL，见 README）
 scripts/self-check.mjs  无框架自检
@@ -52,7 +54,7 @@ vercel.json       静态部署配置
 DEPLOY.md         部署与域名说明
 ```
 
-## 红包储藏阁（可选，多人一个链接）
+## 祝福储藏阁（可选，多人一个链接）
 
 `room.html` 是「一个房间链接，多人认领不同日期、一天可写多条祝福，跨设备同步，到期回看」的模式。它需要你自己的 Supabase 免费项目；**没有配置时房间页只显示配置提示，不会假装能用**，`index.html` 的静态单条红包完全不受影响。
 

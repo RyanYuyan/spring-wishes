@@ -16,17 +16,25 @@ const EVE_DATES = [
 ];
 const DAY = 86400000;
 
-// 除夕到元宵的九只福袋
+// 从腊月二十三到正月初七，再加元宵，一共十六天。
+// offset 是相对除夕的天数：除夕 0，腊月二十三 -7，元宵 +14。
 export const SPRING_DAYS = [
-  { day: '除夕', emoji: '🧧', hint: '守岁团圆，辞旧迎新。今晚的红包，记得留一只给明年。' },
-  { day: '初一', emoji: '🏮', hint: '拜年问好，开门大吉。第一句话，要说给最想见的人。' },
-  { day: '初二', emoji: '🍊', hint: '回娘家，走亲戚。橘子要成双，祝福要成串。' },
-  { day: '初三', emoji: '🌸', hint: '小年朝，宜睡到自然醒。把去年的疲惫留在昨天。' },
-  { day: '初四', emoji: '🥟', hint: '灶神回人间。饺子下锅，好事上桌。' },
-  { day: '初五', emoji: '🪙', hint: '迎财神。愿你新的一年，忙有所得，钱包有余。' },
-  { day: '初六', emoji: '🎆', hint: '送穷日。把不顺心的事，都放成一场烟花。' },
-  { day: '初七', emoji: '🍡', hint: '人日，人人过生日。祝你健康，也祝你被爱。' },
-  { day: '元宵', emoji: '🏮', hint: '花灯如昼，汤圆正甜。年过完了，团圆还要继续。' },
+  { day: '腊月二十三', emoji: '🍬', hint: '祭灶', offset: -7 },
+  { day: '腊月二十四', emoji: '🧹', hint: '扫尘', offset: -6 },
+  { day: '腊月二十五', emoji: '🍲', hint: '做豆腐', offset: -5 },
+  { day: '腊月二十六', emoji: '🥩', hint: '备肉食', offset: -4 },
+  { day: '腊月二十七', emoji: '🐔', hint: '杀鸡备菜', offset: -3 },
+  { day: '腊月二十八', emoji: '🫓', hint: '发面', offset: -2 },
+  { day: '腊月二十九', emoji: '🥟', hint: '蒸面食', offset: -1 },
+  { day: '腊月三十（除夕）', emoji: '🧧', hint: '守岁', offset: 0 },
+  { day: '正月初一', emoji: '🏮', hint: '拜年', offset: 1 },
+  { day: '正月初二', emoji: '🍊', hint: '回娘家', offset: 2 },
+  { day: '正月初三', emoji: '🌸', hint: '探亲', offset: 3 },
+  { day: '正月初四', emoji: '🥟', hint: '迎灶神', offset: 4 },
+  { day: '正月初五', emoji: '🪙', hint: '迎财神', offset: 5 },
+  { day: '正月初六', emoji: '🎆', hint: '送穷', offset: 6 },
+  { day: '正月初七', emoji: '🍡', hint: '人日', offset: 7 },
+  { day: '元宵', emoji: '🏮', hint: '赏灯', offset: 14 },
 ];
 
 export const THEMES = {
@@ -35,6 +43,9 @@ export const THEMES = {
   yuan: { name: '团圆', emoji: '🏮', seal: '圆' },
   ping: { name: '平安', emoji: '🍊', seal: '安' },
   cai: { name: '发财', emoji: '🪙', seal: '财' },
+  xi: { name: '喜乐', emoji: '🎉', seal: '喜' },
+  shou: { name: '长寿', emoji: '🍑', seal: '寿' },
+  xue: { name: '学业', emoji: '📚', seal: '学' },
 };
 
 function midnight(date) {
@@ -163,14 +174,30 @@ export function normalizeWish(raw) {
   };
 }
 
-/** 日期 → 春节第几天 { day, emoji, hint }；不在除夕到元宵之间返回 null。 */
+/** 日期 → 春节第几天 { day, emoji, hint, offset }；不在腊月二十三到元宵之间返回 null。 */
 export function springDayOf(value) {
   const d = value instanceof Date ? midnight(value) : parseISO(String(value).slice(0, 10));
   for (const iso of EVE_DATES) {
     const off = Math.round((d - parseISO(iso)) / DAY);
-    if (off >= 0 && off < SPRING_DAYS.length) return SPRING_DAYS[off];
+    const hit = SPRING_DAYS.find((s) => s.offset === off);
+    if (hit) return hit;
   }
   return null;
+}
+
+/** 当前活动周期的十六天（yyyy-mm-dd），除夕取最近或下一个除夕；固定周期，不接农历库。 */
+export function springCycleDays(now = new Date()) {
+  const status = springStatus(now);
+  let eve = status.eve;
+  if (!eve) {
+    for (const iso of EVE_DATES) {
+      const d = parseISO(iso);
+      if (d >= midnight(now)) { eve = d; break; }
+    }
+  }
+  if (!eve) eve = parseISO(EVE_DATES[EVE_DATES.length - 1]);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return SPRING_DAYS.map((s) => iso(new Date(eve.getFullYear(), eve.getMonth(), eve.getDate() + s.offset)));
 }
 
 /** 下次春节（初一）的日期；已过元宵则取下一年的除夕次日。 */

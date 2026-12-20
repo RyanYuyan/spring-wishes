@@ -4,10 +4,10 @@
  * 怎么用：room.html 通过 js/room.js 引入；Node 可直接 import（无 DOM 依赖，localStorage 需自备）。
  */
 
-import { MAX_NAME, MAX_TEXT, SPRING_DAYS, springDayOf } from './common.js';
+import { MAX_NAME, MAX_TEXT, SPRING_DAYS, springCycleDays, springDayOf } from './common.js';
 
 export const MAX_TITLE = 30;
-export const MAX_DAYS = 9;
+export const MAX_DAYS = 16;
 
 // 部署时在 room.html 的 <head> 里设置；也可以用 ?supabase=https://xxx.supabase.co 临时试用。
 export const SUPABASE_URL = globalThis.SPRING_WISHES_SUPABASE?.url || '';
@@ -98,6 +98,21 @@ export function parseRoomHash(hash = '') {
   const roomKey = (q.get('r') || '').toLowerCase();
   if (!/^[0-9a-f]{32}$/.test(roomKey)) return null;
   return { roomKey, owner: q.get('o') === '1', title: (q.get('t') || '').slice(0, MAX_TITLE) };
+}
+
+/** 用户粘贴的内容 → 储藏阁 key：完整链接、裸 hash、或 32 位裸编号都认。 */
+export function roomKeyFromInput(value = '') {
+  const s = String(value ?? '').trim();
+  if (!s) return null;
+  if (/^[0-9a-f]{32}$/i.test(s)) return s.toLowerCase();
+  try {
+    const url = new URL(s);
+    const parsed = parseRoomHash(url.hash);
+    if (parsed) return parsed.roomKey;
+  } catch {
+    /* 不是完整 URL，继续按裸 hash 解析 */
+  }
+  return parseRoomHash(s.startsWith('#') ? s : `#${s}`)?.roomKey || null;
 }
 
 /** 32 字节随机数的十六进制（浏览器用 crypto；Node 自检用 webcrypto）。 */
@@ -240,8 +255,7 @@ export function todayISO(now = Date.now()) {
   return new Date(now + 8 * 3600000).toISOString().slice(0, 10);
 }
 
-/** 最近九天的默认日期：从今天起连续九天。 */
+/** 最近十六天的默认日期：当前活动周期，从腊月二十三到元宵。 */
 export function defaultDays(now = Date.now()) {
-  const start = Date.parse(todayISO(now));
-  return Array.from({ length: MAX_DAYS }, (_, i) => new Date(start + i * 86400000).toISOString().slice(0, 10));
+  return springCycleDays(new Date(now));
 }

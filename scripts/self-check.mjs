@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {
   decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
   normalizeWish, parseWishHash, revealState, splitThemeName, springStatus, stripUnsafeMarkup, themeError, themeGate,
-  themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink,
+  themeKey, themeOf, themeOfWish, untilText, wishFromInput, wishLink, SPRING_DAYS, springCycleDays,
 } from '../js/common.js';
 
 const wish = normalizeWish({
@@ -142,7 +142,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 // ---------- 共享房间纯逻辑 ----------
 {
   const {
-    checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, defaultDays, errorText, hasProfanity,
+    checkRoomPayload, cleanBody, cleanNickname, cleanToken, codeShapeOk, dayEmoji, dayLabel, defaultDays, errorText, hasProfanity, roomKeyFromInput,
     normalizeCode, normalizeRecovery, parseRoomHash, randomKey, randomUUID, roomConfig, roomLink, rpcErrorCode, syncDrafts, todayISO,
   } = await import('../js/room-common.js');
 
@@ -252,12 +252,20 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.match(errorText('content_blocked'), /漏判或误判/);
 
   // 日期展示与默认日期
-  assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');
+  assert.equal(dayLabel('2027-02-05'), '2月5日 · 腊月三十（除夕）');
   assert.equal(dayLabel('2027-03-01'), '3月1日');
   assert.equal(dayEmoji('2027-02-06'), '🏮');
   const days = defaultDays(Date.parse('2026-12-18T00:00:00Z'));
-  assert.equal(days.length, 9);
-  assert.equal(new Set(days).size, 9, '默认日期不重复');
+  assert.equal(days.length, 16, '默认是腊月二十三到元宵共十六天');
+  assert.equal(new Set(days).size, 16, '默认日期不重复');
+  assert.deepEqual(days, springCycleDays(new Date('2026-12-18T00:00:00Z')), '与活动周期一致');
+  assert.equal(SPRING_DAYS.length, 16, '十六个日期格');
+  assert.equal(SPRING_DAYS[0].hint, '祭灶');
+  assert.equal(SPRING_DAYS.at(-1).hint, '赏灯');
+  assert.equal(roomKeyFromInput(`#r=${key}`), key, '裸 hash 也认');
+  assert.equal(roomKeyFromInput(key), key, '裸编号也认');
+  assert.equal(roomKeyFromInput(link), key, '完整链接也认');
+  assert.equal(roomKeyFromInput('随便一段文字'), null);
   assert.match(todayISO(Date.parse('2026-12-18T00:00:00Z')), /^2026-12-18$/);
 }
 

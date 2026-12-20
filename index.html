@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>春节寄语 · 把祝福封进红包，春节当天揭晓</title>
-  <meta name="description" content="免费的春节寄语网站：写一句新年祝福，封进惊喜祝福红包，选好揭晓的日子，发给朋友和家人。无需注册，无需下载。">
+  <title>惊喜红包祝福 · 春节寄语</title>
+  <meta name="description" content="把新年祝福封进红包，选好揭晓的日子，发给朋友和家人。">
   <meta name="theme-color" content="#7a0d12">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧧</text></svg>">
   <link rel="stylesheet" href="css/style.css">
@@ -15,79 +15,18 @@
   <main id="main" class="wrap">
     <header class="hero">
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
-      <p class="kicker">新春 · 寄语</p>
-      <h1>惊喜祝福红包</h1>
-      <p id="countdown" class="countdown">正在数着日子……</p>
-      <p class="lede">写一句祝福和愿望给朋友、给家人、给自己，装进红包，选好日子揭晓。</p>
-      <div class="actions">
-        <a class="btn" href="#write">🧧 我要给朋友送祝福</a>
-        <a class="btn btn--ghost" href="room.html">🏮 打开我的红包储藏阁</a>
+      <h1>惊喜红包祝福</h1>
+      <div class="actions actions--stack">
+        <a id="cta-gift" class="btn" href="room.html">🧧 我要给朋友送祝福</a>
+        <a class="btn btn--ghost" href="vault.html">🏮 打开我的祝福储藏阁</a>
       </div>
-      <p id="shared-status" class="mode-note" role="status"></p>
     </header>
 
     <section aria-labelledby="pockets-title">
-      <h2 id="pockets-title" class="section-title">九只福袋</h2>
-      <p class="section-note">从除夕到元宵，一天一只。点一只福袋，就按那天的口吻开始写。</p>
-      <div id="pockets" class="pockets"></div>
+      <h2 id="pockets-title" class="section-title">16个祝福储藏阁</h2>
+      <div id="pockets" class="pockets pockets--16"></div>
     </section>
-
-    <section id="write" class="panel" aria-labelledby="write-title">
-      <h2 id="write-title">准备一个祝福红包</h2>
-      <form id="wish-form" novalidate>
-        <div class="row-2">
-          <div class="field">
-            <label for="to">称呼</label>
-            <input id="to" name="to" type="text" maxlength="20" autocomplete="off" placeholder="辛苦的老几 / 亲爱的妈妈" required>
-          </div>
-          <div class="field">
-            <label for="from">署名</label>
-            <input id="from" name="from" type="text" maxlength="20" autocomplete="off" placeholder="想你的小周 / 心疼你的梅">
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="text">寄语</label>
-          <textarea id="text" name="text" maxlength="1500" placeholder="新年好！愿你这一年……" required></textarea>
-          <div id="counter" class="counter">0 / 1500</div>
-        </div>
-
-        <div class="field">
-          <label for="open-date">揭晓日期</label>
-          <input id="open-date" name="openAt" type="date">
-        </div>
-
-        <fieldset class="theme-picker">
-          <legend>红包主题</legend>
-          <!-- 主题选项由 js/home.js 根据 THEMES 生成 -->
-        </fieldset>
-
-        <p id="form-error" class="error" role="alert"></p>
-
-        <div class="fieldset-row">
-          <button class="btn" type="submit">🧧 封存祝福，生成红包链接</button>
-          <button class="btn btn--ghost" type="reset">清空</button>
-        </div>
-      </form>
-    </section>
-
-    <details class="help">
-      <summary>常见问题</summary>
-      <ul>
-        <li>红包封存到你选的那天，到日子之前只显示“祝福已封存”，看不到内容。</li>
-        <li>链接很长是正常的，转发时请用「复制链接」按钮，不要手选地址栏。</li>
-        <li>想长期保存，请自己收藏红包链接。红包储藏阁是一个多人共用的收藏空间，目前还没开放。</li>
-        <li>请勿在寄语里填写密码、身份证号等敏感信息，拿到链接的人最终都能看到。</li>
-      </ul>
-    </details>
-
-    <footer class="foot">
-      <p class="knot" aria-hidden="true">🏮 ✦ 🧧 ✦ 🏮</p>
-      <p>春节寄语 · 祝你新春快乐，万事顺意</p>
-    </footer>
   </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="js/home.js"></script>
 </body>
 </html>

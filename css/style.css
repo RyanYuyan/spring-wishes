@@ -350,7 +350,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .row-2 { display: grid; gap: 0.95rem; }
 @media (min-width: 560px) { .row-2 { grid-template-columns: 1fr 1fr; } }
 
-.theme-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; padding: 0; margin: 0 0 0.95rem; }
+.theme-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; padding: 0; margin: 0 0 0.95rem; min-width: 0; }
 .theme-picker legend { font-weight: 700; font-size: 0.92rem; color: var(--red-deep); margin-bottom: 0.35rem; }
 .theme-picker label {
   display: inline-flex;
@@ -373,6 +373,7 @@ textarea { min-height: 6.5rem; resize: vertical; }
   flex: 1 1 100%;
   margin: 0.35rem 0 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
   gap: 0.4rem;
   padding: 0.55rem 0.7rem 0.6rem;
@@ -748,3 +749,166 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
   background: linear-gradient(90deg, transparent, rgba(242, 193, 78, 0.5), transparent);
 }
 .personal-space { border: 1px dashed rgba(242, 193, 78, 0.45); }
+
+/* ============================================================
+ * 三页信息架构：欢迎页 / 送礼页 / 我的祝福储藏阁
+ * ============================================================ */
+
+/* 首页：两个入口纵向排列，窄屏也完整 */
+.actions--stack { flex-direction: column; align-items: stretch; max-width: 22rem; margin-inline: auto; }
+.actions--stack .btn { width: 100%; }
+
+/* 十六个祝福储藏阁：4 × 4 等宽等高，文字完整换行 */
+.pockets, .pockets--16 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+@media (min-width: 640px) {
+  .pockets, .pockets--16 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (max-width: 379px) {
+  .pockets--16 { gap: 0.45rem; }
+  .pockets--16 .fu-pocket { padding: 0.55rem 0.2rem 0.5rem; }
+  .pockets--16 .fu-pocket .p-hint { font-size: 0.66rem; }
+}
+
+/* 必填星号：只加红色 *，不加括号说明 */
+.req { color: #d0021b; font-weight: 700; margin-left: 0.15em; }
+.field-label { font-weight: 700; font-size: 0.92rem; color: var(--red-deep); }
+
+/* 送礼页：十六天日期单选 */
+.day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.45rem; }
+.day-chip {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  min-height: 2.5rem; padding: 0.3rem 0.65rem;
+  border: 1.5px solid #e3c9a8; border-radius: 999px;
+  background: #fffdf8; color: var(--ink); font-size: 0.88rem; cursor: pointer;
+  min-width: 0; line-height: 1.35; text-align: left;
+}
+.day-chip:has(input:checked) { background: var(--red); border-color: var(--red); color: #fff4d6; }
+.day-chip:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
+.day-chip input { position: absolute; opacity: 0; pointer-events: none; }
+
+/* 送礼页：主题单行横向滚动（桌面也一样），滚动条红金配色 */
+.theme-row {
+  display: flex; flex-wrap: nowrap; gap: 0.5rem;
+  min-width: 0; max-width: 100%;
+  overflow-x: auto; overflow-y: hidden;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) rgba(242, 193, 78, 0.35);
+  -webkit-overflow-scrolling: touch;
+}
+.theme-row::-webkit-scrollbar { height: 8px; }
+.theme-row::-webkit-scrollbar-track { background: rgba(242, 193, 78, 0.3); border-radius: 999px; }
+.theme-row::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--red), #d4362f); border-radius: 999px; border: 1px solid rgba(242, 193, 78, 0.6); }
+.theme-row label {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  min-height: 2.5rem; padding: 0.35rem 0.8rem;
+  border: 1.5px solid #e3c9a8; border-radius: 999px;
+  background: #fffdf8; cursor: pointer; font-size: 0.9rem; white-space: nowrap;
+}
+.theme-row input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.theme-row label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
+.theme-row label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
+
+/* 入口按钮：整行大按钮 */
+.btn--block { width: 100%; min-height: 3rem; }
+.vault-entry-actions { display: grid; gap: 0.7rem; }
+.vault-entry form { margin-top: 1rem; display: grid; gap: 0.7rem; }
+
+/* 储藏阁：木质外框 + 十六格 */
+.vault-bar { display: flex; align-items: center; justify-content: center; margin-top: 1.2rem; }
+.vault-title { font-family: var(--serif); color: var(--gold-soft); margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+.wood-frame {
+  margin-top: 1rem;
+  padding: clamp(0.6rem, 2.5vw, 1.1rem);
+  border-radius: 18px;
+  border: 8px solid #6b3d1c;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(0deg, #8a5426 0 6px, #7a4720 6px 13px, #8f5a2a 13px 20px),
+    linear-gradient(180deg, #8a5426, #5e3317);
+  box-shadow: inset 0 0 0 3px rgba(242, 193, 78, 0.5), inset 0 0 30px rgba(0, 0, 0, 0.55), 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+.vault-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.35rem, 1.5vw, 0.7rem); }
+@media (max-width: 379px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vault-cell {
+  background: linear-gradient(180deg, #f9dfb0, #e8bd80);
+  border: 2px solid #6b3d1c;
+  border-radius: 10px;
+  padding: 0.35rem;
+  display: grid;
+  gap: 0.25rem;
+  min-height: 5.4rem;
+  align-content: start;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.4), inset 0 -6px 12px rgba(107, 61, 28, 0.28);
+}
+.vault-cell-head { display: flex; align-items: center; gap: 0.2rem; font-size: 0.68rem; color: #4a2410; }
+.vault-day { font-weight: 700; overflow-wrap: anywhere; }
+.vault-packets { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
+.vault-empty { color: #8a6a4a; font-size: 0.7rem; }
+.vault-sealed { font-size: 0.66rem; color: #5a2a10; background: repeating-linear-gradient(135deg, #f3d9a8 0 6px, #e7c58c 6px 12px); border-radius: 6px; padding: 0.1rem 0.3rem; }
+.sealed-total { text-align: center; color: var(--gold-soft); font-size: 0.85rem; }
+
+/* 红色红包本体：永远是鲜红，不用紫色 */
+.red-packet {
+  appearance: none;
+  width: 2.15rem; height: 2.9rem;
+  border-radius: 6px 6px 8px 8px;
+  border: 1.5px solid #f2c14e;
+  background: linear-gradient(180deg, #e01f26 0%, #b3141b 60%, #8f0f14 100%);
+  display: grid; place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.red-packet::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 40%;
+  background: #c8171e;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  border-bottom: 1px solid rgba(242, 193, 78, 0.7);
+}
+.rp-seal {
+  position: relative; z-index: 1;
+  width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ffd98a, #f2c14e 60%, #c98f22);
+  color: #6b0a0e; font-family: var(--serif); font-weight: 700; font-size: 0.75rem;
+}
+.red-packet:hover { transform: translateY(-2px); }
+.red-packet:focus-visible { outline: 3px solid #fff3c9; outline-offset: 2px; }
+
+/* 信纸弹窗 */
+.letter {
+  width: min(560px, calc(100vw - 2rem));
+  max-height: min(80vh, 44rem);
+  overflow: auto;
+  border: 2px solid #c9a24a;
+  border-radius: 14px;
+  padding: 1.2rem 1.2rem 1.4rem;
+  color: #3a1a16;
+  background:
+    repeating-linear-gradient(0deg, rgba(179, 20, 27, 0.05) 0 1px, transparent 1px 1.9rem),
+    linear-gradient(180deg, #fffaf0, #fff1d6);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.letter::backdrop { background: rgba(34, 3, 6, 0.7); }
+.letter-close-row { display: flex; justify-content: flex-end; margin: 0; }
+.letter-close {
+  appearance: none; border: 1.5px solid rgba(179, 20, 27, 0.5); background: #fffdf8;
+  color: var(--red-deep); width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.letter-close:focus-visible { outline: 3px solid var(--red-soft); outline-offset: 2px; }
+.letter-who { font-family: var(--serif); color: var(--red-deep); font-size: 1.15rem; margin: 0.2rem 0 0.8rem; }
+.letter-text { white-space: pre-wrap; word-break: break-word; line-height: 2; font-size: 1.05rem; margin: 0 0 1rem; }
+.letter .chip { color: var(--ink); }
+
+/* 管理面板折叠在储藏阁下方 */
+.manage-fold { margin-top: 1.2rem; }
+.manage-fold summary { cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1.05rem; }
+.manage-fold > *:not(summary) { margin-top: 0.8rem; }

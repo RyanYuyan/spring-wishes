@@ -60,7 +60,7 @@ select pg_temp.ok((:'created'::jsonb -> 'days') = '["2027-02-05", "2027-02-06"]'
 select pg_temp.throws('select public.room_create('''' , array[current_date])', 'missing_title', 'empty title');
 select pg_temp.throws('select public.room_create(repeat(''长'', 31), array[current_date])', 'title_too_long', 'title > 30');
 select pg_temp.throws('select public.room_create(''t'', array[]::date[])', 'invalid_days', 'no days');
-select pg_temp.throws('select public.room_create(''t'', array(select current_date + i from generate_series(0, 9) i))', 'invalid_days', 'more than 9 days');
+select pg_temp.throws('select public.room_create(''t'', array(select current_date + i from generate_series(0, 16) i))', 'invalid_days', 'more than 16 days');
 select pg_temp.throws('select public.room_create(''t'', array[current_date + 900])', 'day_out_of_range', 'day too far');
 select pg_temp.throws('select public.room_create(''t'', array[current_date, current_date + 40])', 'days_span_too_wide', 'span > 31 days');
 
