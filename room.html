@@ -25,7 +25,6 @@
 
     <section class="panel" aria-labelledby="gift-title">
       <h2 id="gift-title">准备一个祝福红包</h2>
-  <p class="md-hint">寄语支持简单格式：用 # 写标题，- 或 1. 写列表，空行分段，缩进表示层级；也支持 **加粗**、> 引用和 `代码`。</p>
       <form id="gift-form" novalidate>
         <div class="field">
           <label for="gift-link">朋友的祝福储藏阁链接<span class="req" aria-hidden="true">*</span></label>
@@ -46,15 +45,6 @@
 
         <div class="field">
           <label for="text">寄语<span class="req" aria-hidden="true">*</span></label>
-          <div class="md-toolbar" role="toolbar" aria-label="寄语格式">
-            <button type="button" data-md="h" title="标题">H</button>
-            <button type="button" data-md="b" title="加粗"><strong>B</strong></button>
-            <button type="button" data-md="ul" title="无序列表">• 列表</button>
-            <button type="button" data-md="ol" title="有序列表">1. 列表</button>
-            <button type="button" data-md="quote" title="引用">❝ 引用</button>
-            <button type="button" data-md="indent" title="增加缩进">→ 缩进</button>
-            <button type="button" data-md="outdent" title="减少缩进">← 减少</button>
-          </div>
           <textarea id="text" name="text" maxlength="1500" placeholder="新年好！愿你这一年……" required></textarea>
           <div id="counter" class="counter">0 / 1500</div>
         </div>
@@ -93,7 +83,12 @@
       <ul>
         <li>红包封存到你选的那天，到日子之前只显示“祝福已封存”，看不到内容，连你自己也看不到。</li>
         <li>红包送出后不能修改、也不能删除，请在送出前检查一遍。</li>
-        <li>需要阁主确认的储藏阁，送出后会给你一个 6 位确认码，把它发给阁主即可。</li>
+        <li>好友写入储藏阁是否需要批准由阁主自行设置：
+          <ul>
+            <li>如果储藏阁需要确认后好友才能写入，送出后会给你一个 6 位确认码，把它发给阁主，阁主同意后自动发出。</li>
+            <li>如果储藏阁不需要确认，好友即可写入，写完后可直接发出，阁主无需同意。</li>
+          </ul>
+        </li>
         <li>链接很长是正常的，转发时请用「复制链接」按钮，不要手选地址栏。</li>
         <li>传输过程有加密保护，但拿到链接的人最终能看到内容，请不要写密码、身份证号等敏感信息。</li>
       </ul>

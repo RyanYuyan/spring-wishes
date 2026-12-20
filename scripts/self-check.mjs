@@ -5,7 +5,7 @@
  */
 
 import assert from 'node:assert/strict';
-import { markdownToHtml } from '../js/markdown.js';
+import { enterInList, indentEdit, markdownToHtml } from '../js/markdown.js';
 import {
   decodeWish, encodeWish, hasUnsafeMarkup, nextSpringDate, normalizeTheme,
   normalizeWish, parseWishHash, revealState, splitThemeName, springStatus, stripUnsafeMarkup, themeError, themeGate,
@@ -293,6 +293,27 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(roomKeyFromInput(link), key, '完整链接也认');
   assert.equal(roomKeyFromInput('随便一段文字'), null);
   assert.match(todayISO(Date.parse('2026-12-18T00:00:00Z')), /^2026-12-18$/);
+}
+
+// ---------- 寄语输入辅助：Tab 缩进 / 列表行回车 ----------
+{
+  // Tab：整行加一级缩进，Shift+Tab 退回
+  const two = '第一行\n第二行';
+  const tabbed = indentEdit(two, 0, two.length);
+  assert.equal(tabbed.value, '  第一行\n  第二行', '选中多行时每行都缩进');
+  assert.equal(indentEdit(tabbed.value, 0, tabbed.value.length, { outdent: true }).value, two);
+  assert.equal(indentEdit('单行', 2, 2).value, '  单行', '光标所在行也会缩进');
+  // Tab 后的缩进在渲染时按层级嵌套
+  assert.match(markdownToHtml('- 一\n\t- 二').replace(/\n/g, ''), /<ul><li>一<\/li><ul><li>二<\/li><\/ul><\/ul>/);
+
+  // 列表项有内容：回车续写同类型标记，有序列表编号 +1
+  assert.deepEqual(enterInList('- 苹果', 4), { value: '- 苹果\n- ', cursor: 7 });
+  assert.deepEqual(enterInList('1. 甲', 4), { value: '1. 甲\n2. ', cursor: 8 });
+  assert.deepEqual(enterInList('  - 子项', 6), { value: '  - 子项\n  - ', cursor: 11 }, '保留缩进');
+  // 空列表项再回车：取消标记，退出列表
+  assert.deepEqual(enterInList('- 苹果\n- ', 8), { value: '- 苹果\n', cursor: 5 });
+  // 普通行不拦截
+  assert.equal(enterInList('普通文字', 4), null);
 }
 
 console.log('✅ self-check 全部通过');

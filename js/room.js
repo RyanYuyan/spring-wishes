@@ -12,7 +12,7 @@ import {
   parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode,
 } from './room-common.js';
 import { SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
-import { renderMarkdown } from './markdown.js';
+import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
 const config = roomConfig(location.search);
@@ -143,49 +143,23 @@ Object.entries(THEMES).forEach(([key, theme], i) => {
 });
 $('theme-custom').addEventListener('focus', () => themeRow.querySelectorAll('input[name="theme"]').forEach((el) => { el.checked = false; }));
 
-/* ---------- 寄语格式工具条（所见即源码：只插入标记，随时可继续手写） ---------- */
+/* ---------- 寄语输入辅助：Tab 缩进、列表行回车 ---------- */
 const textArea = $('text');
-function mdWrap(before, after = before, placeholder = '文字') {
-  const start = textArea.selectionStart;
-  const end = textArea.selectionEnd;
-  const selected = textArea.value.slice(start, end) || placeholder;
-  textArea.setRangeText(`${before}${selected}${after}`, start, end, 'select');
-  textArea.setSelectionRange(start + before.length, start + before.length + selected.length);
-  textArea.focus();
-  textArea.dispatchEvent(new Event('input'));
-}
-function mdPrefix(pattern, fallback) {
-  const pos = textArea.selectionStart;
-  const start = textArea.value.lastIndexOf('\n', pos - 1) + 1;
-  const endIndex = textArea.value.indexOf('\n', pos);
-  const end = endIndex === -1 ? textArea.value.length : endIndex;
-  const line = textArea.value.slice(start, end);
-  const next = pattern.test(line) ? line.replace(pattern, '') : `${fallback}${line}`;
-  textArea.setRangeText(next, start, end, 'end');
-  textArea.focus();
-  textArea.dispatchEvent(new Event('input'));
-}
-function mdIndent(back = false) {
-  const start = textArea.value.lastIndexOf('\n', textArea.selectionStart - 1) + 1;
-  const endIndex = textArea.value.indexOf('\n', textArea.selectionEnd);
-  const end = endIndex === -1 ? textArea.value.length : endIndex;
-  const block = textArea.value.slice(start, end);
-  const next = back ? block.replace(/^ {1,2}/gm, '') : block.replace(/^/gm, '  ');
-  textArea.setRangeText(next, start, end, 'select');
-  textArea.focus();
-  textArea.dispatchEvent(new Event('input'));
-}
-document.querySelectorAll('[data-md]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const mode = button.dataset.md;
-    if (mode === 'h') mdPrefix(/^#{1,4}\s+/, '# ');
-    else if (mode === 'b') mdWrap('**');
-    else if (mode === 'ul') mdPrefix(/^[-*+]\s+/, '- ');
-    else if (mode === 'ol') mdPrefix(/^\d+\.\s+/, '1. ');
-    else if (mode === 'quote') mdPrefix(/^>\s?/, '> ');
-    else if (mode === 'indent') mdIndent();
-    else if (mode === 'outdent') mdIndent(true);
-  });
+textArea.addEventListener('keydown', (event) => {
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    const r = indentEdit(textArea.value, textArea.selectionStart, textArea.selectionEnd, { outdent: event.shiftKey });
+    textArea.value = r.value;
+    textArea.setSelectionRange(r.start, r.end);
+    return;
+  }
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    const r = enterInList(textArea.value, textArea.selectionStart);
+    if (!r || textArea.selectionStart !== textArea.selectionEnd) return;
+    event.preventDefault();
+    textArea.value = r.value;
+    textArea.setSelectionRange(r.cursor, r.cursor);
+  }
 });
 
 /* ---------- 字符计数 ---------- */
@@ -282,7 +256,7 @@ $('gift-form').addEventListener('submit', async (event) => {
     }
   }
   if (/<\/?[a-zA-Z][^>]*>/.test(text)) {
-    error.textContent = '寄语里不能写网页标签，直接用上面的格式按钮就好。';
+    error.textContent = '寄语里不能写网页标签，直接写文字就好。';
     $('text').focus();
     return;
   }
