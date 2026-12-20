@@ -756,8 +756,6 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 .chip:has(input:checked) { background: var(--red); border-color: var(--red); color: #fff4d6; }
 .chip:has(input:disabled) { opacity: 0.6; cursor: not-allowed; }
 .chip input { accent-color: var(--gold); }
-.day-picker-field { border: 0; padding: 0; margin: 0 0 0.95rem; }
-.day-picker-field legend { font-weight: 700; font-size: 0.92rem; color: var(--red-deep); margin-bottom: 0.4rem; }
 
 .days { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.8rem; }
 @media (min-width: 720px) { .days { grid-template-columns: 1fr 1fr; } }
@@ -1115,6 +1113,7 @@ details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0
 
 /* 分享 / 设置两张便利贴：储藏阁上方左右并排，互斥展开（js/vault.js），可全部收起 */
 .note-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1rem; align-items: start; }
+/* 折叠时两张便利贴一样高，展开时各自长高 */
 .note {
   border: 1.5px solid rgba(179, 20, 27, 0.28);
   border-radius: 4px 14px 14px 14px;

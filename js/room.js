@@ -231,9 +231,9 @@ function slideControl(root, onDone) {
     paint();
     holdTimer = setTimeout(() => {
       holdTimer = 0;
+      root.classList.add('slide--done');
       onDone();
-      left = 0;
-      paint();
+      setTimeout(() => { root.classList.remove('slide--done'); left = 0; paint(); }, 260);
     }, 2000);
   });
   knob.addEventListener('keyup', (event) => {

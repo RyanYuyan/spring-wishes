@@ -304,7 +304,8 @@ $('register-form').addEventListener('submit', async (event) => {
   }
 });
 
-// 打开：粘贴储藏阁链接（或裸编号）即可；换设备/清缓存后把阁主恢复码和链接一起粘贴，即可解锁阁主视图。
+// 打开：粘贴储藏阁链接（或 32 位编号）即可；换设备/清缓存后把阁主恢复码和链接一起粘贴，即可解锁阁主视图。
+// 恢复码只证明阁主身份、不含储藏阁编号：room_owner_recover 必须带 room_key，所以单独一个码无法定位储藏阁。
 $('recover-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (event.submitter?.value === 'cancel') {
