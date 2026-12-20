@@ -242,15 +242,15 @@ export function hasProfanity(text) {
 export function dayLabel(iso) {
   const [, m, d] = String(iso).split('-').map(Number);
   const spring = springDayOf(iso);
-  return `${m}月${d}日${spring ? ` · ${spring.short || spring.day}` : ''}`;
+  return `${m}月${d}日${spring ? ` · ${spring.day}` : ''}`;
 }
 
 export { dayTokens } from './common.js';
 
-/** 日期 → 短标签（整段不拆字）。 */
+/** 日期 → 短标签（完整农历标签整段不拆字，如「腊月二十三」「正月初一」「除夕」「元宵」）。 */
 export function dayShortLabel(iso) {
   const spring = springDayOf(iso);
-  return spring?.short || spring.day || `${Number(String(iso).slice(5, 7))}月${Number(String(iso).slice(8, 10))}日`;
+  return spring?.day || `${Number(String(iso).slice(5, 7))}月${Number(String(iso).slice(8, 10))}日`;
 }
 export function dayEmoji(iso) {
   return springDayOf(iso)?.emoji || SPRING_DAYS[0].emoji;

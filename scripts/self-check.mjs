@@ -267,10 +267,15 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 
   // 日期展示与默认日期
   assert.equal(dayLabel('2027-02-05'), '2月5日 · 除夕');
-  assert.equal(dayShortLabel('2027-01-29'), '腊月 二十三');
-  assert.equal(dayShortLabel('2027-02-06'), '正月 初一');
-  assert.deepEqual(dayTokens('2027-01-29').map((t) => t.text), ['1月29日', '腊月', '二十三']);
-  assert.deepEqual(dayTokens('2027-02-06', { compact: true }).map((t) => t.text), ['正月', '初一']);
+  assert.equal(dayShortLabel('2027-01-29'), '腊月二十三');
+  assert.equal(dayShortLabel('2027-02-06'), '正月初一');
+  assert.equal(dayShortLabel('2027-02-05'), '除夕');
+  assert.equal(dayShortLabel('2027-02-19'), '元宵');
+  assert.deepEqual(dayTokens('2027-01-29').map((t) => t.text), ['1月29日', '腊月二十三'], '只拆两份：公历日 + 完整农历标签');
+  assert.deepEqual(dayTokens('2027-02-06', { compact: true }).map((t) => t.text), ['正月初一']);
+  assert.deepEqual(dayTokens('2027-02-05').map((t) => t.text), ['2月5日', '除夕']);
+  assert.deepEqual(dayTokens('2027-02-19', { compact: true }).map((t) => t.text), ['元宵']);
+  assert.equal(dayLabel('2027-02-06'), '2月6日 · 正月初一');
   assert.equal(dayLabel('2027-03-01'), '3月1日');
   assert.equal(dayEmoji('2027-02-06'), '🏮');
   const days = defaultDays(Date.parse('2026-12-18T00:00:00Z'));

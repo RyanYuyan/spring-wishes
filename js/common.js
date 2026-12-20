@@ -19,22 +19,22 @@ const DAY = 86400000;
 // 从腊月二十三到正月初七，再加元宵，一共十六天。
 // offset 是相对除夕的天数：除夕 0，腊月二十三 -7，元宵 +14。
 export const SPRING_DAYS = [
-  { day: '腊月二十三', short: '腊月 二十三', emoji: '🍬', hint: '祭灶祈福', offset: -7 },
-  { day: '腊月二十四', short: '腊月 二十四', emoji: '🧹', hint: '扫尘迎新', offset: -6 },
-  { day: '腊月二十五', short: '腊月 二十五', emoji: '🍲', hint: '磨豆腐，盼富足', offset: -5 },
-  { day: '腊月二十六', short: '腊月 二十六', emoji: '🥩', hint: '备年货，添丰盛', offset: -4 },
-  { day: '腊月二十七', short: '腊月 二十七', emoji: '🌿', hint: '洗旧岁，换新衣', offset: -3 },
-  { day: '腊月二十八', short: '腊月 二十八', emoji: '🫓', hint: '发面蒸福气', offset: -2 },
-  { day: '腊月二十九', short: '腊月 二十九', emoji: '🥟', hint: '蒸年食，团团圆', offset: -1 },
-  { day: '除夕', short: '除夕', emoji: '🧧', hint: '辞旧守岁，灯火可亲', offset: 0 },
-  { day: '正月初一', short: '正月 初一', emoji: '🏮', hint: '拜年道喜', offset: 1 },
-  { day: '正月初二', short: '正月 初二', emoji: '🍊', hint: '回娘家，叙亲情', offset: 2 },
-  { day: '正月初三', short: '正月 初三', emoji: '🌸', hint: '探亲友，迎春意', offset: 3 },
-  { day: '正月初四', short: '正月 初四', emoji: '🥟', hint: '迎灶神，纳吉祥', offset: 4 },
-  { day: '正月初五', short: '正月 初五', emoji: '🪙', hint: '迎财神，开门红', offset: 5 },
-  { day: '正月初六', short: '正月 初六', emoji: '🎆', hint: '送旧秽，赴新程', offset: 6 },
-  { day: '正月初七', short: '正月 初七', emoji: '🍡', hint: '人日安康', offset: 7 },
-  { day: '元宵', short: '元宵', emoji: '🏮', hint: '赏灯团圆', offset: 14 },
+  { day: '腊月二十三', emoji: '🍬', hint: '祭灶祈福', offset: -7 },
+  { day: '腊月二十四', emoji: '🧹', hint: '扫尘迎新', offset: -6 },
+  { day: '腊月二十五', emoji: '🍲', hint: '磨豆腐，盼富足', offset: -5 },
+  { day: '腊月二十六', emoji: '🥩', hint: '备年货，添丰盛', offset: -4 },
+  { day: '腊月二十七', emoji: '🌿', hint: '洗旧岁，换新衣', offset: -3 },
+  { day: '腊月二十八', emoji: '🫓', hint: '发面蒸福气', offset: -2 },
+  { day: '腊月二十九', emoji: '🥟', hint: '蒸年食，团团圆', offset: -1 },
+  { day: '除夕', emoji: '🧧', hint: '辞旧守岁，灯火可亲', offset: 0 },
+  { day: '正月初一', emoji: '🏮', hint: '拜年道喜', offset: 1 },
+  { day: '正月初二', emoji: '🍊', hint: '回娘家，叙亲情', offset: 2 },
+  { day: '正月初三', emoji: '🌸', hint: '探亲友，迎春意', offset: 3 },
+  { day: '正月初四', emoji: '🥟', hint: '迎灶神，纳吉祥', offset: 4 },
+  { day: '正月初五', emoji: '🪙', hint: '迎财神，开门红', offset: 5 },
+  { day: '正月初六', emoji: '🎆', hint: '送旧秽，赴新程', offset: 6 },
+  { day: '正月初七', emoji: '🍡', hint: '人日安康', offset: 7 },
+  { day: '元宵', emoji: '🏮', hint: '赏灯团圆', offset: 14 },
 ];
 
 export const THEMES = {
@@ -79,17 +79,14 @@ function graphemes(value) {
   return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
 }
 
-/** 日期 → 可独立换行的语义片段：公历日、农历月、农历日；每段内部不拆字。 */
+/** 日期 → 可独立换行的语义片段：公历日、完整农历短标签（如「腊月二十三」）；每段内部不拆字。 */
 export function dayTokens(iso, { compact = false } = {}) {
   const [, m, d] = String(iso).split('-').map(Number);
   const gregorian = Number.isFinite(m) && Number.isFinite(d) ? `${m}月${d}日` : '';
-  const spring = springDayOf(iso);
-  const short = spring?.short || spring?.day || '';
-  const [lunarMonth, lunarDay] = short.includes(' ') ? short.split(' ') : ['', short];
+  const lunar = springDayOf(iso)?.day || '';
   return [
     !compact && gregorian ? { text: gregorian, kind: 'greg' } : null,
-    lunarMonth ? { text: lunarMonth, kind: 'lunar-month' } : null,
-    lunarDay ? { text: lunarDay, kind: 'lunar-day' } : null,
+    lunar ? { text: lunar, kind: 'lunar' } : null,
   ].filter(Boolean);
 }
 
