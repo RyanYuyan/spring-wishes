@@ -16,7 +16,7 @@
   <main id="main" class="wrap">
     <header class="hero">
       <div class="hero-back">
-        <a id="back-home" href="./">← 返回主页</a>
+        <button id="back-home" type="button">← 返回主页</button>
       </div>
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
       <h1 id="vault-heading">我的祝福储藏阁</h1>
@@ -28,8 +28,7 @@
 
     <!-- 未创建 / 未恢复：创建、打开、给朋友送祝福都从这里进弹窗 -->
     <section id="home-showcase" class="home-showcase" aria-labelledby="showcase-title">
-      <h2 id="showcase-title" class="showcase-title">十六个祝福日期</h2>
-      <p class="showcase-lede">从腊月二十三到元宵，每一个日子都藏着一句吉祥话。选中日期，让祝福在那天揭晓。</p>
+      <h2 id="showcase-title" class="visually-hidden">十六个祝福日期</h2>
       <div class="wood-frame">
         <div id="home-grid" class="vault-grid vault-grid--intro"></div>
       </div>
@@ -198,16 +197,11 @@
     <div id="vault-view" hidden>
       <div class="vault-bar">
         <h2 id="vault-title" class="vault-title">祝福储藏阁</h2>
+        <button id="copy-room-link" class="btn btn--small btn--ghost" type="button">🔗 分享储藏阁链接</button>
       </div>
 
       <!-- 储藏阁上方常驻分享条：只放链接与复制，和木格衔接 -->
-      <section id="share-note" class="note note--share share-strip" aria-labelledby="share-note-title">
-        <label id="share-note-title" for="share-link">分享储藏阁链接</label>
-        <div class="copy-row">
-          <input id="share-link" type="text" readonly>
-          <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
-        </div>
-      </section>
+      <input id="share-link" type="hidden" readonly>
       <div class="wood-frame vault-frame">
         <details id="review-fold" class="vault-review note--review owner-only" hidden>
           <summary aria-label="按确认码审核">📮 审核</summary>

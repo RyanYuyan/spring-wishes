@@ -103,7 +103,7 @@ function renderIntroGrid() {
     const cell = el('div', 'vault-cell vault-cell--intro');
     const head = el('div', 'vault-cell-head');
     head.append(el('span', 'vault-emoji', item.emoji), el('span', 'vault-day', item.day));
-    cell.append(head, el('p', 'vault-hint', item.hint));
+    cell.append(head);
     grid.append(cell);
   }
 }
@@ -142,7 +142,6 @@ function renderGrid(payload) {
       wrap.append(badge);
       packets.append(wrap);
     }
-    if (!revealed.length && !sealed) packets.append(el('span', 'vault-empty', '等待祝福'));
     if (sealed) packets.append(el('span', 'vault-sealed', `🔒 已封存 ${sealed}`));
     cell.append(packets);
     grid.append(cell);
@@ -357,7 +356,26 @@ $('recover-form').addEventListener('submit', async (event) => {
 });
 
 /* ---------- 分享与阁主操作 ---------- */
-$('copy-room-link').addEventListener('click', () => copy($('share-link').value, '储藏阁链接已复制'));
+$('back-home').addEventListener('click', () => {
+  try {
+    localStorage.removeItem(STORE_KEYS.last);
+  } catch { /* 隐私模式 */ }
+  roomKey = '';
+  ownerSecret = '';
+  history.replaceState(null, '', location.pathname + location.search);
+  $('vault-view').hidden = true;
+  $('vault-error').hidden = true;
+  $('created-panel').hidden = true;
+  $('vault-entry').hidden = false;
+});
+$('copy-room-link').addEventListener('click', async () => {
+  const btn = $('copy-room-link');
+  if (!btn.dataset.resting) btn.dataset.resting = btn.textContent;
+  await copy($('share-link').value, '储藏阁链接已复制');
+  btn.textContent = '√复制成功';
+  clearTimeout(Number(btn.dataset.timer || 0));
+  btn.dataset.timer = String(setTimeout(() => { btn.textContent = btn.dataset.resting; }, 3000));
+});
 $('copy-owner-link').addEventListener('click', () => copy($('owner-link').value, '阁主专属链接已复制，别分享给别人'));
 $('copy-created-room').addEventListener('click', () => copy($('created-room-link').value, '储藏阁链接已复制'));
 $('copy-created-owner').addEventListener('click', () => copy($('created-owner-link').value, '阁主专属链接已复制，自己收好'));
