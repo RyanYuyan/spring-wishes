@@ -39,6 +39,17 @@
       </div>
     </section>
 
+    <section class="home-info" aria-labelledby="home-about">
+      <h2 id="home-about" class="visually-hidden">惊喜祝福红包怎么玩</h2>
+      <p><strong>祝福红包</strong>：写一段祝福，选一个揭晓日子，封进红包里。日子到了才能打开，适合给自己、家人、朋友留一份惊喜。</p>
+      <p><strong>祝福储藏阁</strong>：属于自己的祝福收藏空间。把储藏阁链接分享出去，大家就能写祝福红包，按设定的揭晓日期统一珍藏。</p>
+      <ol class="steps">
+        <li>点【🏮我的祝福储藏阁】创建或打开自己的储藏阁。</li>
+        <li>把储藏阁链接发给好友。</li>
+        <li>点【🧧 给朋友送祝福】，好友或自己都可以写一份祝福红包。</li>
+      </ol>
+    </section>
+
     <dialog id="recover-dialog" class="entry-dialog" aria-labelledby="recover-dialog-title">
       <form method="dialog" class="created-close-row">
         <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
@@ -49,10 +60,12 @@
       </div>
       <form id="recover-form" class="vault-recover-form" novalidate>
         <div class="field">
-          <label for="recover-input">储藏阁链接 / 好友找寻码</label>
+          <div class="field-label-row">
+            <label for="recover-input">储藏阁链接 / 好友找寻码</label>
+            <button id="paste-recover" class="input-action input-action--inline" type="button">粘贴</button>
+          </div>
           <div class="input-with-action">
             <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
-            <button id="paste-recover" class="input-action" type="button">粘贴</button>
           </div>
         </div>
         <button class="btn btn--block" type="submit" value="open">🏮 打开</button>

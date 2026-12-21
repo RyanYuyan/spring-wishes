@@ -45,10 +45,12 @@
       </div>
       <form id="recover-form" class="vault-recover-form" novalidate>
         <div class="field">
-          <label for="recover-input">储藏阁链接 / 好友找寻码</label>
+          <div class="field-label-row">
+            <label for="recover-input">储藏阁链接 / 好友找寻码</label>
+            <button id="paste-recover" class="input-action input-action--inline" type="button">粘贴</button>
+          </div>
           <div class="input-with-action">
             <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
-            <button id="paste-recover" class="input-action" type="button">粘贴</button>
           </div>
         </div>
         <button class="btn btn--block" type="submit" value="open">🏮 打开</button>

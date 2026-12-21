@@ -103,7 +103,7 @@ function renderIntroGrid() {
     const cell = el('div', 'vault-cell vault-cell--intro');
     const head = el('div', 'vault-cell-head');
     head.append(el('span', 'vault-emoji', item.emoji), el('span', 'vault-day', item.day));
-    cell.append(head);
+    cell.append(head, el('p', 'vault-hint', item.hint));
     grid.append(cell);
   }
 }
