@@ -107,6 +107,7 @@ a { color: var(--gold-soft); }
   white-space: nowrap;
 }
 .hero-back a:hover { background: rgba(122, 13, 18, 0.85); border-color: var(--gold); }
+#back-home { color: #ffe7ad; }
 
 .lanterns {
   display: flex;
