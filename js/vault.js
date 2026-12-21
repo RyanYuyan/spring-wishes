@@ -356,7 +356,7 @@ $('recover-form').addEventListener('submit', async (event) => {
 });
 
 /* ---------- 分享与阁主操作 ---------- */
-$('back-home').addEventListener('click', () => {
+$('back-home')?.addEventListener('click', () => {
   try {
     localStorage.removeItem(STORE_KEYS.last);
   } catch { /* 隐私模式 */ }

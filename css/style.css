@@ -952,6 +952,7 @@ input[type="date"] { min-height: 2.75rem; }
 /* 入口按钮：横向两枚；窄屏放不下时自动竖排 */
 .btn--block { width: 100%; min-height: 3rem; }
 .vault-entry-actions { display: flex; flex-wrap: nowrap; gap: 0.7rem; }
+.vault-entry-actions--home { margin-top: 0.8rem; margin-bottom: 0.4rem; }
 .vault-entry-actions > .btn { flex: 1 1 0; min-width: 0; }
 .vault-recover-form { margin-top: 1rem; display: grid; gap: 0.7rem; }
 .vault-entry-actions--form .btn--ghost {

@@ -15,11 +15,8 @@
 
   <main id="main" class="wrap">
     <header class="hero">
-      <div class="hero-back">
-        <button id="back-home" type="button">← 返回主页</button>
-      </div>
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
-      <h1 id="vault-heading">我的祝福储藏阁</h1>
+      <h1 id="vault-heading">春节寄语 · 惊喜祝福红包</h1>
     </header>
 
     <div id="config-error" class="panel config-error" role="alert" hidden>
@@ -27,18 +24,18 @@
     </div>
 
     <!-- 未创建 / 未恢复：创建、打开、给朋友送祝福都从这里进弹窗 -->
+    <section id="vault-entry" class="vault-entry" aria-labelledby="entry-title" hidden>
+      <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
+      <div class="vault-entry-actions vault-entry-actions--home">
+        <button id="vault-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog">🏮我的祝福储藏阁</button>
+        <button id="gift-toggle" class="btn" data-open-gift type="button" aria-haspopup="dialog">🧧 给朋友送祝福</button>
+      </div>
+    </section>
+
     <section id="home-showcase" class="home-showcase" aria-labelledby="showcase-title">
       <h2 id="showcase-title" class="visually-hidden">十六个祝福日期</h2>
       <div class="wood-frame">
         <div id="home-grid" class="vault-grid vault-grid--intro"></div>
-      </div>
-    </section>
-
-    <section id="vault-entry" class="panel vault-entry" aria-labelledby="entry-title" hidden>
-      <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
-      <div class="vault-entry-actions">
-        <button id="vault-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog">🏮我的祝福储藏阁</button>
-        <button id="gift-toggle" class="btn" data-open-gift type="button" aria-haspopup="dialog">🧧 给朋友送祝福</button>
       </div>
     </section>
 
