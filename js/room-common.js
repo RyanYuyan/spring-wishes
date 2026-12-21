@@ -1,1 +1,300 @@
-LyoqCiAqIOaYpeiKguWvhOivrSDCtyDnuqLljIXlgqjol4/pmIHnuq/pgLvovpEKICog5YGa5LuA5LmI77ya5YKo6JeP6ZiB6YWN572u6K+75Y+W44CBVVJML+acrOWcsOWtmOWCqOOAgeaYteensOS4juelneemj+agoemqjOOAgeaPkOekuuaWh+ahiOOAgXBheWxvYWQg5b2i54q25qOA5p+l44CCCiAqIOaAjuS5iOeUqO+8mnJvb20uaHRtbCDpgJrov4cganMvcm9vbS5qcyDlvJXlhaXvvJtOb2RlIOWPr+ebtOaOpSBpbXBvcnTvvIjml6AgRE9NIOS+nei1lu+8jGxvY2FsU3RvcmFnZSDpnIDoh6rlpIfvvInjgIIKICovCgppbXBvcnQgeyBNQVhfTkFNRSwgTUFYX1RFWFQsIFNQUklOR19EQVlTLCBzcHJpbmdDeWNsZURheXMsIHNwcmluZ0RheU9mIH0gZnJvbSAnLi9jb21tb24uanMnOwoKZXhwb3J0IGNvbnN0IE1BWF9USVRMRSA9IDMwOwpleHBvcnQgY29uc3QgTUFYX0RBWVMgPSAxNjsKCi8vIOmDqOe9suaXtuWcqCByb29tLmh0bWwg55qEIDxoZWFkPiDph4zorr7nva7vvJvkuZ/lj6/ku6XnlKggP3N1cGFiYXNlPWh0dHBzOi8veHh4LnN1cGFiYXNlLmNvIOS4tOaXtuivleeUqOOAggpleHBvcnQgY29uc3QgU1VQQUJBU0VfVVJMID0gZ2xvYmFsVGhpcy5TUFJJTkdfV0lTSEVTX1NVUEFCQVNFPy51cmwgfHwgJyc7CmV4cG9ydCBjb25zdCBTVVBBQkFTRV9BTk9OX0tFWSA9IGdsb2JhbFRoaXMuU1BSSU5HX1dJU0hFU19TVVBBQkFTRT8uYW5vbktleSB8fCAnJzsKLy8g5Y+q5YWB6K645YWs5byAIGtlee+8muaWsOeJiCBzYl9wdWJsaXNoYWJsZV/igKbvvIzmiJbml6fniYggYW5vbiBKV1TvvIhyb2xlIOW/hemhu+aYryBhbm9u77yJ44CCCi8vIHNlcnZpY2Vfcm9sZSAvIHNiX3NlY3JldF/igKYg57ud5LiN6K+l5Ye6546w5Zyo5rWP6KeI5Zmo44CCCmNvbnN0IEFOT05fS0VZX1NIQVBFID0gL14oc2JfcHVibGlzaGFibGVfW0EtWmEtejAtOV8tXSt8ZXlKW0EtWmEtejAtOV8tXStcLltBLVphLXowLTlfLV0rXC5bQS1aYS16MC05Xy1dKykkLzsKCmV4cG9ydCBjb25zdCBTVE9SRV9LRVlTID0gewogIG93bmVyOiAnc3ByaW5nLXdpc2hlcy5yb29tLm93bmVyLnYxJywgLy8g6ZiB5Li7IGtlee+8iOacrOacuu+8iQogIG5pY2s6ICdzcHJpbmctd2lzaGVzLnJvb20ubmljay52MScsICAgLy8g5Y+C5LiO6ICF5pi156ew77yI5pys5py677yJCiAgZHJhZnRzOiAnc3ByaW5nLXdpc2hlcy5yb29tLmRyYWZ0cy52MScsIC8vIOiiq+aLkue6ouWMheiNieeov++8iOacrOacuu+8m+ayoeaciemYgeeggeaXtuWPquWcqOi/memHjO+8iQogIGNyZWRzOiAnc3ByaW5nLXdpc2hlcy5yb29tLmNyZWRzLnYxJywgLy8g5pys5py66K6w5L2P55qE5Zue5omnIHsgcm9vbUtleTogeyB3aXNoSWQ6IHRva2VuIH0gfQogIGxhc3Q6ICdzcHJpbmctd2lzaGVzLnJvb20ubGFzdC52MScsICAgLy8g5LiK5qyh5omT5byA55qE5YKo6JeP6ZiB77yM5LiL5qyh5LiA6ZSu57un57utCiAgZ2lmdDogJ3NwcmluZy13aXNoZXMucm9vbS5naWZ0LnYxJywgICAvLyDlhpnnuqLljIXml7bnmoToh6rliqjnvJPlrZjvvIjmr4/liIbpkp/kuIDmrKHvvIzmj5DkuqTlkI7muIXpmaTvvIkKfTsKCi8qKiDnp4Hlr4blm57miafvvIgxMjgtYml0IGhleO+8ie+8muWOu+epuueZveOAgeWwj+WGme+8m+W9oueKtuS4jeWvuei/lOWbnuepuuS4suOAgiAqLwpleHBvcnQgZnVuY3Rpb24gY2xlYW5Ub2tlbih2YWx1ZSkgewogIGNvbnN0IHYgPSBTdHJpbmcodmFsdWUgPz8gJycpLnRyaW0oKS50b0xvd2VyQ2FzZSgpOwogIHJldHVybiAvXlswLTlhLWZdezMyfSQvLnRlc3QodikgPyB2IDogJyc7Cn0KCi8qKiA2IOS9jeaYk+ivu+ehruiupOegge+8muWOu+WIhumalOespuOAgei9rOWkp+WGme+8iOS4juaVsOaNruW6kyByb29tLmNvbmZpcm1fbm9ybSDkuIDoh7TvvInjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIG5vcm1hbGl6ZUNvZGUodmFsdWUpIHsKICByZXR1cm4gU3RyaW5nKHZhbHVlID8/ICcnKS50cmltKCkudG9VcHBlckNhc2UoKS5yZXBsYWNlKC9bXjAtOUEtWl0vZywgJycpOwp9CgovKiog56Gu6K6k56CB5b2i54q277yaNiDkvY3vvIzlrZfmr43ooajkuI3lkKsgMC9PLzEvSS9M44CCICovCmV4cG9ydCBmdW5jdGlvbiBjb2RlU2hhcGVPayhjb2RlKSB7CiAgcmV0dXJuIC9eWzItOUEtSEotS00tTlAtWl17Nn0kLy50ZXN0KG5vcm1hbGl6ZUNvZGUoY29kZSkpOwp9CgovKioKICog55SoIHJvb21fcmVhZCDnmoTlm57miaflkIzmraXmnKzmnLrojYnnqL/vvJrlj6rmlLnnirbmgIHvvIzkuI3norDmraPmlofvvIjmraPmloflj6rlnKjlj5HluJbkurrmnKzmnLrvvInjgIIKICog6L+U5ZueIHsgZHJhZnRzLCBmcmVzaFJlamVjdGVkIH3vvJpmcmVzaFJlamVjdGVkIOaYr+WImuWPmOaIkOiiq+aLkueahOiNieeovyBpZO+8jOeUqOS6jueri+WIu+mAmuefpeOAggogKi8KZXhwb3J0IGZ1bmN0aW9uIHN5bmNEcmFmdHMoZHJhZnRzLCByZWNlaXB0cykgewogIGNvbnN0IGJ5SWQgPSBuZXcgTWFwKChyZWNlaXB0cyB8fCBbXSkubWFwKChyKSA9PiBbU3RyaW5nKHIuaWQpLCByLnN0YXR1c10pKTsKICBjb25zdCBmcmVzaFJlamVjdGVkID0gW107CiAgY29uc3QgbmV4dCA9IChkcmFmdHMgfHwgW10pLm1hcCgoZCkgPT4gewogICAgY29uc3Qgc3RhdHVzID0gYnlJZC5nZXQoU3RyaW5nKGQuaWQpKTsKICAgIGlmICghc3RhdHVzIHx8IHN0YXR1cyA9PT0gZC5zdGF0dXMpIHJldHVybiBkOwogICAgaWYgKHN0YXR1cyA9PT0gJ3JlamVjdGVkJykgZnJlc2hSZWplY3RlZC5wdXNoKGQuaWQpOwogICAgcmV0dXJuIHsgLi4uZCwgc3RhdHVzIH07CiAgfSk7CiAgcmV0dXJuIHsgZHJhZnRzOiBuZXh0LCBmcmVzaFJlamVjdGVkIH07Cn0KCi8qKiDmgaLlpI3nn63or63lvZLkuIDljJbvvIjkuI7mnI3liqHnq68gcm9vbS5yZWNvdmVyeV9ub3JtIOS4gOiHtO+8ie+8muWwj+WGme+8jOepuuagvC/kuIvliJLnur8v6L+e57ut5qiq57q/6YO95b2T5LiA5Liq5qiq57q/44CCICovCmV4cG9ydCBmdW5jdGlvbiBub3JtYWxpemVSZWNvdmVyeSh2YWx1ZSkgewogIHJldHVybiBTdHJpbmcodmFsdWUgPz8gJycpLnRyaW0oKS50b0xvd2VyQ2FzZSgpLnJlcGxhY2UoL1tcc18tXSsvZywgJy0nKTsKfQoKLyoqCiAqIOS7juOAjOWCqOiXj+mYgemTvuaOpSArIOaBouWkjeeggeOAjeeahOa3t+WQiOi+k+WFpemHjOaPkOWPluaBouWkjeefreivre+8iGFkamVjdGl2ZS1ub3VuLeaVsOWtl++8ie+8jOayoeaciei/lOWbnuepuuS4suOAggogKiDlrrnlv43lpKflsI/lhpnjgIHlhajop5LmlbDlrZfjgIHnqbrmoLwv5LiL5YiS57q/L+i/nue7reaoque6v++8m+WPquiupOS4ieauteW8j+efreivre+8jOS4jeivr+WQnumTvuaOpemHjOeahCAzMiDkvY3nvJblj7fjgIIKICovCmV4cG9ydCBmdW5jdGlvbiByZWNvdmVyeUZyb21JbnB1dCh2YWx1ZSkgewogIGNvbnN0IHMgPSBTdHJpbmcodmFsdWUgPz8gJycpLm5vcm1hbGl6ZSgnTkZLQycpOwogIC8vIOavj+S4quivjSAy4oCTMTQg5Liq5a2X5q+N77ya6ZO+5o6l6YeM55qEIDMyIOS9jee8luWPt+S4jeS8muiiq+W9k+aIkOivjeOAggogIGNvbnN0IG0gPSBzLm1hdGNoKC9cYltBLVphLXpdezIsMTR9KD86W1xzXy1dK1tBLVphLXpdezIsMTR9KXsxLH1bXHNfLV0rXGR7MiwzfVxiLyk7CiAgcmV0dXJuIG0gPyBub3JtYWxpemVSZWNvdmVyeShtWzBdKSA6ICcnOwp9CgovKiAtLS0tLS0tLS0tIOa7keWKqOehruiupCArIOiHquWKqOe8k+WtmO+8iOe6r+mAu+i+ke+8jOS+m+mhtemdouS4juiHquajgOWFseeUqO+8iSAtLS0tLS0tLS0tICovCmV4cG9ydCBjb25zdCBTTElERV9IT0xEX01TID0gMjAwMDsKCi8qKiDmu5HlnZfkvY3np7sg4oaSIDAuLjEg6L+b5bqm77yI5aS55Zyo5Lik56uv77yM5a655beu5Lqk57uZ6LCD55So5pa577yJ44CCICovCmV4cG9ydCBmdW5jdGlvbiBzbGlkZVJhdGlvKGxlZnQsIG1heCkgewogIGlmICghKG1heCA+IDApKSByZXR1cm4gMDsKICByZXR1cm4gTWF0aC5taW4oMSwgTWF0aC5tYXgoMCwgbGVmdCAvIG1heCkpOwp9CgovKiog5piv5ZCm5bey5ruR5Yiw5pyA5Y+z5bm25L+d5oyB5aSf5LmF77yacmF0aW8g6ZyAIOKJpSAwLjk477yMaGVsZE1zIOKJpSAyMDAw44CCICovCmV4cG9ydCBmdW5jdGlvbiBzbGlkZURvbmUocmF0aW8sIGhlbGRNcykgewogIHJldHVybiByYXRpbyA+PSAwLjk4ICYmIGhlbGRNcyA+PSBTTElERV9IT0xEX01TOwp9CgovKiog6Ieq5Yqo57yT5a2Y6IqC5rWB77ya6Led5LiK5qyh5L+d5a2Y5ruhIGludGVydmFsTXMg5omN5L+d5a2Y44CCICovCmV4cG9ydCBmdW5jdGlvbiBzaG91bGRBdXRvc2F2ZShsYXN0U2F2ZWRBdCwgbm93LCBpbnRlcnZhbE1zID0gNjAwMDApIHsKICByZXR1cm4gbm93IC0gbGFzdFNhdmVkQXQgPj0gaW50ZXJ2YWxNczsKfQoKLyoqIOmFjee9rueKtuaAge+8mnsgdXJsLCBhbm9uS2V5LCBlcnJvciB944CCZXJyb3Ig5Li656m65Liy6KGo56S65Y+v6L+e5o6l44CCICovCmV4cG9ydCBmdW5jdGlvbiByb29tQ29uZmlnKHNlYXJjaCA9ICcnKSB7CiAgY29uc3QgcSA9IG5ldyBVUkxTZWFyY2hQYXJhbXMoc2VhcmNoKTsKICBjb25zdCB1cmwgPSAocS5nZXQoJ3N1cGFiYXNlJykgfHwgU1VQQUJBU0VfVVJMKS50cmltKCkucmVwbGFjZSgvXC8rJC8sICcnKTsKICBjb25zdCBhbm9uS2V5ID0gKHEuZ2V0KCdhbm9uJykgfHwgU1VQQUJBU0VfQU5PTl9LRVkpLnRyaW0oKTsKICBpZiAoIXVybCB8fCAhYW5vbktleSkgcmV0dXJuIHsgdXJsLCBhbm9uS2V5LCBlcnJvcjogJ21pc3NpbmcnIH07CiAgdHJ5IHsKICAgIGNvbnN0IHUgPSBuZXcgVVJMKHVybCk7CiAgICAvLyDnlJ/kuqflv4XpobsgaHR0cHPvvJvmnKzlnLDlvIDlj5Ev6Ieq5rWL5YWB6K64IGh0dHA6Ly9sb2NhbGhvc3Qg5LiOIGh0dHA6Ly8xMjcuMC4wLjEKICAgIGNvbnN0IGxvY2FsID0gdS5wcm90b2NvbCA9PT0gJ2h0dHA6JyAmJiBbJ2xvY2FsaG9zdCcsICcxMjcuMC4wLjEnXS5pbmNsdWRlcyh1Lmhvc3RuYW1lKTsKICAgIGlmICh1LnByb3RvY29sICE9PSAnaHR0cHM6JyAmJiAhbG9jYWwpIHRocm93IG5ldyBFcnJvcignaHR0cHMnKTsKICB9IGNhdGNoIHsKICAgIHJldHVybiB7IHVybCwgYW5vbktleSwgZXJyb3I6ICdiYWRfdXJsJyB9OwogIH0KICBpZiAoIUFOT05fS0VZX1NIQVBFLnRlc3QoYW5vbktleSkpIHJldHVybiB7IHVybCwgYW5vbktleSwgZXJyb3I6ICdiYWRfa2V5JyB9OwogIGlmIChhbm9uS2V5LnN0YXJ0c1dpdGgoJ3NiX3B1Ymxpc2hhYmxlXycpKSByZXR1cm4geyB1cmwsIGFub25LZXksIGVycm9yOiAnJyB9OwogIHRyeSB7CiAgICBjb25zdCBwYXlsb2FkID0gSlNPTi5wYXJzZShhdG9iKGFub25LZXkuc3BsaXQoJy4nKVsxXS5yZXBsYWNlKC8tL2csICcrJykucmVwbGFjZSgvXy9nLCAnLycpKSk7CiAgICBpZiAocGF5bG9hZD8ucm9sZSAmJiBwYXlsb2FkLnJvbGUgIT09ICdhbm9uJykgcmV0dXJuIHsgdXJsLCBhbm9uS2V5LCBlcnJvcjogJ25vdF9hbm9uJyB9OwogIH0gY2F0Y2ggewogICAgcmV0dXJuIHsgdXJsLCBhbm9uS2V5LCBlcnJvcjogJ2JhZF9rZXknIH07CiAgfQogIHJldHVybiB7IHVybCwgYW5vbktleSwgZXJyb3I6ICcnIH07Cn0KCi8qKiDlgqjol4/pmIHpk77mjqXvvJojcj08cm9vbUtleT4mdD085qCH6aKYPu+8iCZvPTEg6KGo56S66ZiB5Li76KeG5Zu+77yJ44CC5qCH6aKY5Y+q5piv5o+Q56S677yM5Lul5pyN5Yqh5Zmo5Li65YeG44CCICovCmV4cG9ydCBmdW5jdGlvbiByb29tTGluayhyb29tS2V5LCBiYXNlID0gbG9jYXRpb24uaHJlZiwgeyBvd25lciA9IGZhbHNlLCB0aXRsZSA9ICcnIH0gPSB7fSkgewogIGNvbnN0IHVybCA9IG5ldyBVUkwoJ3Jvb20uaHRtbCcsIGJhc2UpOwogIHVybC5oYXNoID0gbmV3IFVSTFNlYXJjaFBhcmFtcyh7IHI6IHJvb21LZXksIC4uLih0aXRsZSA/IHsgdDogdGl0bGUgfSA6IHt9KSwgLi4uKG93bmVyID8geyBvOiAnMScgfSA6IHt9KSB9KS50b1N0cmluZygpOwogIHJldHVybiB1cmwudG9TdHJpbmcoKTsKfQoKLyoqIOino+aekCAjcj0uLi4mbz0x77yb5YKo6JeP6ZiBIGtleSDlv4XpobvmmK8gMzIg5L2N5Y2B5YWt6L+b5Yi244CCICovCmV4cG9ydCBmdW5jdGlvbiBwYXJzZVJvb21IYXNoKGhhc2ggPSAnJykgewogIGNvbnN0IHEgPSBuZXcgVVJMU2VhcmNoUGFyYW1zKFN0cmluZyhoYXNoKS5yZXBsYWNlKC9eIy8sICcnKSk7CiAgY29uc3Qgcm9vbUtleSA9IChxLmdldCgncicpIHx8ICcnKS50b0xvd2VyQ2FzZSgpOwogIGlmICghL15bMC05YS1mXXszMn0kLy50ZXN0KHJvb21LZXkpKSByZXR1cm4gbnVsbDsKICByZXR1cm4geyByb29tS2V5LCBvd25lcjogcS5nZXQoJ28nKSA9PT0gJzEnLCB0aXRsZTogKHEuZ2V0KCd0JykgfHwgJycpLnNsaWNlKDAsIE1BWF9USVRMRSkgfTsKfQoKLyoqIOeUqOaIt+eymOi0tOeahOWGheWuuSDihpIg5YKo6JeP6ZiBIGtlee+8muWujOaVtOmTvuaOpeOAgeijuCBoYXNo44CB5oiWIDMyIOS9jeijuOe8luWPt+mDveiupOOAgiAqLwpleHBvcnQgZnVuY3Rpb24gcm9vbUtleUZyb21JbnB1dCh2YWx1ZSA9ICcnKSB7CiAgY29uc3QgcyA9IFN0cmluZyh2YWx1ZSA/PyAnJykudHJpbSgpOwogIGlmICghcykgcmV0dXJuIG51bGw7CiAgaWYgKC9eWzAtOWEtZl17MzJ9JC9pLnRlc3QocykpIHJldHVybiBzLnRvTG93ZXJDYXNlKCk7CiAgdHJ5IHsKICAgIGNvbnN0IHVybCA9IG5ldyBVUkwocyk7CiAgICBjb25zdCBwYXJzZWQgPSBwYXJzZVJvb21IYXNoKHVybC5oYXNoKTsKICAgIGlmIChwYXJzZWQpIHJldHVybiBwYXJzZWQucm9vbUtleTsKICB9IGNhdGNoIHsKICAgIC8qIOS4jeaYr+WujOaVtCBVUkzvvIznu6fnu63mjInoo7ggaGFzaCDop6PmnpAgKi8KICB9CiAgcmV0dXJuIHBhcnNlUm9vbUhhc2gocy5zdGFydHNXaXRoKCcjJykgPyBzIDogYCMke3N9YCk/LnJvb21LZXkgfHwgbnVsbDsKfQoKLyoqIDMyIOWtl+iKgumaj+acuuaVsOeahOWNgeWFrei/m+WItu+8iOa1j+iniOWZqOeUqCBjcnlwdG/vvJtOb2RlIOiHquajgOeUqCB3ZWJjcnlwdG/vvInjgIIgKi8KZXhwb3J0IGZ1bmN0aW9uIHJhbmRvbUtleShjcnlwdG9PYmogPSBnbG9iYWxUaGlzLmNyeXB0bykgewogIGNvbnN0IGJ5dGVzID0gY3J5cHRvT2JqLmdldFJhbmRvbVZhbHVlcyhuZXcgVWludDhBcnJheSgzMikpOwogIHJldHVybiBbLi4uYnl0ZXNdLm1hcCgoYikgPT4gYi50b1N0cmluZygxNikucGFkU3RhcnQoMiwgJzAnKSkuam9pbignJyk7Cn0KCmV4cG9ydCBmdW5jdGlvbiByYW5kb21VVUlEKGNyeXB0b09iaiA9IGdsb2JhbFRoaXMuY3J5cHRvKSB7CiAgaWYgKGNyeXB0b09iaj8ucmFuZG9tVVVJRCkgcmV0dXJuIGNyeXB0b09iai5yYW5kb21VVUlEKCk7CiAgY29uc3QgYiA9IGNyeXB0b09iai5nZXRSYW5kb21WYWx1ZXMobmV3IFVpbnQ4QXJyYXkoMTYpKTsKICBiWzZdID0gKGJbNl0gJiAweDBmKSB8IDB4NDA7CiAgYls4XSA9IChiWzhdICYgMHgzZikgfCAweDgwOwogIGNvbnN0IGggPSBbLi4uYl0ubWFwKCh4KSA9PiB4LnRvU3RyaW5nKDE2KS5wYWRTdGFydCgyLCAnMCcpKS5qb2luKCcnKTsKICByZXR1cm4gYCR7aC5zbGljZSgwLCA4KX0tJHtoLnNsaWNlKDgsIDEyKX0tJHtoLnNsaWNlKDEyLCAxNil9LSR7aC5zbGljZSgxNiwgMjApfS0ke2guc2xpY2UoMjApfWA7Cn0KCi8qKiDmmLXnp7DvvJrljrvpppblsL7nqbrnmb3jgIHljrvmjqfliLblrZfnrKbvvIwx4oCTMjAg5a2X77yb5peg5pWI6L+U5Zue56m65Liy44CCICovCmV4cG9ydCBmdW5jdGlvbiBjbGVhbk5pY2tuYW1lKHZhbHVlKSB7CiAgY29uc3QgdiA9IFN0cmluZyh2YWx1ZSA/PyAnJykucmVwbGFjZSgvW1x1MDAwMC1cdTAwMWZcdTAwN2ZdL2csICcnKS50cmltKCk7CiAgcmV0dXJuIFsuLi52XS5sZW5ndGggPD0gTUFYX05BTUUgPyB2IDogWy4uLnZdLnNsaWNlKDAsIE1BWF9OQU1FKS5qb2luKCcnKTsKfQoKLyoqIOelneemj+ato+aWh++8muS/neeVmeaNouihjO+8jOWOu+aOp+WItuWtl+espu+8jDHigJMxNTAwIOWtl++8m+aXoOaViOi/lOWbnuepuuS4suOAgiAqLwpleHBvcnQgZnVuY3Rpb24gY2xlYW5Cb2R5KHZhbHVlKSB7CiAgY29uc3QgdiA9IFN0cmluZyh2YWx1ZSA/PyAnJykucmVwbGFjZSgvW1x1MDAwMC1cdTAwMDhcdTAwMGJcdTAwMGNcdTAwMGUtXHUwMDFmXHUwMDdmXS9nLCAnJykudHJpbSgpOwogIHJldHVybiBbLi4udl0ubGVuZ3RoIDw9IE1BWF9URVhUID8gdiA6IFsuLi52XS5zbGljZSgwLCBNQVhfVEVYVCkuam9pbignJyk7Cn0KCi8qKiDmnI3liqHlmajplJnor6/noIEg4oaSIOS4reaWh+aPkOekuuOAgiAqLwpleHBvcnQgZnVuY3Rpb24gZXJyb3JUZXh0KGNvZGUpIHsKICBjb25zdCBtYXAgPSB7CiAgICByb29tX25vdF9mb3VuZDogJ+WCqOiXj+mYgeS4jeWtmOWcqOaIluW3sui/h+acn++8jOajgOafpemTvuaOpeaYr+WQpuWujOaVtOOAgicsCiAgICBpbnZhbGlkX2tleTogJ+WCqOiXj+mYgemTvuaOpeagvOW8j+S4jeWvueOAgicsCiAgICBvd25lcl9kZW5pZWQ6ICfpmIHkuLvlh63or4HkuI3lr7nvvJrmo4Dmn6XmgaLlpI3noIHvvIjlpoIgc25vd3ktYmVsbC00Mu+8ie+8jOaIluaYr+WQpueUqOS6huWIq+eahOWCqOiXj+mYgemTvuaOpeOAgicsCiAgICBpbnZhbGlkX3Rva2VuOiAn5pys5py65L+d5a2Y55qE5Zue5omn5L+h5oGv5LiN5a6M5pW077yM5o2i6K6+5aSH5oiW5riF57yT5a2Y5ZCO5Y+v6IO96L+Z5qC344CCJywKICAgIGRlbGV0ZV9kZW5pZWQ6ICfov5nmnaHnuqLljIXkuI3og73ov5nmoLfmk43kvZzjgIInLAogICAgd2lzaF9yZWplY3RlZDogJ+i/meadoee6ouWMheiiq+mYgeS4u+aLkue7neS6hu+8jOWPr+S7peS/ruaUueWQjumHjeaWsOmAgeOAgicsCiAgICBzZW5kX2RlbmllZDogJ+i/meS4quWCqOiXj+mYgemcgOimgemYgeS4u+ehruiupOWQjuaJjeiDveWGmeWFpeOAgicsCiAgICBpbnZhbGlkX2NvZGU6ICfnoa7orqTnoIHkuI3lr7nvvIzmiJbogIXlt7Lnu4/ooqvlpITnkIbov4fkuobjgILnoa7orqTnoIHmmK8gNiDkvY3vvIjkuI3lkKsgMC9PLzEvSS9M77yJ77yM5om+5Y+R5biW5Lq65YaN5qC45a+55LiA5LiL44CCJywKICAgIGludmFsaWRfcG9saWN5OiAn6L+Z5Liq6K6+572u5pqC5pe25LiN5Y+v55So77yM5o2i5LiA5Liq5YaN6K+V44CCJywKICAgIG5vdF9yZXZlYWxlZDogJ+i/meS4que6ouWMhei/mOayoeWIsOaPreaZk+aXpeacn++8jOaaguaXtuS4jeiDveiuvue9ruWFrOW8gOOAgicsCiAgICBtaXNzaW5nX2RheTogJ+WFiOmAieS4gOS4quaXpeacn+OAgicsCiAgICBkYXlfcGFzc2VkOiAn6L+Z5LiA5aSp5bey57uP6L+H5Y675LqG77yM5LiN6IO95YaN5YaZ44CCJywKICAgIGRheV9mdWxsOiAn6L+Z5LiA5aSp5bey57uP5YaZ5ruhIDE1IOadoeS6hu+8jOaNouS4gOWkqeWQp+OAgicsCiAgICByb29tX2Z1bGw6ICfov5nkuKrlgqjol4/pmIHlt7Lnu4/lhpnmu6EgMTIwIOadoeS6huOAgicsCiAgICByYXRlX2xpbWl0ZWQ6ICfmk43kvZzlpKrpopHnuYHkuobvvIznrYnkuIDliIbpkp/lho3or5XjgIInLAogICAgbWlzc2luZ19uaWNrbmFtZTogJ+WFiOWhq+S4gOS4quaYteensOOAgicsCiAgICBuaWNrbmFtZV90b29fbG9uZzogYOaYteensOacgOWkmiAke01BWF9OQU1FfSDkuKrlrZfjgIJgLAogICAgbWlzc2luZ190ZXh0OiAn56Wd56aP5LiN6IO95Li656m644CCJywKICAgIHRleHRfdG9vX2xvbmc6IGDnpZ3npo/mnIDlpJogJHtNQVhfVEVYVH0g5Liq5a2X44CCYCwKICAgIG1pc3NpbmdfdGl0bGU6ICfnu5nlgqjol4/pmIHotbfkuKrlkI3lrZfjgIInLAogICAgdGl0bGVfdG9vX2xvbmc6IGDlgqjol4/pmIHlkI3mnIDlpJogJHtNQVhfVElUTEV9IOS4quWtl+OAgmAsCiAgICBpbnZhbGlkX2RheXM6IGDpgIkgMeKAkyR7TUFYX0RBWVN9IOS4quaXpeacn+OAgmAsCiAgICBkYXlfb3V0X29mX3JhbmdlOiAn5pel5pyf6IyD5Zu05LiN5a+544CCJywKICAgIGRheXNfc3Bhbl90b29fd2lkZTogJ+aXpeacn+i3qOW6puacgOWkmiAzMSDlpKnjgIInLAogICAgZGF5c19pbl91c2U6ICfpgInnmoTml6XmnJ/ph4zlt7Lnu4/mnInnuqLljIXvvIzkuI3og73liKDjgIInLAogICAgICAgIGNvbnRlbnRfYmxvY2tlZDogJ+WGheWuueWPr+iDveWQq+acieS4jemAguWunOeahOivje+8iOiHquWKqOajgOa1i++8jOWPr+iDvea8j+WIpOaIluivr+WIpO+8ie+8jOaUueS4gOS4i+WGjeivleOAgicsCiAgICBmYWlsZWRfdG9fZmV0Y2g6ICfov57kuI3kuIrmnI3liqHlmajvvJrmo4Dmn6XnvZHnu5zlkI7lho3or5XjgIInLAogIH07CiAgY29uc3Qga2V5ID0gU3RyaW5nKGNvZGUgfHwgJycpLnRyaW0oKTsKICByZXR1cm4gbWFwW2tleV0gfHwgJ+WHuuS6hueCuemXrumimO+8jOeojeWQjuWGjeivleOAgic7Cn0KCi8qKiBSU1Mg6aOO5qC86ZSZ6K+v6YeM5Y+W5Ye65pWw5o2u5bqT6ZSZ6K+v56CB77yIUG9zdGdSRVNUIOaUvuWcqCBtZXNzYWdlIOmHjO+8ieOAgiAqLwpleHBvcnQgZnVuY3Rpb24gcnBjRXJyb3JDb2RlKGVycm9yKSB7CiAgY29uc3QgbWVzc2FnZSA9IFN0cmluZyhlcnJvcj8ubWVzc2FnZSB8fCBlcnJvciB8fCAnJyk7CiAgY29uc3Qga25vd24gPSBbCiAgICAncm9vbV9ub3RfZm91bmQnLCAnaW52YWxpZF9rZXknLCAnb3duZXJfZGVuaWVkJywgJ2ludmFsaWRfdG9rZW4nLCAnZGVsZXRlX2RlbmllZCcsICdtaXNzaW5nX2RheScsICdkYXlfcGFzc2VkJywgJ2RheV9mdWxsJywKICAgICdyb29tX2Z1bGwnLCAncmF0ZV9saW1pdGVkJywgJ21pc3Npbmdfbmlja25hbWUnLCAnbmlja25hbWVfdG9vX2xvbmcnLCAnbWlzc2luZ190ZXh0JywKICAgICd0ZXh0X3Rvb19sb25nJywgJ21pc3NpbmdfdGl0bGUnLCAndGl0bGVfdG9vX2xvbmcnLCAnaW52YWxpZF9kYXlzJywgJ2RheV9vdXRfb2ZfcmFuZ2UnLAogICAgJ2RheXNfc3Bhbl90b29fd2lkZScsICdkYXlzX2luX3VzZScsICdjb250ZW50X2Jsb2NrZWQnLCAnd2lzaF9yZWplY3RlZCcsICdzZW5kX2RlbmllZCcsICdmYWlsZWRfdG9fZmV0Y2gnLAogICAgJ2ludmFsaWRfY29kZScsICdpbnZhbGlkX3BvbGljeScsICdub3RfcmV2ZWFsZWQnLAogIF07CiAgcmV0dXJuIGtub3duLmZpbmQoKGspID0+IG1lc3NhZ2UuaW5jbHVkZXMoaykpIHx8IG1lc3NhZ2Uuc2xpY2UoMCwgODApOwp9CgovKioKICog5qOA5p+lIHJvb21fcmVhZCDnmoTov5Tlm57lvaLnirbvvJvmnKrmj63mmZPnuqLljIXlj6rlj6/ov5Tlm57orqHmlbAv5pel5pyf5pWw6YeP77yM5LiN6IO96L+U5Zue5q2j5paH44CCCiAqIOWIsOacn+S4juWQpuS4gOW+i+S7peacjeWKoeWZqOi/lOWbnuS4uuWHhu+8jOS4jeeci+acrOacuuaXtumXtOOAggogKi8KZXhwb3J0IGZ1bmN0aW9uIGNoZWNrUm9vbVBheWxvYWQoZGF0YSkgewogIGNvbnN0IHByb2JsZW1zID0gW107CiAgaWYgKCFkYXRhIHx8IHR5cGVvZiBkYXRhICE9PSAnb2JqZWN0JykgcmV0dXJuIFsncGF5bG9hZCDkuI3mmK/lr7nosaEnXTsKICBpZiAodHlwZW9mIGRhdGEudGl0bGUgIT09ICdzdHJpbmcnIHx8ICFkYXRhLnRpdGxlKSBwcm9ibGVtcy5wdXNoKCd0aXRsZSDnvLrlpLEnKTsKICBpZiAoZGF0YS5vd25lciAhPT0gdW5kZWZpbmVkICYmIHR5cGVvZiBkYXRhLm93bmVyICE9PSAnYm9vbGVhbicpIHByb2JsZW1zLnB1c2goJ293bmVyIOexu+Wei+mUmeivrycpOwogIGlmICghQXJyYXkuaXNBcnJheShkYXRhLmRheXMpKSBwcm9ibGVtcy5wdXNoKCdkYXlzIOexu+Wei+mUmeivrycpOwogIGlmICghQXJyYXkuaXNBcnJheShkYXRhLndpc2hlcykpIHByb2JsZW1zLnB1c2goJ3dpc2hlcyDnsbvlnovplJnor68nKTsKICBmb3IgKGNvbnN0IHcgb2YgQXJyYXkuaXNBcnJheShkYXRhLndpc2hlcykgPyBkYXRhLndpc2hlcyA6IFtdKSB7CiAgICBpZiAoIS9eXGR7NH0tXGR7Mn0tXGR7Mn0kLy50ZXN0KHc/LmRheSB8fCAnJykpIHByb2JsZW1zLnB1c2goYOaXpeacn+agvOW8j+mUmeivr++8miR7dz8uZGF5fWApOwogICAgaWYgKHR5cGVvZiB3Py50ZXh0ICE9PSAnc3RyaW5nJyB8fCAhdy50ZXh0KSBwcm9ibGVtcy5wdXNoKGAke3c/LmRheX0g56Wd56aP5q2j5paH57y65aSxYCk7CiAgICBpZiAodHlwZW9mIHc/LndyaXRlcl9wdWJsaWMgIT09ICdib29sZWFuJykgcHJvYmxlbXMucHVzaChgJHt3Py5kYXl9IOe8uuWwkSB3cml0ZXJfcHVibGljYCk7CiAgICBpZiAodHlwZW9mIHc/Lm1pbmUgIT09ICdib29sZWFuJykgcHJvYmxlbXMucHVzaChgJHt3Py5kYXl9IOe8uuWwkSBtaW5lYCk7CiAgfQogIGlmIChkYXRhLnNlYWxlZCAhPSBudWxsICYmIHR5cGVvZiBkYXRhLnNlYWxlZCAhPT0gJ29iamVjdCcpIHByb2JsZW1zLnB1c2goJ3NlYWxlZCDnsbvlnovplJnor68nKTsKICBpZiAoZGF0YS5zZWFsZWQgIT0gbnVsbCkgewogICAgaWYgKCd0ZXh0JyBpbiBkYXRhLnNlYWxlZCkgcHJvYmxlbXMucHVzaCgn5pyq5o+t5pmT5p2h55uu5rOE5ryP5LqG5q2j5paHJyk7CiAgICBpZiAoZGF0YS5zZWFsZWQuY291bnQgIT09IHVuZGVmaW5lZCAmJiB0eXBlb2YgZGF0YS5zZWFsZWQuY291bnQgIT09ICdudW1iZXInKSBwcm9ibGVtcy5wdXNoKCdzZWFsZWQg6K6h5pWw57G75Z6L6ZSZ6K+vJyk7CiAgfQogIGlmIChkYXRhLnJlY2VpcHRzICE9IG51bGwpIHsKICAgIGlmICghQXJyYXkuaXNBcnJheShkYXRhLnJlY2VpcHRzKSkgcHJvYmxlbXMucHVzaCgncmVjZWlwdHMg57G75Z6L6ZSZ6K+vJyk7CiAgICBmb3IgKGNvbnN0IHIgb2YgQXJyYXkuaXNBcnJheShkYXRhLnJlY2VpcHRzKSA/IGRhdGEucmVjZWlwdHMgOiBbXSkgewogICAgICBpZiAoIVsncGVuZGluZycsICdhcHByb3ZlZCcsICdyZWplY3RlZCddLmluY2x1ZGVzKHI/LnN0YXR1cykpIHByb2JsZW1zLnB1c2goYOWbnuaJp+eKtuaAgemUmeivr++8miR7cj8uc3RhdHVzfWApOwogICAgICBpZiAoJ3RleHQnIGluIChyIHx8IHt9KSB8fCAnYm9keScgaW4gKHIgfHwge30pKSBwcm9ibGVtcy5wdXNoKCflm57miafms4TmvI/kuobmraPmlocnKTsKICAgIH0KICB9CiAgaWYgKGRhdGEud3JpdGVfcG9saWN5ICE9IG51bGwgJiYgIVsnb3BlbicsICdhcHByb3ZhbCddLmluY2x1ZGVzKGRhdGEud3JpdGVfcG9saWN5KSkgcHJvYmxlbXMucHVzaCgnd3JpdGVfcG9saWN5IOexu+Wei+mUmeivrycpOwogIHJldHVybiBwcm9ibGVtczsKfQoKLyoqCiAqIOiEj+ivneajgOa1i++8iOWJjeerr+WNs+aXtuaPkOekuu+8jOacjeWKoeerr+S7jeaYr+adg+Woge+8ie+8muWwj+WGmSDihpIgbGVldHNwZWFrIOi/mOWOnyDihpIg5Y675o6J6Z2e5a2X5q+N5pWw5a2X77yMCiAqIOWGjeWMuemFjeivjeihqOOAguS4juaVsOaNruW6kyByb29tLnByb2Zhbml0eV9oaXQg5L+d5oyB5ZCM5LiA5aWX6KeE5YiZ44CCCiAqIHBvbnl0YWlsOiDlkK/lj5HlvI/vvIzlv4XnhLbmvI/liKQv6K+v5Yik77yb6K+N6KGo5piv5ZSv5LiA5omp5bGV54K544CCCiAqLwpjb25zdCBQUk9GQU5JVFlfV09SRFMgPSAvKGZ1Y2t8c2hpdHxiaXRjaHxjdW50fHB1c3N5fGFzc2hvbGV8YmFzdGFyZHxzbHV0fHdob3JlfG5pZ2dlcnxmYWdnb3R8cmV0YXJkfHRtZHxubXNsfGNubXxubWJ85YK76YC8fOeFnueslHzmspnmr5R85pON5L2g5aaIfOiNieazpemprHzkvaDlpojnmoR85aaI55qEfOWNp+anvXzlsLznjpt86LSx5Lq6fOWpiuWtkHzpuKHlt7QpLzsKY29uc3QgTEVFVF9NQVAgPSB7IDA6ICdvJywgMTogJ2knLCAzOiAnZScsIDQ6ICdhJywgNTogJ3MnLCA3OiAndCcsICdAJzogJ2EnLCAkOiAncycsICchJzogJ2knIH07CmV4cG9ydCBmdW5jdGlvbiBoYXNQcm9mYW5pdHkodGV4dCkgewogIGNvbnN0IGZsYXQgPSBTdHJpbmcodGV4dCA/PyAnJykKICAgIC50b0xvd2VyQ2FzZSgpCiAgICAucmVwbGFjZSgvWzAxMzQ1N0AkIV0vZywgKGMpID0+IExFRVRfTUFQW2NdKQogICAgLnJlcGxhY2UoL1teXHB7TH1ccHtOfV0vZ3UsICcnKTsKICByZXR1cm4gUFJPRkFOSVRZX1dPUkRTLnRlc3QoZmxhdCk7Cn0KCi8qKiDml6XmnJ8g4oaSIOOAjDLmnIg15pelIMK3IOmZpOWkleOAje+8m+WGnOWOhuefreagh+etvuaVtOS9k+aNouihjO+8jOS4jeaLhuivreS5ieOAgiAqLwpleHBvcnQgZnVuY3Rpb24gZGF5TGFiZWwoaXNvKSB7CiAgY29uc3QgWywgbSwgZF0gPSBTdHJpbmcoaXNvKS5zcGxpdCgnLScpLm1hcChOdW1iZXIpOwogIGNvbnN0IHNwcmluZyA9IHNwcmluZ0RheU9mKGlzbyk7CiAgcmV0dXJuIGAke2195pyIJHtkfeaXpSR7c3ByaW5nID8gYCDCtyAke3NwcmluZy5kYXl9YCA6ICcnfWA7Cn0KCmV4cG9ydCB7IGRheVRva2VucyB9IGZyb20gJy4vY29tbW9uLmpzJzsKCi8qKiDml6XmnJ8g4oaSIOefreagh+etvu+8iOWujOaVtOWGnOWOhuagh+etvuaVtOauteS4jeaLhuWtl++8jOWmguOAjOiFiuaciOS6jOWNgeS4ieOAjeOAjOato+aciOWIneS4gOOAjeOAjOmZpOWkleOAjeOAjOWFg+WuteOAje+8ieOAgiAqLwpleHBvcnQgZnVuY3Rpb24gZGF5U2hvcnRMYWJlbChpc28pIHsKICBjb25zdCBzcHJpbmcgPSBzcHJpbmdEYXlPZihpc28pOwogIHJldHVybiBzcHJpbmc/LmRheSB8fCBgJHtOdW1iZXIoU3RyaW5nKGlzbykuc2xpY2UoNSwgNykpfeaciCR7TnVtYmVyKFN0cmluZyhpc28pLnNsaWNlKDgsIDEwKSl95pelYDsKfQpleHBvcnQgZnVuY3Rpb24gZGF5RW1vamkoaXNvKSB7CiAgcmV0dXJuIHNwcmluZ0RheU9mKGlzbyk/LmVtb2ppIHx8IFNQUklOR19EQVlTWzBdLmVtb2ppOwp9CgovKiog5LiK5rW35pe25Yy655qE5LuK5aSp77yIeXl5eS1tbS1kZO+8ie+8jOWPqueUqOWBmui+k+WFpeahhiBtaW4g5LiO5LmQ6KeC5o+Q56S677yM5pyN5Yqh56uv5LuN5Lya5YaN5qCh6aqM44CCICovCmV4cG9ydCBmdW5jdGlvbiB0b2RheUlTTyhub3cgPSBEYXRlLm5vdygpKSB7CiAgcmV0dXJuIG5ldyBEYXRlKG5vdyArIDggKiAzNjAwMDAwKS50b0lTT1N0cmluZygpLnNsaWNlKDAsIDEwKTsKfQoKLyoqIOacgOi/keWNgeWFreWkqeeahOm7mOiupOaXpeacn++8muW9k+WJjea0u+WKqOWRqOacn++8jOS7juiFiuaciOS6jOWNgeS4ieWIsOWFg+WuteOAgiAqLwpleHBvcnQgZnVuY3Rpb24gZGVmYXVsdERheXMobm93ID0gRGF0ZS5ub3coKSkgewogIHJldHVybiBzcHJpbmdDeWNsZURheXMobmV3IERhdGUobm93KSk7Cn0K
+/**
+ * 春节寄语 · 红包储藏阁纯逻辑
+ * 做什么：储藏阁配置读取、URL/本地存储、昵称与祝福校验、提示文案、payload 形状检查。
+ * 怎么用：room.html 通过 js/room.js 引入；Node 可直接 import（无 DOM 依赖，localStorage 需自备）。
+ */
+
+import { MAX_NAME, MAX_TEXT, SPRING_DAYS, springCycleDays, springDayOf } from './common.js';
+
+export const MAX_TITLE = 30;
+export const MAX_DAYS = 16;
+
+// 部署时在 room.html 的 <head> 里设置；也可以用 ?supabase=https://xxx.supabase.co 临时试用。
+export const SUPABASE_URL = globalThis.SPRING_WISHES_SUPABASE?.url || '';
+export const SUPABASE_ANON_KEY = globalThis.SPRING_WISHES_SUPABASE?.anonKey || '';
+// 只允许公开 key：新版 sb_publishable_…，或旧版 anon JWT（role 必须是 anon）。
+// service_role / sb_secret_… 绝不该出现在浏览器。
+const ANON_KEY_SHAPE = /^(sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/;
+
+export const STORE_KEYS = {
+  owner: 'spring-wishes.room.owner.v1', // 阁主 key（本机）
+  nick: 'spring-wishes.room.nick.v1',   // 参与者昵称（本机）
+  drafts: 'spring-wishes.room.drafts.v1', // 被拒红包草稿（本机；没有阁码时只在这里）
+  creds: 'spring-wishes.room.creds.v1', // 本机记住的回执 { roomKey: { wishId: token } }
+  last: 'spring-wishes.room.last.v1',   // 上次打开的储藏阁，下次一键继续
+  find: 'spring-wishes.room.find.v1',   // 好友找寻码：只定位储藏阁，不是阁主凭证
+  gift: 'spring-wishes.room.gift.v1',   // 写红包时的自动缓存（每分钟一次，提交后清除）
+};
+
+/** 私密回执（128-bit hex）：去空白、小写；形状不对返回空串。 */
+export function cleanToken(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  return /^[0-9a-f]{32}$/.test(v) ? v : '';
+}
+
+/** 6 位易读确认码：去分隔符、转大写（与数据库 room.confirm_norm 一致）。 */
+export function normalizeCode(value) {
+  return String(value ?? '').trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+}
+
+/** 确认码形状：6 位，字母表不含 0/O/1/I/L。 */
+export function codeShapeOk(code) {
+  return /^[2-9A-HJ-KM-NP-Z]{6}$/.test(normalizeCode(code));
+}
+
+/**
+ * 用 room_read 的回执同步本机草稿：只改状态，不碰正文（正文只在发帖人本机）。
+ * 返回 { drafts, freshRejected }：freshRejected 是刚变成被拒的草稿 id，用于立刻通知。
+ */
+export function syncDrafts(drafts, receipts) {
+  const byId = new Map((receipts || []).map((r) => [String(r.id), r.status]));
+  const freshRejected = [];
+  const next = (drafts || []).map((d) => {
+    const status = byId.get(String(d.id));
+    if (!status || status === d.status) return d;
+    if (status === 'rejected') freshRejected.push(d.id);
+    return { ...d, status };
+  });
+  return { drafts: next, freshRejected };
+}
+
+/** 恢复短语归一化（与服务端 room.recovery_norm 一致）：小写，空格/下划线/连续横线都当一个横线。 */
+export function normalizeRecovery(value) {
+  return String(value ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '-');
+}
+
+/**
+ * 从「储藏阁链接 + 恢复码」的混合输入里提取恢复短语（adjective-noun-数字），没有返回空串。
+ * 容忍大小写、全角数字、空格/下划线/连续横线；只认三段式短语，不误吞链接里的 32 位编号。
+ */
+export function recoveryFromInput(value) {
+  const s = String(value ?? '').normalize('NFKC');
+  // 每个词 2–14 个字母：链接里的 32 位编号不会被当成词。
+  const m = s.match(/\b[A-Za-z]{2,14}(?:[\s_-]+[A-Za-z]{2,14}){1,}[\s_-]+\d{2,3}\b/);
+  return m ? normalizeRecovery(m[0]) : '';
+}
+
+/* ---------- 滑动确认 + 自动缓存（纯逻辑，供页面与自检共用） ---------- */
+export const SLIDE_HOLD_MS = 2000;
+
+/** 滑块位移 → 0..1 进度（夹在两端，容差交给调用方）。 */
+export function slideRatio(left, max) {
+  if (!(max > 0)) return 0;
+  return Math.min(1, Math.max(0, left / max));
+}
+
+/** 是否已滑到最右并保持够久：ratio 需 ≥ 0.98，heldMs ≥ 2000。 */
+export function slideDone(ratio, heldMs) {
+  return ratio >= 0.98 && heldMs >= SLIDE_HOLD_MS;
+}
+
+/** 自动缓存节流：距上次保存满 intervalMs 才保存。 */
+export function shouldAutosave(lastSavedAt, now, intervalMs = 60000) {
+  return now - lastSavedAt >= intervalMs;
+}
+
+/** 配置状态：{ url, anonKey, error }。error 为空串表示可连接。 */
+export function roomConfig(search = '') {
+  const q = new URLSearchParams(search);
+  const url = (q.get('supabase') || SUPABASE_URL).trim().replace(/\/+$/, '');
+  const anonKey = (q.get('anon') || SUPABASE_ANON_KEY).trim();
+  if (!url || !anonKey) return { url, anonKey, error: 'missing' };
+  try {
+    const u = new URL(url);
+    // 生产必须 https；本地开发/自测允许 http://localhost 与 http://127.0.0.1
+    const local = u.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(u.hostname);
+    if (u.protocol !== 'https:' && !local) throw new Error('https');
+  } catch {
+    return { url, anonKey, error: 'bad_url' };
+  }
+  if (!ANON_KEY_SHAPE.test(anonKey)) return { url, anonKey, error: 'bad_key' };
+  if (anonKey.startsWith('sb_publishable_')) return { url, anonKey, error: '' };
+  try {
+    const payload = JSON.parse(atob(anonKey.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload?.role && payload.role !== 'anon') return { url, anonKey, error: 'not_anon' };
+  } catch {
+    return { url, anonKey, error: 'bad_key' };
+  }
+  return { url, anonKey, error: '' };
+}
+
+/** 储藏阁链接：#r=<roomKey>&t=<标题>（&o=1 表示阁主视图）。标题只是提示，以服务器为准。 */
+export function roomLink(roomKey, base = location.href, { owner = false, title = '' } = {}) {
+  const url = new URL('room.html', base);
+  url.hash = new URLSearchParams({ r: roomKey, ...(title ? { t: title } : {}), ...(owner ? { o: '1' } : {}) }).toString();
+  return url.toString();
+}
+
+/** 解析 #r=...&o=1；储藏阁 key 必须是 32 位十六进制。 */
+export function parseRoomHash(hash = '') {
+  const q = new URLSearchParams(String(hash).replace(/^#/, ''));
+  const roomKey = (q.get('r') || '').toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(roomKey)) return null;
+  return { roomKey, owner: q.get('o') === '1', title: (q.get('t') || '').slice(0, MAX_TITLE) };
+}
+
+/** 用户粘贴的内容 → 储藏阁 key：完整链接、裸 hash、或 32 位裸编号都认。 */
+export function roomKeyFromInput(value = '') {
+  const s = String(value ?? '').trim();
+  if (!s) return null;
+  if (/^[0-9a-f]{32}$/i.test(s)) return s.toLowerCase();
+  try {
+    const url = new URL(s);
+    const parsed = parseRoomHash(url.hash);
+    if (parsed) return parsed.roomKey;
+  } catch {
+    /* 不是完整 URL，继续按裸 hash 解析 */
+  }
+  return parseRoomHash(s.startsWith('#') ? s : `#${s}`)?.roomKey || null;
+}
+
+/** 32 字节随机数的十六进制（浏览器用 crypto；Node 自检用 webcrypto）。 */
+export function randomKey(cryptoObj = globalThis.crypto) {
+  const bytes = cryptoObj.getRandomValues(new Uint8Array(32));
+  return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export function randomUUID(cryptoObj = globalThis.crypto) {
+  if (cryptoObj?.randomUUID) return cryptoObj.randomUUID();
+  const b = cryptoObj.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+/** 昵称：去首尾空白、去控制字符，1–20 字；无效返回空串。 */
+export function cleanNickname(value) {
+  const v = String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  return [...v].length <= MAX_NAME ? v : [...v].slice(0, MAX_NAME).join('');
+}
+
+/** 祝福正文：保留换行，去控制字符，1–1500 字；无效返回空串。 */
+export function cleanBody(value) {
+  const v = String(value ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
+  return [...v].length <= MAX_TEXT ? v : [...v].slice(0, MAX_TEXT).join('');
+}
+
+/** 服务器错误码 → 中文提示。 */
+export function errorText(code) {
+  const map = {
+    room_not_found: '储藏阁不存在或已过期，检查链接是否完整。',
+    invalid_key: '储藏阁链接格式不对。',
+    owner_denied: '阁主凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的储藏阁链接。',
+    invalid_token: '本机保存的回执信息不完整，换设备或清缓存后可能这样。',
+    delete_denied: '这条红包不能这样操作。',
+    wish_rejected: '这条红包被阁主拒绝了，可以修改后重新送。',
+    send_denied: '这个储藏阁需要阁主确认后才能写入。',
+    invalid_code: '确认码不对，或者已经被处理过了。确认码是 6 位（不含 0/O/1/I/L），找发帖人再核对一下。',
+    invalid_policy: '这个设置暂时不可用，换一个再试。',
+    not_revealed: '这个红包还没到揭晓日期，暂时不能设置公开。',
+    missing_day: '先选一个日期。',
+    day_passed: '这一天已经过去了，不能再写。',
+    day_full: '这一天已经写满 15 条了，换一天吧。',
+    room_full: '这个储藏阁已经写满 120 条了。',
+    rate_limited: '操作太频繁了，等一分钟再试。',
+    missing_nickname: '先填一个昵称。',
+    nickname_too_long: `昵称最多 ${MAX_NAME} 个字。`,
+    missing_text: '祝福不能为空。',
+    text_too_long: `祝福最多 ${MAX_TEXT} 个字。`,
+    missing_title: '给储藏阁起个名字。',
+    title_too_long: `储藏阁名最多 ${MAX_TITLE} 个字。`,
+    invalid_days: `选 1–${MAX_DAYS} 个日期。`,
+    day_out_of_range: '日期范围不对。',
+    days_span_too_wide: '日期跨度最多 31 天。',
+    days_in_use: '选的日期里已经有红包，不能删。',
+        content_blocked: '内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试。',
+    failed_to_fetch: '连不上服务器：检查网络后再试。',
+  };
+  const key = String(code || '').trim();
+  return map[key] || '出了点问题，稍后再试。';
+}
+
+/** RSS 风格错误里取出数据库错误码（PostgREST 放在 message 里）。 */
+export function rpcErrorCode(error) {
+  const message = String(error?.message || error || '');
+  const known = [
+    'room_not_found', 'invalid_key', 'owner_denied', 'invalid_token', 'delete_denied', 'missing_day', 'day_passed', 'day_full',
+    'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text',
+    'text_too_long', 'missing_title', 'title_too_long', 'invalid_days', 'day_out_of_range',
+    'days_span_too_wide', 'days_in_use', 'content_blocked', 'wish_rejected', 'send_denied', 'failed_to_fetch',
+    'invalid_code', 'invalid_policy', 'not_revealed',
+  ];
+  return known.find((k) => message.includes(k)) || message.slice(0, 80);
+}
+
+/**
+ * 检查 room_read 的返回形状；未揭晓红包只可返回计数/日期数量，不能返回正文。
+ * 到期与否一律以服务器返回为准，不看本机时间。
+ */
+export function checkRoomPayload(data) {
+  const problems = [];
+  if (!data || typeof data !== 'object') return ['payload 不是对象'];
+  if (typeof data.title !== 'string' || !data.title) problems.push('title 缺失');
+  if (data.owner !== undefined && typeof data.owner !== 'boolean') problems.push('owner 类型错误');
+  if (!Array.isArray(data.days)) problems.push('days 类型错误');
+  if (!Array.isArray(data.wishes)) problems.push('wishes 类型错误');
+  for (const w of Array.isArray(data.wishes) ? data.wishes : []) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(w?.day || '')) problems.push(`日期格式错误：${w?.day}`);
+    if (typeof w?.text !== 'string' || !w.text) problems.push(`${w?.day} 祝福正文缺失`);
+    if (typeof w?.writer_public !== 'boolean') problems.push(`${w?.day} 缺少 writer_public`);
+    if (typeof w?.mine !== 'boolean') problems.push(`${w?.day} 缺少 mine`);
+  }
+  if (data.sealed != null && typeof data.sealed !== 'object') problems.push('sealed 类型错误');
+  if (data.sealed != null) {
+    if ('text' in data.sealed) problems.push('未揭晓条目泄漏了正文');
+    if (data.sealed.count !== undefined && typeof data.sealed.count !== 'number') problems.push('sealed 计数类型错误');
+  }
+  if (data.receipts != null) {
+    if (!Array.isArray(data.receipts)) problems.push('receipts 类型错误');
+    for (const r of Array.isArray(data.receipts) ? data.receipts : []) {
+      if (!['pending', 'approved', 'rejected'].includes(r?.status)) problems.push(`回执状态错误：${r?.status}`);
+      if ('text' in (r || {}) || 'body' in (r || {})) problems.push('回执泄漏了正文');
+    }
+  }
+  if (data.write_policy != null && !['open', 'approval'].includes(data.write_policy)) problems.push('write_policy 类型错误');
+  return problems;
+}
+
+/**
+ * 脏话检测（前端即时提示，服务端仍是权威）：小写 → leetspeak 还原 → 去掉非字母数字，
+ * 再匹配词表。与数据库 room.profanity_hit 保持同一套规则。
+ * ponytail: 启发式，必然漏判/误判；词表是唯一扩展点。
+ */
+const PROFANITY_WORDS = /(fuck|shit|bitch|cunt|pussy|asshole|bastard|slut|whore|nigger|faggot|retard|tmd|nmsl|cnm|nmb|傻逼|煞笔|沙比|操你妈|草泥马|你妈的|妈的|卧槽|尼玛|贱人|婊子|鸡巴)/;
+const LEET_MAP = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
+export function hasProfanity(text) {
+  const flat = String(text ?? '')
+    .toLowerCase()
+    .replace(/[013457@$!]/g, (c) => LEET_MAP[c])
+    .replace(/[^\p{L}\p{N}]/gu, '');
+  return PROFANITY_WORDS.test(flat);
+}
+
+/** 日期 → 「2月5日 · 除夕」；农历短标签整体换行，不拆语义。 */
+export function dayLabel(iso) {
+  const [, m, d] = String(iso).split('-').map(Number);
+  const spring = springDayOf(iso);
+  return `${m}月${d}日${spring ? ` · ${spring.day}` : ''}`;
+}
+
+export { dayTokens } from './common.js';
+
+/** 日期 → 短标签（完整农历标签整段不拆字，如「腊月二十三」「正月初一」「除夕」「元宵」）。 */
+export function dayShortLabel(iso) {
+  const spring = springDayOf(iso);
+  return spring?.day || `${Number(String(iso).slice(5, 7))}月${Number(String(iso).slice(8, 10))}日`;
+}
+export function dayEmoji(iso) {
+  return springDayOf(iso)?.emoji || SPRING_DAYS[0].emoji;
+}
+
+/** 上海时区的今天（yyyy-mm-dd），只用做输入框 min 与乐观提示，服务端仍会再校验。 */
+export function todayISO(now = Date.now()) {
+  return new Date(now + 8 * 3600000).toISOString().slice(0, 10);
+}
+
+/** 最近十六天的默认日期：当前活动周期，从腊月二十三到元宵。 */
+export function defaultDays(now = Date.now()) {
+  return springCycleDays(new Date(now));
+}
