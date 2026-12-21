@@ -198,65 +198,14 @@
         <h2 id="vault-title" class="vault-title">祝福储藏阁</h2>
       </div>
 
-      <!-- 两张便利贴 Tab：分享 / 阁主设置，互斥展开，可全部收起 -->
-      <div class="note-tabs">
-        <details id="share-note" class="note note--share">
-          <summary>分享储藏阁</summary>
-          <div class="field">
-            <label for="share-link">储藏阁链接</label>
-            <div class="copy-row">
-              <input id="share-link" type="text" readonly>
-              <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
-            </div>
-          </div>
-          <form id="recover-form-inroom" class="recovery-box" hidden>
-            <div class="field">
-              <label for="recover-input-inroom">好友找寻码</label>
-              <p class="hint">链接无法分享时，把好友找寻码发给好友；它只能找到储藏阁，不能管理。</p>
-              <div class="copy-row">
-                <input id="recover-input-inroom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="snowy-bell-42">
-                <button id="copy-find-code" class="btn btn--small" type="button" hidden>🔗 复制</button>
-              </div>
-            </div>
-            <div class="fieldset-row">
-              <button class="btn btn--small" type="submit">🔍 验证好友找寻码</button>
-            </div>
-          </form>
-        </details>
-
-        <details id="settings-note" class="note note--settings">
-          <summary>阁主设置</summary>
-
-          <div id="owner-link-row" class="field owner-only" hidden>
-            <label for="owner-link">阁主专属链接</label>
-            <p class="hint">日常一键打开和管理用，别分享。</p>
-            <div class="copy-row">
-              <input id="owner-link" type="text" readonly>
-              <button id="copy-owner-link" class="btn btn--small" type="button" hidden>🔗 复制链接</button>
-              <button id="owner-delete" class="btn btn--small btn--quiet" type="button">删除储藏阁</button>
-            </div>
-          </div>
-
-          <section id="owner-panel" class="owner-only" hidden>
-            <div class="field">
-              <label for="owner-title">储藏阁名</label>
-              <input id="owner-title" type="text" maxlength="30">
-            </div>
-            <div class="field">
-              <label for="owner-policy">谁能写祝福</label>
-              <select id="owner-policy">
-                <option value="open">任何人都可以写</option>
-                <option value="approval">先给我确认（发帖人把 6 位确认码发给我）</option>
-              </select>
-            </div>
-            <div class="fieldset-row">
-              <button id="switch-vault" class="btn btn--small btn--ghost" type="button">离开当前储藏阁</button>
-              <button id="owner-save" class="btn btn--small" type="button">保存</button>
-            </div>
-          </section>
-        </details>
-      </div>
-
+      <!-- 储藏阁上方常驻分享条：只放链接与复制，和木格衔接 -->
+      <section id="share-note" class="note note--share share-strip" aria-labelledby="share-note-title">
+        <label id="share-note-title" for="share-link">分享储藏阁链接</label>
+        <div class="copy-row">
+          <input id="share-link" type="text" readonly>
+          <button id="copy-room-link" class="btn btn--small" type="button">🔗 复制链接</button>
+        </div>
+      </section>
       <div class="wood-frame vault-frame">
         <details id="review-fold" class="vault-review note--review owner-only" hidden>
           <summary aria-label="按确认码审核">📮 审核</summary>
@@ -276,6 +225,38 @@
       </div>
       <p id="sealed-total" class="sealed-total" hidden></p>
 
+      <details id="settings-note" class="note note--settings settings-note">
+        <summary>阁主设置</summary>
+
+        <div id="owner-link-row" class="field owner-only" hidden>
+          <label for="owner-link">阁主专属链接</label>
+          <p class="hint">日常一键打开和管理用，别分享。</p>
+          <div class="copy-row">
+            <input id="owner-link" type="text" readonly>
+            <button id="copy-owner-link" class="btn btn--small" type="button" hidden>🔗 复制链接</button>
+            <button id="owner-delete" class="btn btn--small btn--quiet" type="button">删除储藏阁</button>
+          </div>
+        </div>
+
+        <section id="owner-panel" class="owner-only" hidden>
+          <div class="field">
+            <label for="owner-title">储藏阁名</label>
+            <input id="owner-title" type="text" maxlength="30">
+          </div>
+          <div class="field">
+            <label for="owner-policy">谁能写祝福</label>
+            <select id="owner-policy">
+              <option value="open">任何人都可以写</option>
+              <option value="approval">先给我确认（发帖人把 6 位确认码发给我）</option>
+            </select>
+          </div>
+          <div class="fieldset-row">
+            <button id="switch-vault" class="btn btn--small btn--ghost" type="button">离开当前储藏阁</button>
+            <button id="owner-save" class="btn btn--small" type="button">保存</button>
+          </div>
+        </section>
+      </details>
+
       <details class="help">
         <summary>常见问题与安全说明</summary>
         <ul>
@@ -283,7 +264,7 @@
           <li>揭晓后：阁主能看到全部祝福；写祝福的人能看到自己写的那条。想让其他访客也看到，要在红包里双方都同意公开：写的人选「允许其他人看到」，阁主选「公开这条」。</li>
           <li>阁主管理：
             <ul>
-              <li>储藏阁上方有两张便利贴：左边「分享储藏阁」放链接，右边「阁主设置」改名字、切换“谁能写祝福”、删除储藏阁。一次只展开一张，再点一次就收起。</li>
+              <li>储藏阁上方固定展示分享链接，复制后发给好友即可。阁主设置在储藏阁下方，可改名字、切换“谁能写祝福”、删除储藏阁。</li>
               <li>需要确认的储藏阁，储藏阁右上角会出现「审核」小菜单：发帖人把 6 位确认码发给你，粘贴进去批准或拒绝，红包才进入储藏阁。</li>
               <li>阁主专属链接能管理储藏阁，只给自己；好友找寻码只给好友，用来找到储藏阁，不能管理。</li>
             </ul>

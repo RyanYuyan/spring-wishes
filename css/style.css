@@ -1104,9 +1104,11 @@ input[type="date"] { min-height: 2.75rem; }
 .manage-fold summary { cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1.05rem; }
 .manage-fold > *:not(summary) { margin-top: 0.8rem; }
 
-/* 分享 / 设置两张便利贴：储藏阁上方左右并排，互斥展开（js/vault.js），可全部收起 */
-.note-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1rem; align-items: start; }
-/* 折叠时两张便利贴一样高，展开时各自长高 */
+/* 储藏阁上方分享条 + 下方阁主设置：都是纸片，与红木格呼应 */
+.share-strip { margin-top: 1rem; display: grid; gap: 0.3rem; border-radius: 8px 8px 0 0; border-bottom: 0; }
+.share-strip::before { display: none; }
+.share-strip > label { font-family: var(--serif); font-weight: 700; color: var(--red-deep); }
+.settings-note { margin-top: 1rem; }
 .note {
   border: 1.5px solid rgba(179, 20, 27, 0.28);
   border-radius: 4px 14px 14px 14px;
@@ -1138,9 +1140,6 @@ input[type="date"] { min-height: 2.75rem; }
 .note[open] > summary { margin-bottom: 0.7rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
 .note .owner-only { border: 0; padding: 0.6rem 0 0; margin-top: 0.6rem; }
-@media (max-width: 560px) {
-  .note-tabs { grid-template-columns: 1fr; }
-}
 
 /* 储藏阁右上角的审核小菜单：默认折叠，点开才占地方 */
 .wood-frame { position: relative; }

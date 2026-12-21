@@ -39,10 +39,8 @@ function writeStore(key, value) {
 let roomKey = route?.roomKey || (!location.hash ? (readStore(STORE_KEYS.last, '') || '') : '');
 // ponytail: 自动恢复只接受 32 位储藏阁 key；旧/坏记忆不能挡住入口。
 const ownerKey = roomKey ? readStore(STORE_KEYS.owner, {})[roomKey] || '' : '';
-// 本机存的主人 key 优先；用好友找寻码解锁后换成它（同样能过 owner_ok）。
 let ownerSecret = ownerKey;
 const myCreds = () => (roomKey ? readStore(STORE_KEYS.creds, {})[roomKey] || {} : {});
-const myFindCode = () => (roomKey ? (readStore(STORE_KEYS.find, {})[roomKey] || readStore(STORE_KEYS.owner, {})[roomKey] || '') : '');
 let lastPayload = null;
 
 /* ---------- 小工具 ---------- */
@@ -215,7 +213,6 @@ $('letter-owner-public').addEventListener('change', (event) => {
 function renderOwner(payload) {
   const panel = $('owner-panel');
   panel.hidden = !payload.owner;
-  $('recover-form-inroom').hidden = false;
   $('review-fold').hidden = !payload.owner;
   if (!payload.owner) return;
   $('owner-title').value = payload.title;
@@ -232,12 +229,6 @@ function syncReviewVisibility(payload = lastPayload) {
   const fold = $('review-fold');
   fold.hidden = !payload?.owner || payload.write_policy !== 'approval';
 }
-
-// 分享 / 设置两张便利贴互斥展开：点开一张自动收起另一张，两张都能全部收起。
-const notes = [$('share-note'), $('settings-note')];
-notes.forEach((note) => note.addEventListener('toggle', () => {
-  if (note.open) notes.forEach((other) => { if (other !== note) other.open = false; });
-}));
 
 /* ---------- 加载储藏阁 ---------- */
 async function loadVault() {
@@ -365,36 +356,12 @@ $('recover-form').addEventListener('submit', async (event) => {
   await loadVault();
 });
 
-// 储藏阁视图内的好友找寻码
-$('recover-form-inroom').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const phrase = normalizeRecovery($('recover-input-inroom').value);
-  if (!phrase) return showToast('先输入好友找寻码');
-  const btn = event.target.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  try {
-    const found = await rpc('room_find_by_code', { p_find_code: phrase });
-    if (found.room_key !== roomKey) return showToast('这个找寻码属于别的储藏阁');
-    const finds = readStore(STORE_KEYS.find, {});
-    finds[roomKey] = phrase;
-    writeStore(STORE_KEYS.find, finds);
-    $('recover-input-inroom').value = '';
-    showToast('好友找寻码已保存');
-    await loadVault();
-  } catch (e) {
-    showToast(errorText(e.code || e.message));
-  } finally {
-    btn.disabled = false;
-  }
-});
-
 /* ---------- 分享与阁主操作 ---------- */
 $('copy-room-link').addEventListener('click', () => copy($('share-link').value, '储藏阁链接已复制'));
 $('copy-owner-link').addEventListener('click', () => copy($('owner-link').value, '阁主专属链接已复制，别分享给别人'));
 $('copy-created-room').addEventListener('click', () => copy($('created-room-link').value, '储藏阁链接已复制'));
 $('copy-created-owner').addEventListener('click', () => copy($('created-owner-link').value, '阁主专属链接已复制，自己收好'));
 $('copy-created-recovery').addEventListener('click', () => copy($('created-recovery').value, '好友找寻码已复制'));
-$('copy-find-code').addEventListener('click', () => copy(myFindCode(), '好友找寻码已复制'));
 $('go-room').addEventListener('click', () => {
   $('created-panel').close();
 });
