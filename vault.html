@@ -19,7 +19,7 @@
         <button id="back-home" type="button">← 返回主页</button>
       </div>
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
-      <h1 id="vault-heading">春节寄语 · 惊喜祝福红包</h1>
+      <h1 id="vault-heading">我的祝福储藏阁</h1>
     </header>
 
     <div id="config-error" class="panel config-error" role="alert" hidden>
@@ -40,17 +40,15 @@
         <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
       </form>
       <h2 id="recover-dialog-title">个人祝福储藏阁</h2>
-      <div class="vault-entry-actions vault-entry-actions--form">
-        <button id="register-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog">🏮创建我的祝福储藏阁</button>
-      </div>
       <form id="recover-form" class="vault-recover-form" novalidate>
         <div class="field">
           <div class="field-label-row">
             <label for="recover-input">储藏阁链接 / 好友找寻码</label>
-            <button id="paste-recover" class="input-action input-action--inline" type="button">粘贴</button>
+            <button id="register-toggle" class="input-action input-action--inline" type="button" aria-haspopup="dialog">🏮 创建我的祝福储藏阁</button>
           </div>
           <div class="input-with-action">
             <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
+            <button id="paste-recover" class="input-action" type="button">粘贴</button>
           </div>
         </div>
         <button class="btn btn--block" type="submit" value="open">🏮 打开</button>
@@ -84,12 +82,10 @@
         </div>
       </div>
       <div class="field owner-only">
-        <label for="created-owner-link">阁主专属链接</label>
+        <label>阁主专属链接</label>
         <p class="hint hint--strong">自己管理用，别分享！</p>
-        <div class="copy-row">
-          <input id="created-owner-link" type="text" readonly>
-          <button id="copy-created-owner" class="btn btn--small btn--ghost" type="button">🔑 复制链接</button>
-        </div>
+        <p id="created-owner-link" class="visually-hidden"></p>
+        <button id="copy-created-owner" class="btn btn--small" type="button">🔑 复制阁主链接</button>
       </div>
       <div class="field recovery-box">
         <label for="created-recovery">好友找寻码</label>
@@ -207,16 +203,16 @@
       <p id="sealed-total" class="sealed-total" hidden></p>
 
       <details id="settings-note" class="note note--settings settings-note">
-        <summary>阁主设置</summary>
+        <summary>
+          <span>阁主设置</span>
+          <button id="owner-delete" class="btn btn--small btn--quiet" type="button">删除储藏阁</button>
+        </summary>
 
         <div id="owner-link-row" class="field owner-only" hidden>
-          <label for="owner-link">阁主专属链接</label>
+          <label>阁主专属链接</label>
           <p class="hint">日常一键打开和管理用，别分享。</p>
-          <div class="copy-row">
-            <input id="owner-link" type="text" readonly>
-            <button id="copy-owner-link" class="btn btn--small" type="button" hidden>🔗 复制链接</button>
-            <button id="owner-delete" class="btn btn--small btn--quiet" type="button">删除储藏阁</button>
-          </div>
+          <p id="owner-link" class="visually-hidden"></p>
+          <button id="copy-owner-link" class="btn btn--small" type="button" hidden>🔗 复制阁主链接</button>
         </div>
 
         <section id="owner-panel" class="owner-only" hidden>

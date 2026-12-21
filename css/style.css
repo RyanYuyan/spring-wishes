@@ -257,13 +257,15 @@ summary:focus-visible {
   border: 1.5px solid rgba(242, 193, 78, 0.85);
   box-shadow: none;
 }
-/* 纸面板（浅底）里的描边按钮：金边看不清，改用深棕字 + 春节红边 */
-.panel .btn--ghost {
+/* 浅色表单背景上的按钮：深棕字 + 红边 + 浅底，避免浅金描边看不清 */
+.gift-dialog .btn--ghost,
+.entry-dialog .btn--ghost {
   --fg: var(--red-deep);
-  border-color: rgba(179, 20, 27, 0.7);
-  background: rgba(255, 246, 230, 0.6);
+  --bg: #fff7e3;
+  border: 1.5px solid rgba(179, 20, 27, 0.7);
+  box-shadow: none;
 }
-.panel .btn--ghost:hover { background: rgba(242, 193, 78, 0.28); border-color: var(--red); }
+.btn--ghost:hover { background: rgba(242, 193, 78, 0.28); border-color: var(--red); }
 .btn--small { padding: 0.45rem 0.95rem; font-size: 0.88rem; }
 /* 禁用：不只靠透明度，保留虚线边和浅底，一眼看出点不了 */
 .btn:disabled {
@@ -698,13 +700,13 @@ textarea { min-height: 6.5rem; resize: vertical; }
 
 details.help {
   margin-top: 1.5rem;
-  border: 1px solid rgba(242, 193, 78, 0.35);
+  border: 1.5px solid rgba(122, 13, 18, 0.45);
   border-radius: 14px;
   padding: 0.7rem 1rem;
-  background: rgba(255, 246, 230, 0.05);
+  background: #fff7e3;
 }
-details.help summary { cursor: pointer; color: var(--gold-soft); font-weight: 700; }
-details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0.9rem; }
+details.help summary { cursor: pointer; color: var(--red-deep); font-weight: 700; }
+details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 
 /* ---------- 减少动画 ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -1035,7 +1037,7 @@ input[type="date"] { min-height: 2.75rem; }
     linear-gradient(180deg, #7b2029, #4a1017);
   box-shadow: inset 0 0 0 2px rgba(242, 193, 78, 0.42), inset 0 0 24px rgba(25, 2, 5, 0.55), 0 14px 32px rgba(0, 0, 0, 0.35);
 }
-.vault-frame { min-height: 28rem; }
+.vault-frame { min-height: 0; }
 .vault-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.3rem, 1.4vw, 0.6rem); }
 @media (max-width: 379px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .vault-cell {
@@ -1147,10 +1149,12 @@ input[type="date"] { min-height: 2.75rem; }
 .note > summary {
   cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1rem;
   list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
 }
 .note > summary::-webkit-details-marker { display: none; }
-.note > summary::after { content: " ▾"; font-size: 0.8em; }
+.note > summary::after { content: " ▾"; font-size: 0.8em; order: 1; margin-left: auto; }
 .note[open] > summary::after { content: " ▴"; }
+.note > summary #owner-delete { order: 2; margin-left: 0; }
 .note[open] > summary { margin-bottom: 0.7rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
 .note .owner-only { border: 0; padding: 0.6rem 0 0; margin-top: 0.6rem; }

@@ -67,6 +67,15 @@ function el(tag, className, text) {
   if (text != null) node.textContent = text;
   return node;
 }
+function showCopyFeedback(btn) {
+  if (!btn.dataset.resting) btn.dataset.resting = btn.textContent;
+  btn.textContent = '√复制成功';
+  clearTimeout(Number(btn.dataset.timer || 0));
+  btn.dataset.timer = String(setTimeout(() => { btn.textContent = btn.dataset.resting || btn.textContent; }, 3000));
+}
+function ownerCopyLink() {
+  return roomLink(roomKey, location.href, { owner: true, title: lastPayload?.title });
+}
 
 /* ---------- Supabase 客户端 ---------- */
 let client = null;
@@ -248,7 +257,6 @@ async function loadVault() {
     writeStore(STORE_KEYS.last, roomKey);
     $('vault-title').textContent = data.title;
     $('share-link').value = roomLink(roomKey, location.href, { title: data.title });
-    $('owner-link').value = ownerKey ? roomLink(roomKey, location.href, { owner: true, title: data.title }) : '';
     $('owner-link-row').hidden = !ownerKey;
     $('copy-owner-link').hidden = !ownerKey;
     $('switch-vault').hidden = !ownerKey;
@@ -265,7 +273,24 @@ async function loadVault() {
   }
 }
 
+// 返回主页在任何状态下都可用：清掉本机记忆，避免下次又直接跳回旧房间。
+$('back-home')?.addEventListener('click', () => {
+  try {
+    localStorage.removeItem(STORE_KEYS.last);
+  } catch { /* 隐私模式 */ }
+  roomKey = '';
+  ownerSecret = '';
+  location.href = 'index.html';
+});
+
 /* ---------- 入口：注册 / 找回 ---------- */
+function rememberedRoomKey() {
+  const last = readStore(STORE_KEYS.last, '') || '';
+  if (typeof last === 'string' && /^[0-9a-f]{32,64}$/i.test(last)) return last.toLowerCase();
+  const owners = readStore(STORE_KEYS.owner, {});
+  const keys = owners && typeof owners === 'object' ? Object.keys(owners) : [];
+  return keys.find((key) => /^[0-9a-f]{32,64}$/i.test(key))?.toLowerCase() || '';
+}
 // 注册时按当前活动周期预置十六天；已经过去的日子数据库不收，所以只留今天及以后。
 function vaultDays() {
   const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
@@ -275,15 +300,16 @@ function vaultDays() {
   return left.length ? left : cycle;
 }
 
-if (isHome) {
-  $('vault-toggle')?.addEventListener('click', () => { location.href = 'vault.html'; });
-} else if (config.error || !window.supabase) {
-  showConfigProblem();
-} else {
-  const registerDialog = $('register-dialog');
-  const recoverDialog = $('recover-dialog');
-  const createdPanel = $('created-panel');
-  $('vault-toggle').addEventListener('click', () => recoverDialog.showModal());
+// 入口逻辑两页共用：无本机房间→找回/创建弹窗；有房间→跳个人阁。
+const registerDialog = $('register-dialog');
+const recoverDialog = $('recover-dialog');
+const createdPanel = $('created-panel');
+if (registerDialog && recoverDialog && createdPanel) {
+  $('vault-toggle').addEventListener('click', () => {
+    const key = rememberedRoomKey();
+    if (key) location.href = vaultUrl(key, Boolean(readStore(STORE_KEYS.owner, {})[key]));
+    else recoverDialog.showModal();
+  });
   $('paste-recover').addEventListener('click', async () => {
     try {
       const text = await navigator.clipboard.readText();
@@ -322,7 +348,9 @@ if (isHome) {
       writeStore(STORE_KEYS.owner, owners);
       const base = location.href.split('#')[0];
       $('created-room-link').value = roomLink(res.room_key, base, { title: res.title });
-      $('created-owner-link').value = roomLink(res.room_key, base, { owner: true, title: res.title });
+      $('created-owner-link').dataset.link = roomLink(res.room_key, base, { owner: true, title: res.title });
+      $('created-owner-link').textContent = '';
+      $('copy-created-owner').dataset.link = $('created-owner-link').dataset.link;
       $('created-recovery').value = res.recovery_phrase || '';
       registerDialog.close();
       createdPanel.dataset.roomKey = res.room_key;
@@ -366,30 +394,9 @@ if (isHome) {
   });
 
   /* ---------- 分享与阁主操作 ---------- */
-  $('back-home')?.addEventListener('click', () => {
-    try {
-      localStorage.removeItem(STORE_KEYS.last);
-    } catch { /* 隐私模式 */ }
-    roomKey = '';
-    ownerSecret = '';
-    history.replaceState(null, '', location.pathname + location.search);
-    $('vault-view').hidden = true;
-    $('vault-error').hidden = true;
-    $('created-panel').hidden = true;
-    $('vault-entry').hidden = false;
-    location.href = 'index.html';
-  });
-  $('copy-room-link').addEventListener('click', async () => {
-    const btn = $('copy-room-link');
-    if (!btn.dataset.resting) btn.dataset.resting = btn.textContent;
-    await copy($('share-link').value, '储藏阁链接已复制');
-    btn.textContent = '√复制成功';
-    clearTimeout(Number(btn.dataset.timer || 0));
-    btn.dataset.timer = String(setTimeout(() => { btn.textContent = btn.dataset.resting; }, 3000));
-  });
-  $('copy-owner-link').addEventListener('click', () => copy($('owner-link').value, '阁主专属链接已复制，别分享给别人'));
-  $('copy-created-room').addEventListener('click', () => copy($('created-room-link').value, '储藏阁链接已复制'));
-  $('copy-created-owner').addEventListener('click', () => copy($('created-owner-link').value, '阁主专属链接已复制，自己收好'));
+  $('copy-room-link').addEventListener('click', async () => { await copy($('share-link').value, '储藏阁链接已复制'); showCopyFeedback($('copy-room-link')); });
+  $('copy-owner-link').addEventListener('click', async () => { await copy(ownerCopyLink(), '阁主专属链接已复制，别分享给别人'); showCopyFeedback($('copy-owner-link')); });
+  $('copy-created-owner').addEventListener('click', async () => { await copy($('copy-created-owner').dataset.link || roomLink(roomKey, location.href, { owner: true, title: lastPayload?.title }), '阁主专属链接已复制，自己收好'); showCopyFeedback($('copy-created-owner')); });
   $('copy-created-recovery').addEventListener('click', () => copy($('created-recovery').value, '好友找寻码已复制'));
   $('go-room').addEventListener('click', () => {
     const key = createdPanel.dataset.roomKey;
