@@ -3,28 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>春节寄语 · 惊喜祝福红包</title>
+  <title>惊喜祝福红包</title>
   <meta name="description" content="创建或打开你的祝福储藏阁，也可以在这里给朋友送一个祝福红包。">
   <meta name="theme-color" content="#7a0d12">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
-  <link rel="canonical" href="vault.html">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="vault">
+<body data-page="home">
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <main id="main" class="wrap">
     <header class="hero">
       <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
-      <h1 id="vault-heading">春节寄语 · 惊喜祝福红包</h1>
+      <h1 id="home-heading">惊喜祝福红包</h1>
     </header>
 
     <div id="config-error" class="panel config-error" role="alert" hidden>
       祝福储藏阁暂时还没开放，稍后再试。
     </div>
 
-    <!-- 未创建 / 未恢复：创建、打开、给朋友送祝福都从这里进弹窗 -->
-    <section id="vault-entry" class="vault-entry" aria-labelledby="entry-title" hidden>
+    <section id="vault-entry" class="vault-entry" aria-labelledby="entry-title">
       <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
       <div class="vault-entry-actions vault-entry-actions--home">
         <button id="vault-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog">🏮我的祝福储藏阁</button>
@@ -55,17 +53,15 @@
         <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
       </form>
       <h2 id="recover-dialog-title">个人祝福储藏阁</h2>
-      <div class="vault-entry-actions vault-entry-actions--form">
-        <button id="register-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog">🏮创建我的祝福储藏阁</button>
-      </div>
       <form id="recover-form" class="vault-recover-form" novalidate>
         <div class="field">
           <div class="field-label-row">
             <label for="recover-input">储藏阁链接 / 好友找寻码</label>
-            <button id="paste-recover" class="input-action input-action--inline" type="button">粘贴</button>
+            <button id="register-toggle" class="input-action input-action--inline" type="button" aria-haspopup="dialog">🏮 创建我的祝福储藏阁</button>
           </div>
           <div class="input-with-action">
             <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
+            <button id="paste-recover" class="input-action" type="button">粘贴</button>
           </div>
         </div>
         <button class="btn btn--block" type="submit" value="open">🏮 打开</button>
@@ -202,84 +198,6 @@
         </ul>
       </details>
     </dialog>
-
-    <!-- 储藏阁主视图 -->
-    <div id="vault-view" hidden>
-      <div class="vault-bar">
-        <h2 id="vault-title" class="vault-title">祝福储藏阁</h2>
-        <button id="copy-room-link" class="btn btn--small btn--ghost" type="button">🔗 分享储藏阁链接</button>
-      </div>
-
-      <!-- 储藏阁上方常驻分享条：只放链接与复制，和木格衔接 -->
-      <input id="share-link" type="hidden" readonly>
-      <div class="wood-frame vault-frame">
-        <details id="review-fold" class="vault-review note--review owner-only" hidden>
-          <summary aria-label="按确认码审核">📮 审核</summary>
-          <p id="owner-pending" class="hint"></p>
-          <form id="review-form">
-            <div class="field field--code">
-              <input id="review-code" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="请粘贴来自好友/家人的确认码" inputmode="latin" autocapitalize="characters" aria-label="确认码">
-              <p class="hint">发帖人发来的 6 位码，不含 0/O/1/I/L。</p>
-            </div>
-            <div class="fieldset-row">
-              <button class="btn btn--small" type="submit" value="approve">✅ 批准</button>
-              <button class="btn btn--small btn--danger" type="submit" value="reject">✖ 拒绝</button>
-            </div>
-          </form>
-        </details>
-        <div id="vault-grid" class="vault-grid"></div>
-      </div>
-      <p id="sealed-total" class="sealed-total" hidden></p>
-
-      <details id="settings-note" class="note note--settings settings-note">
-        <summary>阁主设置</summary>
-
-        <div id="owner-link-row" class="field owner-only" hidden>
-          <label for="owner-link">阁主专属链接</label>
-          <p class="hint">日常一键打开和管理用，别分享。</p>
-          <div class="copy-row">
-            <input id="owner-link" type="text" readonly>
-            <button id="copy-owner-link" class="btn btn--small" type="button" hidden>🔗 复制链接</button>
-            <button id="owner-delete" class="btn btn--small btn--quiet" type="button">删除储藏阁</button>
-          </div>
-        </div>
-
-        <section id="owner-panel" class="owner-only" hidden>
-          <div class="field">
-            <label for="owner-title">储藏阁名</label>
-            <input id="owner-title" type="text" maxlength="30">
-          </div>
-          <div class="field">
-            <label for="owner-policy">谁能写祝福</label>
-            <select id="owner-policy">
-              <option value="open">任何人都可以写</option>
-              <option value="approval">先给我确认（发帖人把 6 位确认码发给我）</option>
-            </select>
-          </div>
-          <div class="fieldset-row">
-            <button id="switch-vault" class="btn btn--small btn--light-red" type="button">离开当前储藏阁</button>
-            <button id="owner-save" class="btn btn--small" type="button">保存</button>
-          </div>
-        </section>
-      </details>
-
-      <details class="help">
-        <summary>常见问题与安全说明</summary>
-        <ul>
-          <li>红包在揭晓日期之前打不开，谁也不显示正文，连写祝福的人自己也不行。到日子一起揭晓。</li>
-          <li>揭晓后：阁主能看到全部祝福；写祝福的人能看到自己写的那条。想让其他访客也看到，要在红包里双方都同意公开：写的人选「允许其他人看到」，阁主选「公开这条」。</li>
-          <li>阁主管理：
-            <ul>
-              <li>储藏阁上方固定展示分享链接，复制后发给好友即可。阁主设置在储藏阁下方，可改名字、切换“谁能写祝福”、删除储藏阁。</li>
-              <li>需要确认的储藏阁，储藏阁右上角会出现「审核」小菜单：发帖人把 6 位确认码发给你，粘贴进去批准或拒绝，红包才进入储藏阁。</li>
-              <li>阁主专属链接能管理储藏阁，只给自己；好友找寻码只给好友，用来找到储藏阁，不能管理。</li>
-            </ul>
-          </li>
-        </ul>
-      </details>
-    </div>
-
-    <section id="vault-error" class="panel" role="alert" hidden></section>
 
     <footer class="foot">
       <p class="knot" aria-hidden="true">🏮 ✦ 🧧 ✦ 🏮</p>
