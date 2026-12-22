@@ -393,12 +393,10 @@ if (registerDialog && recoverDialog && createdPanel) {
     location.href = vaultUrl(roomKey, false);
   });
 
-  /* ---------- 分享与阁主操作 ---------- */
-  $('copy-room-link').addEventListener('click', async () => { await copy($('share-link').value, '储藏阁链接已复制'); showCopyFeedback($('copy-room-link')); });
-  $('copy-owner-link').addEventListener('click', async () => { await copy(ownerCopyLink(), '阁主专属链接已复制，别分享给别人'); showCopyFeedback($('copy-owner-link')); });
-  $('copy-created-owner').addEventListener('click', async () => { await copy($('copy-created-owner').dataset.link || roomLink(roomKey, location.href, { owner: true, title: lastPayload?.title }), '阁主专属链接已复制，自己收好'); showCopyFeedback($('copy-created-owner')); });
-  $('copy-created-recovery').addEventListener('click', () => copy($('created-recovery').value, '好友找寻码已复制'));
-  $('go-room').addEventListener('click', () => {
+  /* ---------- 分享与阁主操作（首页只有创建成功弹窗，其他元素不在 DOM） ---------- */
+  $('copy-created-owner')?.addEventListener('click', async () => { await copy($('copy-created-owner').dataset.link || roomLink(roomKey, location.href, { owner: true, title: lastPayload?.title }), '阁主专属链接已复制，自己收好'); showCopyFeedback($('copy-created-owner')); });
+  $('copy-created-recovery')?.addEventListener('click', () => copy($('created-recovery').value, '好友找寻码已复制'));
+  $('go-room')?.addEventListener('click', () => {
     const key = createdPanel.dataset.roomKey;
     createdPanel.close();
     if (key) location.href = vaultUrl(key, createdPanel.dataset.owner === '1');
@@ -409,78 +407,83 @@ if (registerDialog && recoverDialog && createdPanel) {
     if (key) location.href = vaultUrl(key, createdPanel.dataset.owner === '1');
     else $('vault-entry').hidden = false;
   });
-  // 切换储藏阁：回到只显示「创建 / 打开」入口的状态，本机记住的 key 不受影响。
-  $('switch-vault').addEventListener('click', () => {
-    roomKey = '';
-    ownerSecret = '';
-    try { localStorage.removeItem(STORE_KEYS.last); } catch { /* 隐私模式 */ }
-    location.href = 'vault.html';
-  });
 
-  $('owner-save').addEventListener('click', async () => {
-    if (!ownerSecret) return;
-    const title = $('owner-title').value.trim().slice(0, MAX_TITLE);
-    const days = (lastPayload?.days || []).slice().sort();
-    if (!title) return showToast('储藏阁名不能为空');
-    if (!days.length || days.length > MAX_DAYS) return showToast(`至少留一天，最多 ${MAX_DAYS} 天`);
-    try {
-      await rpc('room_owner_update', { p_room_key: roomKey, p_owner_key: ownerSecret, p_title: title, p_days: days });
-      showToast('已保存');
-      await loadVault();
-    } catch (e) {
-      showToast(errorText(e.code || e.message));
-    }
-  });
+  if (!isHome) {
+    $('copy-room-link')?.addEventListener('click', async () => { await copy($('share-link').value, '储藏阁链接已复制'); showCopyFeedback($('copy-room-link')); });
+    $('copy-owner-link')?.addEventListener('click', async () => { await copy(ownerCopyLink(), '阁主专属链接已复制，别分享给别人'); showCopyFeedback($('copy-owner-link')); });
+    // 切换储藏阁：回到只显示「创建 / 打开」入口的状态，本机记住的 key 不受影响。
+    $('switch-vault').addEventListener('click', () => {
+      roomKey = '';
+      ownerSecret = '';
+      try { localStorage.removeItem(STORE_KEYS.last); } catch { /* 隐私模式 */ }
+      location.href = 'vault.html';
+    });
 
-  $('owner-delete').addEventListener('click', async () => {
-    if (!ownerSecret || !confirm('删除整个储藏阁？所有祝福红包都会一起删除，不能恢复。')) return;
-    try {
-      await rpc('room_owner_delete', { p_room_key: roomKey, p_owner_key: ownerSecret });
-      const owners = readStore(STORE_KEYS.owner, {});
-      delete owners[roomKey];
-      writeStore(STORE_KEYS.owner, owners);
-      showToast('储藏阁已删除');
-      setTimeout(() => { location.href = 'index.html'; }, 900);
-    } catch (e) {
-      showToast(errorText(e.code || e.message));
-    }
-  });
+    $('owner-save')?.addEventListener('click', async () => {
+      if (!ownerSecret) return;
+      const title = $('owner-title').value.trim().slice(0, MAX_TITLE);
+      const days = (lastPayload?.days || []).slice().sort();
+      if (!title) return showToast('储藏阁名不能为空');
+      if (!days.length || days.length > MAX_DAYS) return showToast(`至少留一天，最多 ${MAX_DAYS} 天`);
+      try {
+        await rpc('room_owner_update', { p_room_key: roomKey, p_owner_key: ownerSecret, p_title: title, p_days: days });
+        showToast('已保存');
+        await loadVault();
+      } catch (e) {
+        showToast(errorText(e.code || e.message));
+      }
+    });
 
-  $('owner-policy').addEventListener('change', async (event) => {
-    if (!ownerSecret) return;
-    const select = event.target;
-    select.disabled = true;
-    try {
-      await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: select.value });
-      showToast(select.value === 'approval' ? '已切换：新红包需要你确认' : '已切换：任何人都可以直接写祝福');
-      syncReviewVisibility({ ...lastPayload, write_policy: select.value });
-      await loadVault();
-    } catch (e) {
-      showToast(errorText(e.code || e.message));
-    } finally {
-      select.disabled = false;
-    }
-  });
+    $('owner-delete')?.addEventListener('click', async () => {
+      if (!ownerSecret || !confirm('删除整个储藏阁？所有祝福红包都会一起删除，不能恢复。')) return;
+      try {
+        await rpc('room_owner_delete', { p_room_key: roomKey, p_owner_key: ownerSecret });
+        const owners = readStore(STORE_KEYS.owner, {});
+        delete owners[roomKey];
+        writeStore(STORE_KEYS.owner, owners);
+        showToast('储藏阁已删除');
+        setTimeout(() => { location.href = 'index.html'; }, 900);
+      } catch (e) {
+        showToast(errorText(e.code || e.message));
+      }
+    });
 
-  $('review-form').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!ownerSecret) return;
-    const code = normalizeCode($('review-code').value);
-    if (!codeShapeOk(code)) return showToast('确认码是 6 位，不含 0/O/1/I/L');
-    const approve = event.submitter?.value !== 'reject';
-    const btnRow = event.target.querySelectorAll('button');
-    btnRow.forEach((b) => { b.disabled = true; });
-    try {
-      const res = await rpc('room_review_wish', { p_room_key: roomKey, p_owner_key: ownerSecret, p_code: code, p_approve: approve });
-      $('review-code').value = '';
-      showToast(res?.status === 'approved' ? '已批准，红包进入储藏阁' : '已拒绝');
-      await loadVault();
-    } catch (e) {
-      showToast(errorText(e.code || e.message));
-    } finally {
-      btnRow.forEach((b) => { b.disabled = false; });
-    }
-  });
+    $('owner-policy')?.addEventListener('change', async (event) => {
+      if (!ownerSecret) return;
+      const select = event.target;
+      select.disabled = true;
+      try {
+        await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: select.value });
+        showToast(select.value === 'approval' ? '已切换：新红包需要你确认' : '已切换：任何人都可以直接写祝福');
+        syncReviewVisibility({ ...lastPayload, write_policy: select.value });
+        await loadVault();
+      } catch (e) {
+        showToast(errorText(e.code || e.message));
+      } finally {
+        select.disabled = false;
+      }
+    });
+
+    $('review-form')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!ownerSecret) return;
+      const code = normalizeCode($('review-code').value);
+      if (!codeShapeOk(code)) return showToast('确认码是 6 位，不含 0/O/1/I/L');
+      const approve = event.submitter?.value !== 'reject';
+      const btnRow = event.target.querySelectorAll('button');
+      btnRow.forEach((b) => { b.disabled = true; });
+      try {
+        const res = await rpc('room_review_wish', { p_room_key: roomKey, p_owner_key: ownerSecret, p_code: code, p_approve: approve });
+        $('review-code').value = '';
+        showToast(res?.status === 'approved' ? '已批准，红包进入储藏阁' : '已拒绝');
+        await loadVault();
+      } catch (e) {
+        showToast(errorText(e.code || e.message));
+      } finally {
+        btnRow.forEach((b) => { b.disabled = false; });
+      }
+    });
+  }
 }
 
 renderIntroGrid();
