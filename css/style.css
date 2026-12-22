@@ -278,7 +278,7 @@ summary:focus-visible {
   filter: none;
   transform: none;
 }
-.btn:disabled.btn--ghost { --bg: transparent; --fg: #8a6a5a; border-color: #b39a80; }
+.btn:disabled.btn--ghost { --bg: #fff2d8; --fg: #6b2c22; border: 1.5px dashed rgba(122, 13, 18, 0.65); }
 .btn--light-red { --bg: #fff6e3; --fg: #9b1018; border: 1.5px solid rgba(155, 16, 24, 0.55); box-shadow: none; font-weight: 800; }
 
 .actions {
