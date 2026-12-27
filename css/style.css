@@ -17,7 +17,8 @@
   --serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -708,6 +709,25 @@ details.help {
 details.help summary { cursor: pointer; color: var(--red-deep); font-weight: 700; }
 details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 
+/* 储藏阁里的常见问题：和主页说明一样融入红色背景，不要孤立的大白框 */
+[data-page="vault"] details.help {
+  border: 0;
+  border-top: 1px dashed rgba(242, 193, 78, 0.35);
+  border-radius: 0;
+  padding: 0.6rem 0 0;
+  background: none;
+  color: var(--gold-soft);
+}
+[data-page="vault"] details.help summary {
+  color: var(--gold-soft);
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+[data-page="vault"] details.help summary::marker { color: var(--gold-soft); }
+[data-page="vault"] details.help p,
+[data-page="vault"] details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0.88rem; line-height: 1.7; }
+[data-page="vault"] details.help ul ul li { color: rgba(255, 246, 230, 0.7); }
+
 /* ---------- 减少动画 ---------- */
 @media (prefers-reduced-motion: reduce) {
   .lantern { animation: none; }
@@ -782,6 +802,12 @@ details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 .wish-no { font-size: 0.72rem; color: #8a6a5a; flex: none; }
 .wish .btn { justify-self: start; }
 .wish-text { margin: 0.2rem 0 0; white-space: pre-wrap; word-break: break-word; font-size: 0.95rem; line-height: 1.75; }
+.draft-fold summary { cursor: pointer; font-size: 0.86rem; font-weight: 700; color: var(--red-deep); display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+.draft-copy-code { margin-left: 0.3rem; min-height: 1.65rem; padding: 0.15rem 0.55rem; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.gift-dialog .form-actions { margin-bottom: 1rem; }
+.gift-dialog #submit-confirm { min-height: 2.3rem; padding-block: 0.35rem; }
+.draft-preview { margin: 0.55rem 0; max-height: min(45vh, 360px); overflow-y: auto; padding: 0.65rem 0.8rem; border: 1px dashed rgba(179, 20, 27, 0.4); border-radius: 8px; background: #fffdf8; font-size: 0.9rem; line-height: 1.75; }
+.draft-fold > .btn { justify-self: start; }
 
 .write-form { display: grid; gap: 0.45rem; }
 .write-form textarea { min-height: 4.5rem; }
@@ -790,8 +816,17 @@ details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 
 .btn--danger { --bg: #7a0d12; --fg: #fff4d6; }
 .btn--quiet { --bg: #f6e3c6; --fg: #8a4a38; border: 1px solid rgba(138, 74, 56, 0.35); box-shadow: none; }
-.recovery-box { border: 1px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.8rem; margin-top: 0.9rem; }
-.recovery-box input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
+.btn--gold { --bg: var(--gold); --fg: #5b1a10; font-weight: 800; border: 1px solid rgba(180, 120, 20, 0.45); }
+/* 创建成功面板：分享给家人朋友虚线框 + 下方阁主专属链接 */
+.share-box { border: 1.5px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.9rem; margin-top: 0.9rem; }
+.share-box h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--red-deep); }
+.share-box .hint { margin: 0 0 0.8rem; color: rgba(179, 20, 27, 0.65); font-size: 0.82rem; }
+.share-box .share-actions { display: flex; gap: 0.55rem; }
+.share-box .share-actions .btn { flex: 1 1 0; min-width: 0; }
+.owner-box { border: 1.5px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.9rem; margin-top: 0.9rem; }
+.created-owner .hint { margin: 0.25rem 0 0.7rem; }
+.created-owner .btn { width: 100%; }
+.share-box input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
 .owner-only { border: 1px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.8rem; margin-top: 0.9rem; }
 .panel.owner-only { border-style: dashed; }
 
@@ -958,6 +993,11 @@ input[type="date"] { min-height: 2.75rem; }
 .vault-entry-actions { display: flex; flex-wrap: nowrap; gap: 0.7rem; }
 .vault-entry-actions--home { margin-top: 0.8rem; margin-bottom: 0.4rem; }
 .vault-entry-actions > .btn { flex: 1 1 0; min-width: 0; }
+/* 入口按钮文案分段：默认同行，格子变窄时在分段处换行，不在词中间断字 */
+/* 分段之间不留任何空隙（正常宽度连成一句）；换行只发生在两个分段之间 */
+/* 覆盖 .btn 的 0.45rem：分段之间不留缝，正常宽度两段连成一句话 */
+.vault-entry-actions > .btn { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; line-height: 1.25; padding-inline: 0.6rem; }
+.btn-seg { white-space: nowrap; }
 .vault-recover-form { margin-top: 1rem; display: grid; gap: 0.7rem; }
 .vault-entry-actions--form .btn--ghost {
   --fg: var(--red-deep);
@@ -968,7 +1008,8 @@ input[type="date"] { min-height: 2.75rem; }
   font-weight: 800;
 }
 .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.field-label-row label { min-width: 0; }
+#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.45rem; }
+.field-label-row label { min-width: 0; font-size: 1rem; }
 .input-with-action { position: relative; }
 .input-with-action input { width: 100%; min-height: 2.75rem; padding-right: 4.5rem; }
 .input-action {
@@ -984,7 +1025,7 @@ input[type="date"] { min-height: 2.75rem; }
   min-height: 1.7rem; padding: 0.15rem 0.55rem;
   font-size: 0.78rem;
   background: #fff7e3; color: var(--red-deep);
-  box-shadow: inset 0 0 0 1px var(--gold-soft);
+  box-shadow: inset 0 0 0 1.5px #c98f22;
 }
 .input-action:focus-visible { outline: 3px solid #fff3c9; outline-offset: 2px; }
 @media (max-width: 380px) {
@@ -1000,10 +1041,14 @@ input[type="date"] { min-height: 2.75rem; }
   background: linear-gradient(180deg, #fffaf0, #fff1d6);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
-.entry-dialog::backdrop { background: rgba(34, 3, 6, 0.72); }
+.entry-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
 /* 送礼弹窗：表单较长，弹窗自己滚动 */
 .gift-dialog { width: min(640px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto; }
-.gift-dialog .drafts-panel { margin-top: 1.2rem; }
+.gift-dialog .drafts-panel { margin-top: 2.2rem; border-top: 1px solid rgba(179, 20, 27, 0.25); padding-top: 1.2rem; }
 .gift-dialog .drafts-panel h3 { font-family: var(--serif); color: var(--red-deep); margin: 0 0 0.3rem; }
 .entry-dialog h2 { font-family: var(--serif); color: var(--red-deep); margin: 0 1.5rem 1rem 0; }
 .dialog-close {
@@ -1018,10 +1063,48 @@ input[type="date"] { min-height: 2.75rem; }
   cursor: pointer;
 }
 
-/* 储藏阁：红木外框 + 十六格 */
-.vault-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 1.2rem; }
-.vault-bar .btn--small { padding: 0.3rem 0.6rem; font-size: 0.78rem; white-space: nowrap; }
-.vault-title { font-family: var(--serif); color: var(--gold-soft); margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+/* 储藏阁顶栏：阁名严格居中，右侧分享/创建按钮固定宽度并留间隔 */
+.vault-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.6rem;
+  row-gap: 0.5rem;
+  margin-top: 1.2rem;
+  min-height: 2.2rem;
+}
+.vault-title {
+  grid-column: 2;
+  justify-self: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  font-family: var(--serif);
+  color: var(--gold-soft);
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.05rem, 3.8vw, 1.45rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vault-bar .btn--small { padding: 0.3rem 0.6rem; font-size: 0.78rem; white-space: nowrap; flex-shrink: 0; }
+.btn--share { grid-column: 3; justify-self: end; flex-shrink: 0; font-size: 0.74rem; padding: 0.26rem 0.5rem; min-height: 2.1rem; }
+.btn--create-vault { font-size: 0.68rem; padding: 0.22rem 0.42rem; min-height: 2rem; }
+@media (max-width: 480px) {
+  .vault-bar {
+    grid-template-columns: minmax(0, 1fr) auto 1fr;
+    column-gap: 0.25rem;
+    row-gap: 0.5rem;
+  }
+  .vault-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: 100%;
+  }
+  .btn--share { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+}
 .home-showcase { margin-top: 1rem; }
 .showcase-title, .showcase-lede { text-align: center; color: var(--gold-soft); }
 .showcase-title { font-family: var(--serif); font-size: clamp(1.15rem, 4vw, 1.5rem); margin: 0 0 0.25rem; }
@@ -1038,8 +1121,8 @@ input[type="date"] { min-height: 2.75rem; }
   box-shadow: inset 0 0 0 2px rgba(242, 193, 78, 0.42), inset 0 0 24px rgba(25, 2, 5, 0.55), 0 14px 32px rgba(0, 0, 0, 0.35);
 }
 .vault-frame { min-height: 0; }
-.vault-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.3rem, 1.4vw, 0.6rem); }
-@media (max-width: 379px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 自适应列数：窄屏少列、宽屏铺满；每格宽度至少 10rem，不会把日期挤坏 */
+.vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: clamp(0.3rem, 1.4vw, 0.6rem); }
 .vault-cell {
   background: linear-gradient(180deg, #fff4db, #f5dfb8);
   border: 1.5px solid rgba(120, 30, 37, 0.45);
@@ -1054,8 +1137,51 @@ input[type="date"] { min-height: 2.75rem; }
 .vault-cell-head { display: flex; align-items: center; gap: 0.2rem; color: #5d1720; }
 .vault-emoji { font-size: 1.05rem; }
 .vault-day { font-weight: 800; white-space: nowrap; min-width: 0; font-size: clamp(0.82rem, 3.2vw, 1rem); letter-spacing: -0.01em; }
+/* 腊月/正月 + 日名：两段各自不拆字；放不下时在月名后整体换行，不被格子裁掉 */
+.vault-day--split { display: flex; flex-wrap: wrap; white-space: normal; column-gap: 0.12em; line-height: 1.25; }
+.vault-day-part { white-space: nowrap; }
 .vault-hint { margin: 0.1rem 0 0; color: #8a5b43; font-size: 0.78rem; line-height: 1.35; }
 .vault-packets { display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; }
+/* 一天多封：横向滑轨，一封一张小卡；固定一行高，右侧渐隐提示还能滑 */
+.vault-rail-wrap { position: relative; min-width: 0; }
+.vault-rail {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.3rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) rgba(242, 193, 78, 0.35);
+  -webkit-overflow-scrolling: touch;
+}
+.vault-rail::-webkit-scrollbar { height: 5px; }
+.vault-rail::-webkit-scrollbar-thumb { background: var(--red); border-radius: 999px; }
+.vault-rail::-webkit-scrollbar-track { background: rgba(242, 193, 78, 0.35); border-radius: 999px; }
+.vault-rail-wrap::after {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0.3rem; width: 1.4rem;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #f7e2bd);
+  border-radius: 0 6px 6px 0;
+  transition: opacity 0.2s ease;
+}
+.vault-rail-wrap.is-end::after { opacity: 0; }
+.vault-slide {
+  appearance: none; border: 1px solid rgba(179, 20, 27, 0.3); border-left: 3px solid var(--red);
+  border-radius: 7px; background: #fff7e6; color: inherit; font: inherit; text-align: left;
+  flex: 0 0 auto; scroll-snap-align: start;
+  display: flex; align-items: center; gap: 0.35rem;
+  min-width: 0; max-width: 9rem;
+  padding: 0.3rem 0.45rem 0.3rem 0.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+.vault-slide:hover, .vault-slide:focus-visible { background: #fff1cf; }
+.vault-slide .red-packet { width: 1.55rem; height: 2.1rem; flex: none; cursor: inherit; }
+.vault-slide .rp-seal { width: 0.95rem; height: 0.95rem; font-size: 0.58rem; }
+.vault-slide-txt { min-width: 0; display: grid; gap: 0.05rem; }
+.vault-slide-from { font-family: var(--serif); font-weight: 800; font-size: 0.75rem; color: #9b1018; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vault-slide-theme { font-size: 0.66rem; color: #7a3b2a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vault-empty { color: #9c8a77; font-size: 0.8rem; }
 .vault-sealed { font-size: 1.15rem; color: #9b1018; background: rgba(255, 246, 226, 0.9); border: 1px solid rgba(155, 16, 24, 0.35); border-radius: 6px; padding: 0.12rem 0.35rem; font-weight: 700; }
 .vault-sealed.is-empty { color: #a99a8c; background: transparent; border-color: transparent; font-weight: 400; font-size: 0.82rem; }
@@ -1106,7 +1232,12 @@ input[type="date"] { min-height: 2.75rem; }
     linear-gradient(180deg, #fffaf0, #fff1d6);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
-.letter::backdrop { background: rgba(34, 3, 6, 0.7); }
+/* 信纸后面用半透明黑 + 模糊：红包的红不留到背景上，信纸本身仍然清晰可读 */
+.letter::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
 .letter-close-row { display: flex; justify-content: flex-end; margin: 0; }
 .letter-close {
   appearance: none; border: 1.5px solid rgba(179, 20, 27, 0.5); background: #fffdf8;
@@ -1114,8 +1245,41 @@ input[type="date"] { min-height: 2.75rem; }
   font-size: 1rem; font-weight: 700; cursor: pointer;
 }
 .letter-close:focus-visible { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-.letter-who { font-family: var(--serif); color: var(--red-deep); font-size: 1.15rem; margin: 0.2rem 0 0.8rem; }
+/* 信纸抬头：主题最大（衬线艺术字 + 金色渐变），收件人 / 寄件人比正文大一号、加粗倾斜 */
+.letter-subject {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-align: center;
+  margin: 0.1rem 0 0.7rem;
+  color: #9b1018;
+  overflow-wrap: anywhere;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .letter-subject {
+    background: linear-gradient(100deg, #7a0d12 0%, #b3141b 40%, #c98f22 75%, #a8741a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.letter-who { font-family: var(--serif); color: var(--red-deep); margin: 0 0 0.2rem; }
+.letter-who-name { font-size: 1.3rem; font-weight: 800; font-style: italic; letter-spacing: 0.04em; }
+.letter-from { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; font-style: italic; color: #8a4a22; margin: 0 0 0.8rem; text-align: right; }
 .letter-text { word-break: break-word; line-height: 1.85; font-size: 1.05rem; margin: 0 0 1rem; }
+/* 信纸正文标题：衬线艺术字，深红保证在米色信纸上的对比度 */
+.letter-text h3, .letter-text h4 {
+  font-family: var(--serif);
+  color: var(--red-deep);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  margin: 0.9em 0 0.5em;
+}
+.letter-text h3 { font-size: 1.35em; }
+.letter-text h4 { font-size: 1.18em; }
 .letter .chip { color: var(--ink); }
 
 /* 管理面板折叠在储藏阁下方 */
@@ -1144,47 +1308,76 @@ input[type="date"] { min-height: 2.75rem; }
   border-radius: 2px;
 }
 .note { position: relative; }
-.note--settings { background: #fff1e0; transform: rotate(0.2deg); }
+/* 阁主设置：红色系纸片，贴合春节主题，不再是一块浅白 */
+.note--settings {
+  background: linear-gradient(180deg, #8a141b, #6d0c12);
+  border-color: rgba(242, 193, 78, 0.6);
+  transform: rotate(0.2deg);
+  color: #ffe9c2;
+}
+.note--settings label,
+.note--settings .hint,
+.note--settings .owner-link-text label { color: #ffe9c2; }
+.note--settings .hint { color: rgba(255, 233, 194, 0.8); }
+.note--settings input,
+.note--settings select { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
+.note--settings .owner-only { border-color: rgba(242, 193, 78, 0.4); }
+.note--settings .btn--quiet {
+  --bg: rgba(255, 247, 227, 0.14);
+  --fg: #ffe9c2;
+  border: 1px solid rgba(242, 193, 78, 0.6);
+}
+.note--settings .btn--quiet:hover { background: rgba(255, 247, 227, 0.24); }
+.note--settings .btn--light-red { --bg: #fff6e3; --fg: #9b1018; border-color: rgba(242, 193, 78, 0.85); }
+.note--settings .btn:not(.btn--quiet):not(.btn--light-red):not(.btn--reject) { --bg: var(--gold); --fg: #5b1a10; font-weight: 800; }
 .note--share { transform: rotate(-0.25deg); }
 .note > summary {
   cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1rem;
   list-style: none;
   display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
 }
+.note--settings > summary { color: #fff3d4; font-weight: 800; font-size: 1.08rem; text-shadow: 0 1px 2px rgba(60, 0, 0, 0.45); }
+.note--settings > summary::after { color: #ffe3a0; }
 .note > summary::-webkit-details-marker { display: none; }
 .note > summary::after { content: " ▾"; font-size: 0.8em; order: 1; margin-left: auto; }
 .note[open] > summary::after { content: " ▴"; }
-.note > summary #owner-delete { order: 2; margin-left: 0; }
+.owner-link-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+/* 阁主链接按钮：复制按钮占满剩余宽度；启用新链接保持 5 个字自然宽度、次要样式，明显更短 */
+.owner-link-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+#copy-owner-link { flex: 1 1 8rem; min-width: 0; }
+#rotate-owner-link { flex: 0 0 auto; padding-inline: 0.7rem; }
+.btn--compact { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+.owner-link-text { min-width: 0; }
+.owner-link-text .hint { margin-bottom: 0; }
+.find-code-row { display: grid; gap: 0.4rem; }
+.find-code-row .owner-link-actions { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.4rem; }
+.find-code-row .owner-link-actions .btn { min-height: 2.8rem; line-height: 1.25; white-space: normal; }
+.find-code-row #regen-find-code { flex: 0 0 auto; }
+.find-code-row #copy-find-code { flex: 1 1 auto; min-width: 0; }
+.owner-link-head #owner-delete { flex: 0 0 auto; }
 .note[open] > summary { margin-bottom: 0.7rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
 .note .owner-only { border: 0; padding: 0.6rem 0 0; margin-top: 0.6rem; }
 
-/* 储藏阁右上角的审核小菜单：默认折叠，点开才占地方 */
-.wood-frame { position: relative; }
-.vault-review {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
-  z-index: 3;
-  max-width: min(24rem, calc(100% - 0.9rem));
-  border: 1.5px solid rgba(179, 20, 27, 0.35);
-  border-radius: 6px 14px 14px 14px;
-  padding: 0.45rem 0.6rem;
-  background: #fff7d9;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+/* 审核：写策略为「先给我确认」时出现，只留输入框 + 拒绝 / 批准；与「谁能写祝福」同行 */
+.review-form { margin: 0; }
+.review-form input { min-height: 2.5rem; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.review-actions .btn { flex: 1 1 auto; }
+/* 批准：金色主按钮 + 对号字符（不用绿色 emoji）；拒绝：深红文字 + 浅色底 */
+.btn--approve { --bg: var(--gold); --fg: #5b1a10; font-weight: 800; }
+.btn--reject { --bg: #fff3ea; --fg: #7a0d12; border: 1.5px solid rgba(122, 13, 18, 0.55); box-shadow: none; }
+.btn--reject:hover { background: #ffe6d8; }
+/* 待审数量角标：贴在批准按钮右上，不占一行 */
+.review-form { position: relative; }
+.review-count {
+  position: absolute; top: -0.45rem; right: -0.35rem; z-index: 1;
+  display: inline-grid; place-items: center;
+  min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem;
+  border-radius: 999px; background: var(--red); color: #fff6e6;
+  font-size: 0.68rem; font-weight: 800; line-height: 1;
+  border: 1px solid rgba(255, 243, 212, 0.9);
 }
-.vault-review > summary {
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--red-deep);
-  list-style: none;
-}
-.vault-review > summary::-webkit-details-marker { display: none; }
-.vault-review[open] > summary { margin-bottom: 0.5rem; }
-.vault-review[open] { width: min(24rem, calc(100% - 0.9rem)); }
-.vault-review .field { margin-bottom: 0.5rem; }
-.vault-review .fieldset-row .btn { flex: 1 1 auto; }
 .field--code input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* 开关行：原生 checkbox 视觉隐藏，保留键盘可达 */
@@ -1195,3 +1388,172 @@ input[type="date"] { min-height: 2.75rem; }
 .toggle-row input:checked + .toggle-ui { background: var(--red); }
 .toggle-row input:checked + .toggle-ui::after { transform: translateX(0.95rem); }
 .toggle-row input:focus-visible + .toggle-ui { outline: 3px solid #fff3c9; outline-offset: 3px; }
+
+/* 封存确认：说明要看清，主按钮引导下一步，次要按钮安静但不糊 */
+.seal-confirm { width: min(760px, calc(100vw - 1.5rem)); max-width: calc(100vw - 1.5rem); max-height: calc(100vh - 1.5rem); overflow-y: auto; box-sizing: border-box; }
+.seal-confirm::backdrop { background: rgba(0, 0, 0, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.seal-confirm-text { margin: 0 0 1.1rem; color: var(--ink); line-height: 1.75; }
+.seal-confirm-text b { color: var(--red-deep); }
+.seal-confirm-actions { grid-template-columns: 1fr; }
+.seal-confirm-actions #seal-ok { font-weight: 800; letter-spacing: 0.02em; }
+.seal-confirm-actions .btn--ghost { --fg: #6b3a2a; border-color: rgba(107, 58, 42, 0.55); background: #fff7e3; }
+
+/* I/O 写策略开关：I=任何人，O=需我许可 */
+.io-switch { display: flex; align-items: center; gap: 0.6rem; }
+.io-switch > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.io-track {
+  display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.15rem;
+  border-radius: 999px; border: 1px solid rgba(242, 193, 78, 0.7);
+  background: rgba(255, 247, 227, 0.14); cursor: pointer;
+}
+.io-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  font: 800 0.8rem/1 var(--serif); color: rgba(255, 233, 194, 0.65);
+  transition: background 0.18s, color 0.18s;
+}
+.io-label { font-weight: 700; color: #ffe9c2; font-size: 0.9rem; }
+.io-switch > input:not(:checked) + .io-track .io-dot--i { background: var(--gold); color: #5b1a10; }
+.io-switch > input:checked + .io-track .io-dot--o { background: var(--gold); color: #5b1a10; }
+.io-switch > input:focus-visible + .io-track { outline: 2px solid #ffe3a0; outline-offset: 2px; }
+
+/* 封存预览：仅预览框虚线，固定高度、随屏幕缩放、无阴影 */
+.seal-head { margin: 0 0 0.9rem; }
+.seal-head h2 { margin: 0 0 0.55rem; }
+.seal-preview-label {
+  margin: 0 0 0.45rem;
+  font-weight: 800; font-size: 0.88rem; color: var(--red-deep);
+}
+.seal-preview {
+  width: 100%; box-sizing: border-box;
+  height: min(46vh, 420px); min-height: 12rem;
+  overflow-y: auto;
+  border: 1.5px dashed rgba(179, 20, 27, 0.45);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 0.7rem 0.85rem;
+  background:
+    repeating-linear-gradient(0deg, rgba(179, 20, 27, 0.05) 0 1px, transparent 1px 1.9rem),
+    linear-gradient(180deg, #fffaf0, #fff1d6);
+}
+.seal-preview .letter-subject { font-size: 1.2rem; }
+.seal-preview .letter-text { max-height: none; overflow: visible; }
+
+/* 离开储藏阁：滑块保持 2 秒确认，thumb 用顺时针倒计时色环 */
+.leave-slide {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 3rem; border-radius: 999px; border: 2px solid var(--gold);
+  background: linear-gradient(180deg, #fff6e3, #f8e4bd); color: #7a2a22; font-weight: 800; font-size: 0.88rem;
+  overflow: hidden; cursor: pointer; user-select: none; touch-action: none;
+  box-shadow: inset 0 1px 4px rgba(122, 13, 18, 0.12), 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.leave-confirm .form-actions { margin: 0 0 1.15rem; }
+.delete-confirm .leave-slide { margin-top: 1.2rem; }
+.leave-confirm #leave-copy-owner { min-height: 2.35rem; padding: 0.5rem 1.2rem; }
+.leave-slide.is-done { background: var(--gold); color: #5b1a10; }
+.leave-slide-hint { position: relative; z-index: 1; pointer-events: none; text-align: center; padding: 0 2.8rem; }
+.leave-slide-thumb {
+  position: absolute; left: 0.25rem; top: 0.25rem; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--gold); color: #5b1a10; font-weight: 900; font-size: 0.78rem;
+  border: 2px solid #fff7e3; box-shadow: 0 2px 8px rgba(122, 13, 18, 0.28);
+  pointer-events: none;
+}
+
+/* 访客视角：日期格子蒙皮，不暴露红包与封存数量，引导点格子写祝福 */
+.vault-cell--veiled { cursor: pointer; min-height: 7.2rem; align-content: center; justify-items: center; transition: transform 0.15s, border-color 0.15s; }
+.vault-cell--veiled:hover, .vault-cell--veiled:focus-visible { transform: translateY(-2px); border-color: rgba(155, 16, 24, 0.8); outline: none; }
+.vault-cell--veiled { justify-content: space-between; gap: 0.35rem; }
+.vault-cell--veiled .vault-hint { order: 1; margin: 0.35rem 0 auto; }
+.vault-veil {
+  order: 2; display: inline-flex; align-items: center; justify-content: center;
+  margin-top: auto; padding: 0.2rem 0.5rem; border-radius: 999px;
+  background: rgba(155, 16, 24, 0.1); border: 1px dashed rgba(155, 16, 24, 0.4);
+  color: #8a4a38; font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+}
+/* 访客访阁：不显示分享按钮，标题仍居中；设置与分享线索整体隐藏 */
+.vault-bar.is-visitor #copy-room-link { display: none; }
+
+/* ---------- 为送礼弹窗预留（A 组 DOM） ---------- */
+.gift-link-locked {
+  background: #f3ece0 !important;
+  color: #6b3a2a;
+  cursor: not-allowed;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: none;
+}
+.gift-link-locked:focus { outline: none; box-shadow: none; }
+.gift-reset-slide {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 3rem; border-radius: 999px; border: 2px solid var(--gold);
+  background: linear-gradient(180deg, #fff6e3, #f8e4bd); color: #7a2a22; font-weight: 800; font-size: 0.88rem;
+  overflow: hidden; cursor: pointer; user-select: none; touch-action: none;
+  box-shadow: inset 0 1px 4px rgba(122, 13, 18, 0.12), 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.gift-reset-slide.is-done { background: var(--gold); color: #5b1a10; }
+.gift-reset-slide-hint { position: relative; z-index: 1; pointer-events: none; text-align: center; padding: 0 2.8rem; }
+.gift-reset-slide-thumb {
+  position: absolute; left: 0.25rem; top: 0.25rem; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; font-size: 0.72rem; letter-spacing: -0.02em;
+  background: var(--gold); color: #5b1a10; font-weight: 900; font-size: 1.05rem;
+  border: 2px solid #fff7e3; box-shadow: 0 2px 8px rgba(122, 13, 18, 0.28);
+  pointer-events: none;
+}
+.form-error-dialog {
+  width: min(420px, calc(100vw - 2rem));
+  border: 2px solid var(--red);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  background: #fff7e3;
+  color: var(--red-deep);
+  font-weight: 800;
+  line-height: 1.7;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.form-error-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.form-error-dialog p { margin: 0 0 1rem; color: #b3141b; font-size: 1rem; }
+.form-error-dialog .btn { min-height: 2.5rem; }
+
+/* 阁主设置子 tab：一次只展示一组，避免面板杂乱 */
+.owner-tabs {
+  display: flex; align-items: stretch; flex-wrap: nowrap;
+  margin-bottom: 0.9rem;
+}
+.owner-tab {
+  flex: 1 1 0; min-width: 0;
+  padding: 0.45rem 0.25rem; border: 0; border-radius: 6px;
+  background: transparent;
+  color: #ffe9c2; font-size: 0.8rem; font-weight: 700; line-height: 1.35;
+  text-align: center; overflow-wrap: anywhere;
+  cursor: pointer; transition: color 0.18s, background 0.18s;
+}
+.owner-tab:hover, .owner-tab.is-active {
+  background: rgba(242, 193, 78, 0.16); color: var(--gold); font-weight: 800;
+}
+.owner-tab.is-active { box-shadow: inset 0 -2px 0 var(--gold); }
+.owner-tab-sep { width: 1px; flex: 0 0 1px; margin: 0.2rem 0; background: rgba(242, 193, 78, 0.45); }
+/* ponytail: 小屏才换行，按已有 480px 断点与表单响应式保持一致 */
+@media (max-width: 480px) {
+  .owner-tabs { flex-wrap: wrap; row-gap: 0.25rem; }
+  .owner-tab { flex: 1 1 40%; }
+  .owner-tab-sep { display: none; }
+}
+.owner-tab:focus-visible { outline: 2px solid #ffe3a0; outline-offset: 2px; }
+.owner-tab-panel { min-height: 4.5rem; }
+.owner-tab-panel:not([hidden]) > .field:last-child { margin-bottom: 0; }
+.owner-tab-footer { border-top: 1px solid rgba(242, 193, 78, 0.35); padding-top: 0.9rem; margin-top: 0.9rem; }
+.io-field { margin-top: 0.35rem; margin-bottom: 0.25rem; }
+.io-field label { display: block; margin-bottom: 0.95rem; }
+.owner-tab-panel[data-panel="owner-policy"] { padding-bottom: 0; }
+.owner-link-text .hint { line-height: 1.7; margin-top: 0.2rem; margin-bottom: 0.85rem; }
+.owner-tab .hint { color: rgba(255, 233, 194, 0.8); }
+
+/* 旧阁主链接失效：页面顶部常驻提醒，不依赖短时 toast */
+.owner-expired-banner { margin: 0.75rem 0; padding: 0.65rem 0.85rem; border: 1.5px solid var(--red-deep); border-radius: 10px; background: #fff3e0; color: var(--red-deep); font-weight: 800; text-align: center; }
