@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一天多封红包 · 堆叠方案 A/B 对比</title>
+<!--
+  做什么：春节祝福储藏阁「某一天收到多封祝福」的堆叠视觉 A/B 对比页，纯静态、不连数据库。
+  怎么用：直接浏览器打开 ab.html；A/B 各看 3 封与 12 封两种密度，悬停/点击红包有微动效。
+  约束：只读引用 css/style.css，不改它；不引任何第三方框架或 CDN。
+-->
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* 页面骨架 */
+  .ab-wrap { width: min(760px, 100% - 2rem); margin-inline: auto; padding-block: 1.5rem 4rem; position: relative; z-index: 1; }
+  .ab-lead { text-align: center; margin: 0 auto 2rem; max-width: 36rem; }
+  .ab-lead h1 { font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 2.2rem); margin: 0.6rem 0 0.5rem; letter-spacing: 0.06em; }
+  .ab-lead p { color: rgba(255,246,230,0.82); font-size: 0.92rem; margin: 0.3rem 0; }
+  .ab-lead .rule-legend { color: var(--gold-soft); font-weight: 700; }
+
+  .ab-block { margin-top: 2rem; }
+  .ab-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.25rem; }
+  .ab-tag {
+    flex: none; font-family: var(--serif); font-weight: 800; font-size: 1.5rem; line-height: 1;
+    color: #fff3c9; background: linear-gradient(160deg, var(--red-soft), var(--red-deep));
+    border: 2px solid var(--gold); border-radius: 10px; padding: 0.25rem 0.55rem 0.35rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  }
+  .ab-head h2 { font-family: var(--serif); font-size: clamp(1.1rem, 4.5vw, 1.35rem); color: var(--gold-soft); margin: 0; }
+  .ab-desc { color: rgba(255,246,230,0.85); font-size: 0.88rem; line-height: 1.65; margin: 0.4rem 0 0.9rem; }
+  .ab-desc b { color: #ffe7ad; }
+  .ab-desc .pro { color: #b8e6a6; }
+  .ab-desc .con { color: #ffb7a6; }
+
+  /* 米色格子：模拟储藏阁里的一格 */
+  .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.9rem; }
+  .ab-cell {
+    position: relative;
+    background: linear-gradient(180deg, #fff4db, #f5dfb8);
+    border: 1.5px solid rgba(120, 30, 37, 0.45);
+    border-radius: 10px;
+    padding: 0.6rem 0.65rem 0.7rem;
+    min-height: 7.6rem;
+    display: grid; grid-template-rows: auto 1fr; gap: 0.5rem; align-content: start;
+    box-shadow: inset 0 1px 5px rgba(255,255,255,0.55), 0 2px 6px rgba(30, 4, 8, 0.25);
+    color: #4a1a16;
+  }
+  .ab-cell-head { display: flex; align-items: center; gap: 0.3rem; color: #5d1720; }
+  .ab-cell-head .emoji { font-size: 1.05rem; }
+  .ab-cell-head .day { font-family: var(--serif); font-weight: 800; font-size: 0.95rem; }
+  .ab-cell-head .count { margin-left: auto; font-size: 0.72rem; font-weight: 700; color: #9b1018; background: #fff6e2; border: 1px solid rgba(155,16,24,0.35); border-radius: 999px; padding: 0 0.4rem; white-space: nowrap; }
+  .ab-cell .who { font-size: 0.74rem; color: #7a4a30; margin: -0.15rem 0 0; line-height: 1.4; }
+  .ab-stage { align-self: end; min-width: 0; }
+  /* 12 封的密度演示单独占满一行，避免堆叠被窄格子截断 */
+  .ab-cell--wide { grid-column: 1 / -1; }
+
+  /* 红包本体（复用 style.css 的 .red-packet 视觉，这里补尺寸变量） */
+  .ab-cell .red-packet { width: 2.15rem; height: 2.9rem; }
+  .ab-cell .rp-seal { font-family: var(--serif); }
+
+  /* ============ 正常态 ============ */
+  .single-row { display: flex; align-items: flex-end; gap: 0.5rem; }
+  .empty-hint { font-size: 0.8rem; color: #6f5a44; align-self: center; }
+
+  /* ============ 方案 A：错位露边堆叠 ============ */
+  .stackA { display: flex; align-items: flex-end; padding-left: 0.2rem; }
+  .stackA .pkt { position: relative; flex: none; margin-left: -1.35rem; transition: transform 0.18s ease; }
+  .stackA .pkt:first-child { margin-left: 0; }
+  /* 层级：第一封最高，越往后越低 */
+  .stackA .pkt:nth-child(1) { z-index: 6; }
+  .stackA .pkt:nth-child(2) { z-index: 5; }
+  .stackA .pkt:nth-child(3) { z-index: 4; }
+  .stackA .pkt:nth-child(4) { z-index: 3; }
+  .stackA .pkt:nth-child(n+5) { z-index: 2; }
+  /* 后面的微微倾斜，露边更像一摞 */
+  .stackA .pkt:nth-child(2) .red-packet { transform: rotate(-5deg); }
+  .stackA .pkt:nth-child(3) .red-packet { transform: rotate(4deg); }
+  .stackA .pkt:nth-child(n+4) .red-packet { transform: rotate(-3deg); }
+  .stackA .pkt:hover { transform: translateY(-5px); z-index: 9; }
+  .stackA .pkt:hover .red-packet { transform: rotate(0); }
+  .stackA .moreA {
+    flex: none; align-self: center; margin-left: 0.5rem;
+    appearance: none; font: inherit; font-size: 0.72rem; font-weight: 800;
+    border: 1px solid rgba(155,16,24,0.45); border-radius: 999px;
+    background: #fff6e2; color: #9b1018; padding: 0.18rem 0.5rem; white-space: nowrap; cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  }
+  .stackA .moreA:hover { background: #ffe9b8; }
+  /* 点开后展开成一行，全部露脸 */
+  .stackA.is-open { flex-wrap: wrap; row-gap: 0.4rem; align-items: center; }
+  .stackA.is-open .pkt { margin-left: 0; }
+  .stackA.is-open .pkt .red-packet { transform: none; }
+
+  /* ============ 方案 B：横向滑轨卡片 ============ */
+  .railB { position: relative; }
+  .railB .rail {
+    display: flex; gap: 0.55rem; overflow-x: auto; overflow-y: hidden;
+    padding: 0.2rem 0.15rem 0.55rem; scroll-snap-type: x proximity;
+    scrollbar-width: thin; scrollbar-color: var(--red) rgba(242,193,78,0.35);
+    -webkit-overflow-scrolling: touch;
+  }
+  .railB .rail::-webkit-scrollbar { height: 6px; }
+  .railB .rail::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--red), #d4362f); border-radius: 999px; }
+  .railB .rail::-webkit-scrollbar-track { background: rgba(242,193,78,0.3); border-radius: 999px; }
+  .railB .slide {
+    flex: 0 0 auto; scroll-snap-align: start;
+    display: flex; align-items: center; gap: 0.45rem;
+    background: #fff7e6; border: 1px solid rgba(179,20,27,0.3);
+    border-left: 4px solid var(--red);
+    border-radius: 8px; padding: 0.4rem 0.55rem 0.4rem 0.4rem;
+    min-width: 0; max-width: 9.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .railB .slide:hover, .railB .slide:focus-within { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  .railB .slide .red-packet { width: 1.7rem; height: 2.35rem; flex: none; }
+  .railB .slide .rp-seal { width: 1rem; height: 1rem; font-size: 0.6rem; }
+  .railB .slide-txt { min-width: 0; display: grid; gap: 0.05rem; }
+  .railB .slide-from { font-family: var(--serif); font-weight: 800; font-size: 0.78rem; color: #9b1018; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .railB .slide-theme { font-size: 0.68rem; color: #7a3b2a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .railB .rail-fade {
+    position: absolute; top: 0; right: 0; bottom: 0.55rem; width: 1.6rem; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #f7e2bd);
+    border-radius: 0 8px 8px 0;
+  }
+  .railB .rail-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: #8a5b43; margin-top: 0.1rem; }
+  .railB .rail-foot .dots { letter-spacing: 0.15em; color: #9b1018; }
+
+  /* 说明条：本页专属的小注脚 */
+  .ab-foot { margin-top: 2.6rem; text-align: center; font-size: 0.8rem; color: rgba(255,246,230,0.6); }
+
+  @media (max-width: 420px) {
+    .ab-grid { grid-template-columns: 1fr; }
+    .ab-cell { min-height: 0; }
+    .stackA .pkt { margin-left: -1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stackA .pkt, .railB .slide { transition: none; }
+  }
+</style>
+</head>
+<body data-page="ab">
+<main class="ab-wrap">
+
+  <header class="ab-lead hero">
+    <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span></div>
+    <h1>一天多封，怎么摆？</h1>
+    <p class="rule-legend">规则：一天 ≤1 封 → 常规样式；&gt;1 封 → 第一封完整，其余折叠在后。</p>
+    <p>下面是同一批假数据在两种方案下的样子，请挑一个。</p>
+  </header>
+
+  <!-- ================= 正常态 ================= -->
+  <section class="ab-block" aria-labelledby="t-normal">
+    <div class="ab-head"><h2 id="t-normal">正常态 · 当天 0 或 1 封</h2></div>
+    <p class="ab-desc">不多不少就一封时，就是现在储藏阁里的老样子：一枚红包，一个「福」印，点开读信。今天没人送就空着，不摆假红包。</p>
+    <div class="ab-grid">
+      <div class="ab-cell">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🧧</span><span class="day">腊月二十八</span><span class="count">1 封</span></div>
+        <p class="who">妈妈 送来</p>
+        <div class="ab-stage single-row">
+          <button class="red-packet" type="button" aria-label="打开妈妈的红包"><span class="rp-seal">福</span></button>
+        </div>
+      </div>
+      <div class="ab-cell">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🏮</span><span class="day">腊月二十九</span><span class="count">0 封</span></div>
+        <p class="who">还没人送来</p>
+        <div class="ab-stage single-row">
+          <span class="empty-hint">空空如也，等一封祝福</span>
+        </div>
+      </div>
+      <div class="ab-cell">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🧧</span><span class="day">腊月三十</span><span class="count">1 封</span></div>
+        <p class="who">老几 送来</p>
+        <div class="ab-stage single-row">
+          <button class="red-packet" type="button" aria-label="打开老几的红包"><span class="rp-seal">福</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 方案 A ================= -->
+  <section class="ab-block" aria-labelledby="t-a">
+    <div class="ab-head"><span class="ab-tag" aria-hidden="true">A</span><h2 id="t-a">错位露边堆叠 + 「还有 N 封」</h2></div>
+    <p class="ab-desc">第一封完整可点，后面几封压在前面下面、只露一道红边，末尾一枚「还有 N 封」小徽标提示总数。点击徽标可展开成一行。<br><span class="pro">优点：</span>占位最小，几十封也不撑爆格子，和储藏阁现有 is-stack 逻辑一致。<span class="con">缺点：</span>后面的封只看见边，认不出是哪位送的。</p>
+    <div class="ab-grid">
+
+      <!-- A · 3 封 -->
+      <div class="ab-cell">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🧧</span><span class="day">腊月二十八</span><span class="count">3 封</span></div>
+        <p class="who">妈妈 · 老几 · 小周</p>
+        <div class="ab-stage">
+          <div class="stackA" aria-label="3 封红包">
+            <div class="pkt"><button class="red-packet" type="button" aria-label="打开妈妈的红包"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <button class="moreA" type="button" aria-expanded="false">还有 2 封</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- A · 12 封 -->
+      <div class="ab-cell ab-cell--wide">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🧧</span><span class="day">正月初一</span><span class="count">12 封</span></div>
+        <p class="who">一屋子亲戚都送了</p>
+        <div class="ab-stage">
+          <div class="stackA" aria-label="12 封红包，第一封完整展示">
+            <div class="pkt"><button class="red-packet" type="button" aria-label="打开第一封红包"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <div class="pkt"><button class="red-packet" type="button" tabindex="-1" aria-hidden="true"><span class="rp-seal">福</span></button></div>
+            <button class="moreA" type="button" aria-expanded="false">还有 11 封</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 方案 B ================= -->
+  <section class="ab-block" aria-labelledby="t-b">
+    <div class="ab-head"><span class="ab-tag" aria-hidden="true">B</span><h2 id="t-b">横向滑轨 · 一封一张卡</h2></div>
+    <p class="ab-desc">不再是「一摞」，而是一条可左右滑动的卡片带：每封一张小卡，写清寄件人和主题，右侧渐隐提示还能滑。格子里只占一行高。<br><span class="pro">优点：</span>每封都认得出是谁、什么主题，12 封也只是滑一滑。<span class="con">缺点：</span>不如堆叠有「红包摞起来」的年味，滑动在桌面要靠拖。</p>
+    <div class="ab-grid">
+
+      <!-- B · 3 封 -->
+      <div class="ab-cell">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🧧</span><span class="day">腊月二十八</span><span class="count">3 封</span></div>
+        <div class="ab-stage railB">
+          <div class="rail" tabindex="0" aria-label="3 封祝福，可左右滑动">
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开妈妈的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">妈妈</span><span class="slide-theme">年年有余</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开老几的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">老几</span><span class="slide-theme">岁岁平安</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开小周的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">小周</span><span class="slide-theme">万事顺遂</span></div></div>
+          </div>
+          <div class="rail-fade" aria-hidden="true"></div>
+          <div class="rail-foot"><span class="dots" aria-hidden="true">●●●</span><span>左右滑动</span></div>
+        </div>
+      </div>
+
+      <!-- B · 12 封 -->
+      <div class="ab-cell">
+        <div class="ab-cell-head"><span class="emoji" aria-hidden="true">🧧</span><span class="day">正月初一</span><span class="count">12 封</span></div>
+        <div class="ab-stage railB">
+          <div class="rail" tabindex="0" aria-label="12 封祝福，可左右滑动">
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开大舅的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">大舅</span><span class="slide-theme">龙马精神</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开妈妈的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">妈妈</span><span class="slide-theme">身体健康</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开老几的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">老几</span><span class="slide-theme">岁岁平安</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开小周的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">小周</span><span class="slide-theme">万事顺遂</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开二姨的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">二姨</span><span class="slide-theme">花开富贵</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开表哥的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">表哥</span><span class="slide-theme">步步高升</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开外婆的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">外婆</span><span class="slide-theme">福寿安康</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开小姨的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">小姨</span><span class="slide-theme">笑口常开</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开邻居王婶的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">王婶</span><span class="slide-theme">阖家团圆</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开同事阿珍的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">阿珍</span><span class="slide-theme">前程似锦</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开爸爸的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">爸爸</span><span class="slide-theme">平安喜乐</span></div></div>
+            <div class="slide"><button class="red-packet" type="button" aria-label="打开表妹的红包"><span class="rp-seal">福</span></button><div class="slide-txt"><span class="slide-from">表妹</span><span class="slide-theme">学业有成</span></div></div>
+          </div>
+          <div class="rail-fade" aria-hidden="true"></div>
+          <div class="rail-foot"><span class="dots" aria-hidden="true">●●●</span><span>共 12 封 · 左右滑动</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="ab-foot">
+    <p aria-hidden="true">🏮 ✦ 🧧 ✦ 🏮</p>
+    <p>纯静态对比页 · 不连数据库 · 假数据仅供挑选视觉方案</p>
+  </footer>
+</main>
+
+<script>
+  /* 最小交互：A 的「还有 N 封」点开/收起；不打开信件 */
+  document.querySelectorAll('.moreA').forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var open = btn.closest('.stackA').classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起' : label;
+    });
+  });
+</script>
+</body>
+</html>
