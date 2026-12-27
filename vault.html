@@ -27,7 +27,7 @@
     </div>
 
     <!-- 未创建 / 未恢复：只有两个纵向入口 -->
-    <section id="vault-entry" class="vault-entry" aria-labelledby="entry-title" hidden>
+    <section id="vault-entry" class="vault-entry" aria-labelledby="entry-title">
       <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
       <div class="vault-entry-actions">
         <button id="vault-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog"><span class="btn-seg">🏮我的祝福</span><span class="btn-seg">储藏阁</span></button>
@@ -72,10 +72,10 @@
       <h2 id="created-title">祝福储藏阁建好了</h2>
       <section class="share-box">
         <h3>分享给家人朋友</h3>
-        <p class="hint">链接无法查收时，家人好友可用分享码找到该储藏阁。</p>
+        <p class="hint">链接无法分享时，家人好友可用分享码完成祝福红包</p>
         <div class="share-actions">
-          <button id="copy-created-room" class="btn btn--small btn--light-red" type="button">复制链接</button>
           <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">复制分享码</button>
+          <button id="copy-created-room" class="btn btn--small btn--gold" type="button">复制链接</button>
         </div>
       </section>
       <section class="field created-owner owner-box">
@@ -96,7 +96,6 @@
         <div class="field">
           <label for="gift-link">对方的祝福储藏阁链接或分享码<span class="req" aria-hidden="true">*</span></label>
           <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴对方的祝福储藏阁链接或分享码" required>
-          <p id="gift-room-title" class="hint" role="status"></p>
         </div>
 
         <div class="row-2">

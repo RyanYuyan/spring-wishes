@@ -20,12 +20,12 @@ const config = roomConfig(location.search);
 
 /* ---------- 小工具 ---------- */
 let toastTimer;
-function showToast(message) {
+function showToast(message, ms = 2600) {
   const toast = $('toast');
   toast.textContent = message;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
 }
 
 function readStore(key, fallback) {
@@ -78,7 +78,6 @@ if (isGiftPage && (wantsMine || incoming?.owner)) location.replace('vault.html' 
 
 /* ---------- 储藏阁链接 ---------- */
 const linkInput = $('gift-link');
-const roomTitleHint = $('gift-room-title');
 const seed = new URLSearchParams(location.search);
 // 送礼页保留老链接预填；储藏阁页不预填阁主链接，避免把红包误送给自己。
 if (isGiftPage && incoming) linkInput.value = location.href;
@@ -91,18 +90,10 @@ function lockRoomLink() {
   linkInput.setAttribute('aria-readonly', 'true');
   linkInput.classList.add('is-locked', 'gift-link-locked');
   linkInput.style.cursor = 'default';
-  roomTitleHint.textContent = '';
-  roomTitleHint.hidden = true;
 }
 let activeRoomKey = incoming?.roomKey || '';
 function syncRoomFromInput() {
   activeRoomKey = roomKeyFromInput(linkInput.value) || '';
-  if (lockedRoomLink) return;
-  const hashTitle = /(?:^#|&)t=([^&]*)/.exec(linkInput.value)?.[1];
-  const title = hashTitle ? decodeURIComponent(hashTitle.replace(/\+/g, ' ')) : incoming?.title;
-  roomTitleHint.textContent = activeRoomKey
-    ? title ? `要送进「${title}」` : '已认出这个祝福储藏阁链接'
-    : '';
   renderDrafts();
 }
 linkInput.addEventListener('input', syncRoomFromInput);
@@ -403,8 +394,11 @@ async function sendGift() {
       writeStore(STORE_KEYS.creds, creds);
     }
     if (res?.status === 'pending') {
-      saveDrafts([...myDrafts().filter((d) => d.id !== res.id), { id: res.id, day: selectedDay, status: 'pending', body, code: res.confirm_code || '', at: res.at }]);
-      showToast(res.confirm_code ? `已送出，等阁主确认。确认码：${res.confirm_code}（只显示这一次）` : '已送出，等阁主确认');
+      const code = res.confirm_code || '';
+      saveDrafts([...myDrafts().filter((d) => d.id !== res.id), { id: res.id, day: selectedDay, status: 'pending', body, code, at: res.at }]);
+      // 确认码只返回这一次：除短暂 toast 外，同时留在草稿区，避免提示消失后无法验收审核流程。
+      if (code) showToast(`已送出，等阁主确认。确认码：${code}（只显示这一次）`, 10000);
+      else showToast('已送出，等阁主确认（请刷新页面查看草稿与确认码）');
     } else {
       showToast('祝福已送出。揭晓前看不到内容');
     }
@@ -579,7 +573,7 @@ if (giftDialog) {
     // 已经打开自己的储藏阁时，默认送给朋友（空链接），不预填阁主链接。
     if (!linkInput.value) linkInput.focus();
   }));
-  // 访客点日期格子：打开写祝福弹窗，自动填本阁链接与对应揭晓日，并锁定链接与提示。
+  // 访客点日期格子：打开写祝福弹窗，自动填本阁链接与对应揭晓日，并锁定链接。
   document.addEventListener('click', (event) => {
     const cell = event.target.closest?.('#vault-grid .vault-cell--veiled[data-day]');
     if (!cell) return;

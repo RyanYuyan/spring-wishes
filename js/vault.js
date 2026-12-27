@@ -37,8 +37,6 @@ const route = inBrowser ? parseRoomHash(location.hash) : null;
 const isHome = inBrowser ? document.body.dataset.page === 'home' : false;
 let roomKey = '';
 let ownerSecret = '';
-let ownerRouteExpired = false;
-let ownerRouteKey = '';
 
 /* ---------- 本机存储 ---------- */
 function readStore(key, fallback) {
@@ -62,7 +60,6 @@ function writeStore(key, value) {
 if (inBrowser) browserOnly();
 function browserOnly() {
 const ownerRoute = parseOwnerHash(location.hash);
-ownerRouteKey = ownerRoute?.roomKey || '';
 const switchVaultBtn = $('switch-vault');
 const ownerPanelEl = $('owner-panel');
 roomKey = route?.roomKey || ownerRoute?.roomKey || (!location.hash ? cleanRoomRef(readStore(STORE_KEYS.last, '')) : '');
@@ -380,7 +377,7 @@ async function loadVault() {
     $('settings-note').hidden = !ownerSecret;
     document.querySelector('.vault-bar')?.classList.toggle('is-visitor', !ownerSecret);
     lastPayload = data;
-    writeStore(STORE_KEYS.last, roomKey);
+    if (ownerSecret) writeStore(STORE_KEYS.last, roomKey);
     $('vault-title').textContent = shortTitle(data.title);
     $('vault-title').title = data.title;
     $('owner-link-row')?.removeAttribute('hidden');
@@ -390,16 +387,8 @@ async function loadVault() {
     switchVaultBtn.hidden = false;
     renderGrid(data);
     renderOwner(data);
-    $('vault-entry').hidden = true;
     // 创建成功弹窗正开着时别把它藏掉：创建是在访客阁上直接发起的。
     if (!document.querySelector('#created-panel')?.open) $('created-panel').hidden = true;
-    if (ownerRouteExpired && roomKey === ownerRouteKey) {
-      const warning = document.createElement('div');
-      warning.className = 'panel owner-expired-banner';
-      warning.setAttribute('role', 'alert');
-      warning.textContent = '旧链接已失效，请使用新链接访问储藏阁';
-      $('vault-view').prepend(warning);
-    }
     $('vault-view').hidden = false;
     $('vault-error').hidden = true;
   } catch (e) {
@@ -412,6 +401,10 @@ async function loadVault() {
 // 返回主页只是导航，不算登出：保留本机记忆，下次点入口直接缓存进入。
 // 只有「离开当前储藏阁」才清空记忆（登出）。
 $('back-home')?.addEventListener('click', () => {
+  try {
+    localStorage.removeItem(STORE_KEYS.last);
+    if (ownerRoute) dropOwner(ownerRoute.roomKey);
+  } catch { /* 隐私模式 */ }
   location.href = 'index.html';
 });
 
@@ -658,13 +651,12 @@ async function claimOwnerRoute() {
     history.replaceState(null, '', hash);
     return true;
   } catch (e) {
-    // 旧链接已失效：无论本机是否还有别的缓存凭证，这个房间都按好友视图打开，
-    // 并立即清除本机阁主凭证，返回主页点【我的祝福储藏阁】也不能进阁主视角。
+    // 旧链接已失效：清掉这个房间的本机阁主凭证与「上次打开」记忆，
+    // 返回主页点【我的祝福储藏阁】也不能进阁主视角；只展示纯失效提示视图。
     dropOwner(ownerRoute.roomKey);
     ownerSecret = '';
     try { localStorage.removeItem(STORE_KEYS.last); } catch { /* 隐私模式 */ }
     history.replaceState(null, '', `#r=${ownerRoute.roomKey}`);
-    ownerRouteExpired = true;
     return false;
   }
 }
@@ -706,10 +698,18 @@ if (!isHome) {
   if (config.error || !window.supabase) {
     showConfigProblem();
   } else if (ownerRoute) {
-    // 链接里的 k 是这一跳的唯一凭证：核实失败就按好友视图打开，
-    // 不拿本机缓存的阁主 key 冒充（否则「提示已失效」却又进了阁主视图）。
+    // 链接里的 k 是这一跳的唯一凭证：核实失败就只展示失效提示，
+    // 不加载储藏阁，也不读本机缓存冒充（否则「提示已失效」却又进了阁主视图）。
     const ok = await claimOwnerRoute();
-    if (!ok) ownerSecret = '';
+    if (!ok) {
+      const expired = document.createElement('div');
+      expired.className = 'panel owner-expired-banner';
+      expired.setAttribute('role', 'alert');
+      expired.textContent = '旧链接已失效，请使用新链接访问储藏阁';
+      $('main').prepend(expired);
+      document.body.classList.add('is-owner-link-expired');
+      return;
+    }
     loadVault();
   } else if (roomKey) {
     history.replaceState(null, '', `#r=${roomKey}${ownerSecret ? '&o=1' : ''}`);

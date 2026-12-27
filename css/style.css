@@ -1008,7 +1008,7 @@ input[type="date"] { min-height: 2.75rem; }
   font-weight: 800;
 }
 .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.45rem; }
+#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.15rem; }
 .field-label-row label { min-width: 0; font-size: 1rem; }
 .input-with-action { position: relative; }
 .input-with-action input { width: 100%; min-height: 2.75rem; padding-right: 4.5rem; }
@@ -1557,3 +1557,12 @@ input[type="date"] { min-height: 2.75rem; }
 
 /* 旧阁主链接失效：页面顶部常驻提醒，不依赖短时 toast */
 .owner-expired-banner { margin: 0.75rem 0; padding: 0.65rem 0.85rem; border: 1.5px solid var(--red-deep); border-radius: 10px; background: #fff3e0; color: var(--red-deep); font-weight: 800; text-align: center; }
+
+/* 旧阁主链接失效：只展示失效提示与返回主页，隐藏其余页面内容 */
+body.is-owner-link-expired .hero h1,
+body.is-owner-link-expired .vault-view,
+body.is-owner-link-expired .vault-entry,
+body.is-owner-link-expired .vault-error,
+body.is-owner-link-expired .home-info,
+body.is-owner-link-expired .home-showcase,
+body.is-owner-link-expired .foot { display: none !important; }
