@@ -387,6 +387,7 @@ async function loadVault() {
     switchVaultBtn.hidden = false;
     renderGrid(data);
     renderOwner(data);
+    $('vault-entry').hidden = true;
     // 创建成功弹窗正开着时别把它藏掉：创建是在访客阁上直接发起的。
     if (!document.querySelector('#created-panel')?.open) $('created-panel').hidden = true;
     $('vault-view').hidden = false;

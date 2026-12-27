@@ -10,7 +10,7 @@
 import {
   SLIDE_HOLD_MS, STORE_KEYS, cleanNickname, dayLabel, dayTokens, errorText, hasProfanity,
   parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode, shouldAutosave,
-  slideDone, slideRatio,
+  slideDone, slideRatio, splitLetter,
 } from './room-common.js';
 import { MAX_NAME, MAX_SUBJECT, MAX_TEXT, SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
 import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
@@ -267,14 +267,32 @@ function renderDrafts() {
       sum.append(document.createTextNode(` · 确认码：${d.code}`), copyBtn);
     }
     card.append(sum);
-    if (d.code && d.status === 'pending') {
-      card.append(Object.assign(document.createElement('p'), { className: 'hint', textContent: '把确认码发给阁主。只用于这一条，不能登录或预览正文。' }));
-    }
     const preview = document.createElement('div');
-    preview.className = 'draft-preview';
-    const body = typeof d.body === 'string' ? d.body : '';
+    preview.className = 'letter draft-preview';
+    const raw = typeof d.body === 'string' ? d.body : '';
     // 旧草稿可能把 DOM 节点误存进正文，JSON 序列化后变成 [object HTMLInputElement]。
-    renderMarkdown(preview, body.replace(/\s*\[object HTMLInputElement\]\s*/g, '\n\n').trim());
+    const clean = raw.replace(/\s*\[object HTMLInputElement\]\s*/g, '\n\n').trim();
+    // 正文由 `# 主题` + 正文 + `> —— 署名` 拼成，拆开后与封存预览、实际信纸同样式。
+    const letter = splitLetter(clean);
+    const subject = d.subject || letter.subject;
+    const from = d.from || letter.from;
+    if (subject) {
+      preview.append(Object.assign(document.createElement('h3'), {
+        className: 'letter-subject', textContent: subject,
+      }));
+    }
+    preview.append(Object.assign(document.createElement('p'), {
+      className: 'letter-who', textContent: d.to || '',
+    }));
+    if (from) {
+      preview.append(Object.assign(document.createElement('p'), {
+        className: 'letter-from', textContent: `来自 ${from}`,
+      }));
+    }
+    const text = document.createElement('div');
+    text.className = 'letter-text';
+    renderMarkdown(text, letter.body);
+    preview.append(text);
     card.append(preview);
     if (d.status !== 'approved') {
       const del = document.createElement('button');
@@ -395,7 +413,7 @@ async function sendGift() {
     }
     if (res?.status === 'pending') {
       const code = res.confirm_code || '';
-      saveDrafts([...myDrafts().filter((d) => d.id !== res.id), { id: res.id, day: selectedDay, status: 'pending', body, code, at: res.at }]);
+      saveDrafts([...myDrafts().filter((d) => d.id !== res.id), { id: res.id, day: selectedDay, status: 'pending', body, code, at: res.at, subject, to, from }]);
       // 确认码只返回这一次：除短暂 toast 外，同时留在草稿区，避免提示消失后无法验收审核流程。
       if (code) showToast(`已送出，等阁主确认。确认码：${code}（只显示这一次）`, 10000);
       else showToast('已送出，等阁主确认（请刷新页面查看草稿与确认码）');
