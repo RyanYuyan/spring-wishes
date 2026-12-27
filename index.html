@@ -25,8 +25,8 @@
     <section id="vault-entry" class="vault-entry" aria-labelledby="entry-title">
       <h2 id="entry-title" class="visually-hidden">进入我的祝福储藏阁</h2>
       <div class="vault-entry-actions vault-entry-actions--home">
-        <button id="vault-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog">🏮我的祝福储藏阁</button>
-        <button id="gift-toggle" class="btn" data-open-gift type="button" aria-haspopup="dialog">🧧 给朋友送祝福</button>
+        <button id="vault-toggle" class="btn btn--ghost" type="button" aria-haspopup="dialog"><span class="btn-seg">🏮我的祝福</span><span class="btn-seg">储藏阁</span></button>
+        <button id="gift-toggle" class="btn" data-open-gift type="button" aria-haspopup="dialog"><span class="btn-seg">🧧给朋友送</span><span class="btn-seg">祝福</span></button>
       </div>
     </section>
 
@@ -52,15 +52,12 @@
       <form method="dialog" class="created-close-row">
         <button class="dialog-close" type="submit" value="cancel" aria-label="关闭">✕</button>
       </form>
-      <h2 id="recover-dialog-title">个人祝福储藏阁</h2>
+      <h2 id="recover-dialog-title">阁主链接</h2>
+      <button id="register-toggle" class="input-action input-action--inline" type="button" aria-haspopup="dialog">🏮 创建我的祝福储藏阁</button>
       <form id="recover-form" class="vault-recover-form" novalidate>
         <div class="field">
-          <div class="field-label-row">
-            <label for="recover-input">储藏阁链接 / 好友找寻码</label>
-            <button id="register-toggle" class="input-action input-action--inline" type="button" aria-haspopup="dialog">🏮 创建我的祝福储藏阁</button>
-          </div>
           <div class="input-with-action">
-            <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="">
+            <input id="recover-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入阁主链接，而非好友分享链接" aria-label="阁主链接">
             <button id="paste-recover" class="input-action" type="button">粘贴</button>
           </div>
         </div>
@@ -80,34 +77,26 @@
       </form>
     </dialog>
 
-    <!-- 创建成功：链接与好友找寻码只在弹窗里显示一次 -->
+    <!-- 创建成功：链接与分享码只在弹窗里显示一次 -->
     <dialog id="created-panel" class="entry-dialog created-dialog" aria-labelledby="created-title">
       <form method="dialog" class="created-close-row">
         <button id="created-close" class="dialog-close" type="submit" aria-label="关闭">✕</button>
       </form>
       <h2 id="created-title">祝福储藏阁建好了</h2>
-      <div class="field">
-        <label for="created-room-link">储藏阁链接（发给家人朋友）</label>
-        <div class="copy-row">
-          <input id="created-room-link" type="text" readonly>
-          <button id="copy-created-room" class="btn btn--small" type="button">🔗 复制分享链接</button>
-          <button id="go-room" class="btn btn--small btn--ghost" type="button">进入储藏阁</button>
+      <section class="share-box">
+        <h3>分享给家人朋友</h3>
+        <p class="hint">链接无法查收时，家人好友可用分享码找到该储藏阁。</p>
+        <div class="share-actions">
+          <button id="copy-created-room" class="btn btn--small btn--light-red" type="button">复制链接</button>
+          <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">复制分享码</button>
         </div>
-      </div>
-      <div class="field owner-only">
+      </section>
+      <section class="field created-owner owner-box">
         <label>阁主专属链接</label>
-        <p class="hint hint--strong">自己管理用，别分享！</p>
+        <p class="hint hint--strong">自己管理用，别分享给别人</p>
+        <button id="copy-created-owner" class="btn btn--small" type="button">复制阁主链接</button>
         <p id="created-owner-link" class="visually-hidden"></p>
-        <button id="copy-created-owner" class="btn btn--small" type="button">🔑 复制阁主链接</button>
-      </div>
-      <div class="field recovery-box">
-        <label for="created-recovery">好友找寻码</label>
-        <p class="hint hint--strong">给好友分享：链接打不开时，把好友找寻码发给好友，好友粘贴它就能找到这个储藏阁。它不能管理储藏阁。只显示这一次，请自行保存。</p>
-        <div class="copy-row">
-          <input id="created-recovery" type="text" readonly>
-          <button id="copy-created-recovery" class="btn btn--small btn--ghost" type="button">🔍 复制好友找寻码</button>
-        </div>
-      </div>
+      </section>
     </dialog>
 
     <!-- 送礼弹窗：与 room.html 共用 js/room.js，不跳页 -->
@@ -118,8 +107,8 @@
       <h2 id="gift-title">准备一个祝福红包</h2>
       <form id="gift-form" novalidate>
         <div class="field">
-          <label for="gift-link">对方的祝福储藏阁链接<span class="req" aria-hidden="true">*</span></label>
-          <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴对方的祝福储藏阁链接" required>
+          <label for="gift-link">对方的祝福储藏阁链接或分享码<span class="req" aria-hidden="true">*</span></label>
+          <input id="gift-link" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴对方的祝福储藏阁链接或分享码" required>
           <p id="gift-room-title" class="hint" role="status"></p>
         </div>
 
@@ -132,6 +121,11 @@
             <label for="from">署名<span class="req" aria-hidden="true">*</span></label>
             <input id="from" name="from" type="text" maxlength="20" autocomplete="off" placeholder="想你的小周 / 心疼你的梅" required>
           </div>
+        </div>
+
+        <div class="field">
+          <label for="subject">主题<span class="req" aria-hidden="true">*</span></label>
+          <input id="subject" name="subject" type="text" maxlength="30" autocomplete="off" placeholder="一句祝福的标题" required>
         </div>
 
         <div class="field">
@@ -160,11 +154,6 @@
 
         <div class="toggle-cards">
           <label class="toggle-card">
-            <input id="opt-public" type="checkbox">
-            <span class="toggle-ui" aria-hidden="true"></span>
-            <span>揭晓后允许匿名向陌生人公开</span>
-          </label>
-          <label class="toggle-card">
             <input id="opt-date-public" type="checkbox" checked>
             <span class="toggle-ui" aria-hidden="true"></span>
             <span>是否告知TA揭晓日</span>
@@ -176,7 +165,11 @@
 
         <div class="form-actions">
           <button id="submit-confirm" class="btn" type="button">🧧 封存祝福</button>
-          <button id="reset-confirm" class="btn btn--ghost" type="button">🧹 清空</button>
+        </div>
+        <!-- 2 秒滑动确认清空：圆形滑块 + 顺时针倒计时环 -->
+        <div id="gift-reset-slide" class="gift-reset-slide" role="slider" tabindex="0" aria-label="清空：滑动到右侧并保持2秒" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="gift-reset-slide-hint">请滑动到右侧并保持2秒</span>
+          <span class="gift-reset-slide-thumb" aria-hidden="true">清空</span>
         </div>
       </form>
 
@@ -197,6 +190,36 @@
       </details>
     </dialog>
 
+
+    <!-- 封存前二次确认：主按钮显眼，次要按钮可读但不抢眼 -->
+    <dialog id="seal-confirm" class="entry-dialog seal-confirm" aria-labelledby="seal-confirm-title">
+      <div class="seal-head">
+        <h2 id="seal-confirm-title">封存这份祝福？</h2>
+        <p class="seal-preview-label">预览</p>
+        <div id="seal-preview" class="letter seal-preview" aria-label="祝福全文预览">
+          <h3 id="seal-preview-subject" class="letter-subject" hidden></h3>
+          <p id="seal-preview-who" class="letter-who"></p>
+          <p id="seal-preview-from" class="letter-from" hidden></p>
+          <div id="seal-preview-text" class="letter-text"></div>
+        </div>
+      </div>
+      <p class="seal-confirm-text">封存后<b>无法修改，也无法查看</b>，只能等到揭晓日才能打开。</p>
+      <div class="form-actions seal-confirm-actions">
+        <button id="seal-ok" class="btn" type="button">确认封存</button>
+        <button id="seal-cancel" class="btn btn--ghost" type="button">再等一等</button>
+      </div>
+    </dialog>
+
+    <!-- 表单校验错误：独立顶层弹窗，避免被送礼弹窗背景遮住 -->
+    <dialog id="form-error-dialog" class="entry-dialog form-error-dialog" aria-labelledby="form-error-dialog-title">
+      <h2 id="form-error-dialog-title">先检查一下</h2>
+      <p id="form-error-dialog-text" class="error" role="alert"></p>
+      <div class="form-actions seal-confirm-actions">
+        <button id="form-error-ok" class="btn" type="button">知道了</button>
+      </div>
+    </dialog>
+
+
     <footer class="foot">
       <p class="knot" aria-hidden="true">🏮 ✦ 🧧 ✦ 🏮</p>
       <p>春节寄语 · 祝你新春快乐，万事顺意</p>
@@ -208,21 +231,10 @@
     <form method="dialog" class="letter-close-row">
       <button id="letter-close" class="letter-close" type="submit" aria-label="关闭">✕</button>
     </form>
+    <h2 id="letter-subject" class="letter-subject" hidden></h2>
     <p id="letter-who" class="letter-who"></p>
+    <p id="letter-from" class="letter-from" hidden></p>
     <div id="letter-text" class="letter-text"></div>
-    <div id="letter-public" class="letter-public" hidden>
-      <label id="letter-writer-row" class="toggle-row" hidden>
-        <input id="letter-writer-public" type="checkbox">
-        <span class="toggle-ui" aria-hidden="true"></span>
-        <span>允许其他人看到</span>
-      </label>
-      <label id="letter-owner-row" class="toggle-row" hidden>
-        <input id="letter-owner-public" type="checkbox">
-        <span class="toggle-ui" aria-hidden="true"></span>
-        <span>公开这条</span>
-      </label>
-      <p id="letter-public-hint" class="hint"></p>
-    </div>
   </dialog>
 
   <script src="js/room-config.js"></script>

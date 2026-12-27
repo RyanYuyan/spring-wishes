@@ -22,7 +22,7 @@ export const STORE_KEYS = {
   drafts: 'spring-wishes.room.drafts.v1', // 被拒红包草稿（本机；没有阁码时只在这里）
   creds: 'spring-wishes.room.creds.v1', // 本机记住的回执 { roomKey: { wishId: token } }
   last: 'spring-wishes.room.last.v1',   // 上次打开的储藏阁，下次一键继续
-  find: 'spring-wishes.room.find.v1',   // 好友找寻码：只定位储藏阁，不是阁主凭证
+  find: 'spring-wishes.room.find.v1',   // 储藏阁分享码：只定位储藏阁，不是阁主凭证
   gift: 'spring-wishes.room.gift.v1',   // 写红包时的自动缓存（每分钟一次，提交后清除）
 };
 
@@ -30,6 +30,29 @@ export const STORE_KEYS = {
 export function cleanToken(value) {
   const v = String(value ?? '').trim().toLowerCase();
   return /^[0-9a-f]{32}$/.test(v) ? v : '';
+}
+
+/*
+ * 储藏阁引用（#r= 的值）有两种形态，服务端 room.find 都认：
+ *   - 32 位十六进制储藏阁 key；
+ *   - 储藏阁分享码 adjective-noun-number（如 peachy-wish-788）。
+ * 分享码只等价于「好友视图」，绝不是阁主凭证：阁主凭证（k 参数 / owner key）单独校验，
+ * 永远是 32–64 位十六进制，分享码不能升级成阁主权限。
+ */
+export const ROOM_KEY_SHAPE = /^[0-9a-f]{32}$/;
+const FIND_CODE_SHAPE = /^[a-z]{2,14}(?:-[a-z]{2,14})+-[0-9]{2,3}$/;
+
+/** 储藏阁分享码归一化（与服务端 room.recovery_norm 一致）：小写，空格/下划线/连续横线当一个横线；形态不对返回空串。 */
+export function normalizeFindCode(value) {
+  const v = normalizeRecovery(value);
+  return FIND_CODE_SHAPE.test(v) ? v : '';
+}
+
+/** #r= 的值 → 规范形态（32 位 key 或储藏阁分享码）；都不是返回空串。 */
+export function cleanRoomRef(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  if (ROOM_KEY_SHAPE.test(v)) return v;
+  return normalizeFindCode(v);
 }
 
 /** 6 位易读确认码：去分隔符、转大写（与数据库 room.confirm_norm 一致）。 */
@@ -120,24 +143,46 @@ export function roomConfig(search = '') {
 
 /** 储藏阁链接：#r=<roomKey>&t=<标题>（&o=1 表示阁主视图）。标题只是提示，以服务器为准。 */
 export function roomLink(roomKey, base = location.href, { owner = false, title = '' } = {}) {
-  const url = new URL('room.html', base);
+  const url = new URL('vault.html', base);
   url.hash = new URLSearchParams({ r: roomKey, ...(title ? { t: title } : {}), ...(owner ? { o: '1' } : {}) }).toString();
   return url.toString();
 }
 
-/** 解析 #r=...&o=1；储藏阁 key 必须是 32 位十六进制。 */
+/** 解析 #r=...&o=1；#r= 可以是 32 位储藏阁 key，也可以是储藏阁分享码（只读视图）。 */
 export function parseRoomHash(hash = '') {
   const q = new URLSearchParams(String(hash).replace(/^#/, ''));
-  const roomKey = (q.get('r') || '').toLowerCase();
-  if (!/^[0-9a-f]{32}$/.test(roomKey)) return null;
+  const roomKey = cleanRoomRef(q.get('r'));
+  if (!roomKey) return null;
   return { roomKey, owner: q.get('o') === '1', title: (q.get('t') || '').slice(0, MAX_TITLE) };
 }
 
-/** 用户粘贴的内容 → 储藏阁 key：完整链接、裸 hash、或 32 位裸编号都认。 */
+/**
+ * 阁主专属链接：vault.html#r=<roomKey>&k=<owner secret>&o=1。
+ * k 是独立生成的随机十六进制（新建/轮换后为 32 字节），与房间 key 没有推导关系；
+ * 链接里不带标题，避免和分享链接长得像。parseRoomHash 不认识 k，分享链接永远拿不到阁主凭证。
+ */
+export function ownerLink(roomKey, ownerKey, base = location.href) {
+  const url = new URL('vault.html', base);
+  url.hash = new URLSearchParams({ r: roomKey, k: ownerKey, o: '1' }).toString();
+  return url.toString();
+}
+
+/** 解析阁主链接里的 k；没有或不合法返回 null。兼容早期 16 字节（32 位）owner key。 */
+export function parseOwnerHash(hash = '') {
+  const q = new URLSearchParams(String(hash).replace(/^#/, ''));
+  const roomKey = (q.get('r') || '').toLowerCase();
+  const ownerKey = (q.get('k') || '').toLowerCase();
+  // 阁主链接的 r 只认 32 位 key：分享码是好友视图，不能带阁主凭证。
+  if (!ROOM_KEY_SHAPE.test(roomKey) || !/^[0-9a-f]{32,64}$/.test(ownerKey)) return null;
+  return { roomKey, ownerKey };
+}
+
+/** 用户粘贴的内容 → 储藏阁引用：完整链接、裸 hash、32 位裸编号或储藏阁分享码都认。 */
 export function roomKeyFromInput(value = '') {
   const s = String(value ?? '').trim();
   if (!s) return null;
-  if (/^[0-9a-f]{32}$/i.test(s)) return s.toLowerCase();
+  const whole = cleanRoomRef(s);
+  if (whole) return whole;
   try {
     const url = new URL(s);
     const parsed = parseRoomHash(url.hash);
@@ -220,7 +265,12 @@ export function rpcErrorCode(error) {
     'days_span_too_wide', 'days_in_use', 'content_blocked', 'wish_rejected', 'send_denied', 'failed_to_fetch',
     'invalid_code', 'invalid_policy', 'not_revealed',
   ];
-  return known.find((k) => message.includes(k)) || message.slice(0, 80);
+  // 已知业务错误码优先（PostgREST 把它们放在 message 里，code 只是 P0001）。
+  const hit = known.find((k) => message.includes(k));
+  if (hit) return hit;
+  // 再保留 PostgREST/数据库错误码（如 PGRST202：函数不存在），供调用方区分。
+  if (error?.code) return String(error.code);
+  return message.slice(0, 80);
 }
 
 /**
@@ -287,6 +337,29 @@ export function dayShortLabel(iso) {
 }
 export function dayEmoji(iso) {
   return springDayOf(iso)?.emoji || SPRING_DAYS[0].emoji;
+}
+
+/*
+ * 信件拆成 { subject, from, body }，纯文本、不碰 DOM（调用方逐段 textContent 渲染）：
+ *   - 主题：正文第一行 `# 主题`（写信用 markdown 一级标题，数据库没有主题列）。
+ *   - 署名：正文末尾的 `> —— 名字`（写红包时把署名拼进正文，数据库没有署名列）。
+ *   - 解析不到就返回空串，旧数据（没有主题 / 署名）原样当正文显示。
+ */
+export function splitLetter(text) {
+  let body = String(text ?? '').replace(/\r\n?/g, '\n').trim();
+  let subject = '';
+  let from = '';
+  const head = /^#[ \t]+(.+)\n?/.exec(body);
+  if (head) {
+    subject = head[1].trim();
+    body = body.slice(head[0].length).replace(/^\n+/, '');
+  }
+  const tail = /(?:^|\n)>[ \t]*[—–-]{1,2}[ \t]*(.+?)[ \t]*\n*$/.exec(body);
+  if (tail) {
+    from = tail[1].trim();
+    body = body.slice(0, tail.index).replace(/\s+$/, '');
+  }
+  return { subject, from, body };
 }
 
 /** 上海时区的今天（yyyy-mm-dd），只用做输入框 min 与乐观提示，服务端仍会再校验。 */

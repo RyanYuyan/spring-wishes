@@ -8,10 +8,11 @@
  */
 
 import {
-  STORE_KEYS, cleanNickname, dayLabel, dayTokens, errorText, hasProfanity,
+  SLIDE_HOLD_MS, STORE_KEYS, cleanNickname, dayLabel, dayTokens, errorText, hasProfanity,
   parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode, shouldAutosave,
+  slideDone, slideRatio,
 } from './room-common.js';
-import { SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
+import { MAX_NAME, MAX_SUBJECT, MAX_TEXT, SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
 import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -82,14 +83,27 @@ const seed = new URLSearchParams(location.search);
 // 送礼页保留老链接预填；储藏阁页不预填阁主链接，避免把红包误送给自己。
 if (isGiftPage && incoming) linkInput.value = location.href;
 
+let lockedRoomLink = false;
+function lockRoomLink() {
+  lockedRoomLink = true;
+  linkInput.readOnly = true;
+  linkInput.tabIndex = -1;
+  linkInput.setAttribute('aria-readonly', 'true');
+  linkInput.classList.add('is-locked', 'gift-link-locked');
+  linkInput.style.cursor = 'default';
+  roomTitleHint.textContent = '';
+  roomTitleHint.hidden = true;
+}
 let activeRoomKey = incoming?.roomKey || '';
 function syncRoomFromInput() {
   activeRoomKey = roomKeyFromInput(linkInput.value) || '';
+  if (lockedRoomLink) return;
   const hashTitle = /(?:^#|&)t=([^&]*)/.exec(linkInput.value)?.[1];
   const title = hashTitle ? decodeURIComponent(hashTitle.replace(/\+/g, ' ')) : incoming?.title;
   roomTitleHint.textContent = activeRoomKey
     ? title ? `要送进「${title}」` : '已认出这个祝福储藏阁链接'
     : '';
+  renderDrafts();
 }
 linkInput.addEventListener('input', syncRoomFromInput);
 syncRoomFromInput();
@@ -156,9 +170,9 @@ textArea.addEventListener('keydown', (event) => {
 
 const counter = $('counter');
 function updateCounter() {
-  const len = $('text').value.length;
-  counter.textContent = `${len} / 1500`;
-  counter.classList.toggle('warn', len > 1450);
+  const len = [...$('text').value].length;
+  counter.textContent = `${len} / ${MAX_TEXT}`;
+  counter.classList.toggle('warn', len > MAX_TEXT - 50);
 }
 $('text').addEventListener('input', updateCounter);
 
@@ -167,10 +181,10 @@ let lastSavedAt = 0;
 let lastGiftJson = '';
 function giftSnapshot() {
   return {
-    link: linkInput.value, to: $('to').value, from: $('from').value, text: $('text').value,
+    link: linkInput.value, to: $('to').value, from: $('from').value, subject: $('subject').value, text: $('text').value,
     theme: $('theme-custom').value,
     themeKey: document.querySelector('input[name="theme"]:checked')?.value || 'fu',
-    day: selectedDay, public: $('opt-public').checked, datePublic: $('opt-date-public').checked,
+    day: selectedDay, datePublic: $('opt-date-public').checked,
   };
 }
 function autosave() {
@@ -191,6 +205,7 @@ function restoreGiftDraft() {
   syncRoomFromInput();
   $('to').value = d.to || '';
   $('from').value = d.from || '';
+  $('subject').value = d.subject || '';
   $('text').value = d.text || '';
   $('theme-custom').value = d.theme || '';
   if (!d.theme) {
@@ -204,7 +219,10 @@ function restoreGiftDraft() {
     const radio = document.getElementById(`day-${d.day}`);
     if (radio) radio.checked = true;
   }
-  $('opt-public').checked = Boolean(d.public);
+  if (lockedRoomLink) {
+    linkInput.value = lockedShareLink;
+    syncRoomFromInput();
+  }
   $('opt-date-public').checked = d.datePublic !== false;
   updateCounter();
 }
@@ -230,23 +248,44 @@ function renderDrafts() {
   panel.hidden = !drafts.length;
   list.replaceChildren();
   for (const d of drafts) {
-    const card = document.createElement('article');
-    card.className = 'wish';
-    const head = document.createElement('div');
-    head.className = 'wish-head';
     const status = d.status === 'rejected' ? '被阁主拒绝' : d.status === 'approved' ? '已通过' : '等阁主确认';
-    head.append(Object.assign(document.createElement('span'), { className: 'wish-who', textContent: `${dayLabel(d.day)} · ${status}` }));
-    const draftBody = document.createElement('div');
-    draftBody.className = 'md-body';
-    renderMarkdown(draftBody, d.body);
-    card.append(head, draftBody);
+    const summary = `${dayLabel(d.day)} · ${status}`;
+    const card = document.createElement('details');
+    card.className = 'wish draft-fold';
+    const sum = document.createElement('summary');
+    sum.className = 'wish-who';
+    sum.textContent = summary;
     if (d.code && d.status === 'pending') {
-      card.append(Object.assign(document.createElement('p'), { className: 'hint', textContent: `确认码：${d.code}` }));
-      card.append(Object.assign(document.createElement('p'), { className: 'hint', textContent: '把确认码发给阁主。码只用于这一条，不能登录或预览正文。' }));
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn--small btn--ghost draft-copy-code';
+      copyBtn.textContent = '复制确认码';
+      copyBtn.dataset.code = String(d.code);
+      copyBtn.addEventListener('click', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.code);
+          copyBtn.textContent = '√已复制';
+          showToast('确认码已复制');
+          setTimeout(() => { copyBtn.textContent = '复制确认码'; }, 3000);
+        } catch {
+          showToast('复制失败，请手动选中确认码复制');
+        }
+      });
+      sum.append(document.createTextNode(` · 确认码：${d.code}`), copyBtn);
     }
+    card.append(sum);
+    if (d.code && d.status === 'pending') {
+      card.append(Object.assign(document.createElement('p'), { className: 'hint', textContent: '把确认码发给阁主。只用于这一条，不能登录或预览正文。' }));
+    }
+    const preview = document.createElement('div');
+    preview.className = 'draft-preview';
+    const body = typeof d.body === 'string' ? d.body : '';
+    // 旧草稿可能把 DOM 节点误存进正文，JSON 序列化后变成 [object HTMLInputElement]。
+    renderMarkdown(preview, body.replace(/\s*\[object HTMLInputElement\]\s*/g, '\n\n').trim());
+    card.append(preview);
     if (d.status !== 'approved') {
-      const row = document.createElement('div');
-      row.className = 'claim-row';
       const del = document.createElement('button');
       del.className = 'btn btn--small btn--ghost';
       del.type = 'button';
@@ -256,13 +295,31 @@ function renderDrafts() {
         saveDrafts(myDrafts().filter((x) => x.id !== d.id));
         renderDrafts();
       });
-      row.append(del);
-      card.append(row);
+      card.append(del);
     }
     list.append(card);
   }
 }
 renderDrafts();
+
+let lockedShareLink = '';
+/* ---------- 错误提示：独立顶层小弹窗，避免被送礼弹窗背景遮住 ---------- */
+const formError = $('form-error');
+const formErrorDialog = $('form-error-dialog');
+const formErrorDialogText = $('form-error-dialog-text');
+function showFormError(message) {
+  formError.textContent = message;
+  if (!formErrorDialog || !formErrorDialogText) {
+    alert(message);
+    return;
+  }
+  formErrorDialogText.textContent = message;
+  if (!formErrorDialog.open) formErrorDialog.showModal();
+}
+formErrorDialog?.addEventListener('click', (event) => {
+  if (event.target === formErrorDialog) formErrorDialog.close();
+});
+$('form-error-ok')?.addEventListener('click', () => formErrorDialog?.close());
 
 /* ---------- 表单提交 ---------- */
 const submitBtn = $('gift-submit');
@@ -277,50 +334,48 @@ $('gift-form').addEventListener('submit', async (event) => {
   await sendGift();
 });
 async function sendGift() {
-  const error = $('form-error');
-  error.textContent = '';
+  formError.textContent = '';
+  formErrorDialog?.close();
   if (!activeRoomKey) {
-    error.textContent = '先把对方的祝福储藏阁链接粘贴到最上面。';
+    showFormError('先把对方的祝福储藏阁链接粘贴到最上面。');
     linkInput.focus();
     return;
   }
-  const to = $('to').value.trim();
-  const from = $('from').value.trim();
-  const text = $('text').value.trim();
-  if (!to || !from || !text) {
-    error.textContent = '带 * 的都要填写哦。';
-    (!to ? $('to') : !from ? $('from') : $('text')).focus();
-    return;
-  }
-  for (const [value, label] of [[to, '称呼'], [from, '署名']]) {
+  const to = String($('to').value ?? '').trim();
+  const from = String($('from').value ?? '').trim();
+  const subject = String($('subject').value ?? '').trim();
+  const text = String($('text').value ?? '').trim();
+  if (!validateRequired()) return;
+  for (const [value, label] of [[to, '称呼'], [from, '署名'], [subject, '主题']]) {
     if (hasUnsafeMarkup(value)) {
-      error.textContent = `${label}里不能写 <...> 这类标签符号，直接写文字就好。`;
+      showFormError(`${label}里不能写 <...> 这类标签符号，直接写文字就好。`);
       return;
     }
   }
   if (/<\/?[a-zA-Z][^>]*>/.test(text)) {
-    error.textContent = '寄语里不能写网页标签，直接写文字就好。';
+    showFormError('寄语里不能写网页标签，直接写文字就好。');
     $('text').focus();
     return;
   }
-  if (hasProfanity(to) || hasProfanity(from) || hasProfanity(text)) {
-    error.textContent = '内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试。';
+  if (hasProfanity(to) || hasProfanity(from) || hasProfanity(subject) || hasProfanity(text)) {
+    showFormError('内容可能含有不适宜的词（自动检测，可能漏判或误判），改一下再试。');
     return;
   }
+  if (validateLengths({ to, from, subject, text })) return;
   const customRaw = $('theme-custom').value;
   if (hasUnsafeMarkup(customRaw)) {
-    error.textContent = themeError(customRaw);
+    showFormError(themeError(customRaw));
     $('theme-custom').focus();
     return;
   }
   const gate = themeGate(customRaw, emojiWarned);
   if (gate === 'warn') {
     emojiWarned = true;
-    error.textContent = '没放 emoji 也没关系，主题会用默认的福气样式。';
+    showFormError('没放 emoji 也没关系，主题会用默认的福气样式。');
     return;
   }
   if (gate === 'invalid') {
-    error.textContent = themeError(customRaw);
+    showFormError(themeError(customRaw));
     $('theme-custom').focus();
     return;
   }
@@ -328,17 +383,19 @@ async function sendGift() {
 
   // 署名并进正文：数据库没有单独的署名列，也不新增。
   if (!selectedDay || selectedDay < todayISO || selectedDay > maxISO) {
-    error.textContent = '揭晓日期请选今天之后的 400 天内。';
+    showFormError('揭晓日期请选今天之后的 400 天内。');
     revealInput.focus();
     return;
   }
-  const body = `${text}\n\n> —— ${from}`;
+  // 主题与署名并进正文：数据库没有主题 / 署名列，也不新增。
+  // 第一行 `# 主题` 由 splitLetter 抽成大字标题，末尾 `> —— 署名` 抽成寄件人行。
+  const body = `# ${subject}\n\n${text}\n\n> —— ${from}`;
   const nickname = cleanNickname(to);
   submitBtn.disabled = true;
   try {
     const res = await rpc('room_add_wish', {
       p_room_key: activeRoomKey, p_day: selectedDay, p_nickname: nickname, p_text: body,
-      p_public: $('opt-public').checked, p_date_public: $('opt-date-public').checked,
+      p_date_public: $('opt-date-public').checked,
     });
     if (res?.id && res?.token) {
       const creds = readStore(STORE_KEYS.creds, {});
@@ -349,7 +406,7 @@ async function sendGift() {
       saveDrafts([...myDrafts().filter((d) => d.id !== res.id), { id: res.id, day: selectedDay, status: 'pending', body, code: res.confirm_code || '', at: res.at }]);
       showToast(res.confirm_code ? `已送出，等阁主确认。确认码：${res.confirm_code}（只显示这一次）` : '已送出，等阁主确认');
     } else {
-      showToast('祝福已送出。揭晓前看不到内容，回执只保存在本机');
+      showToast('祝福已送出。揭晓前看不到内容');
     }
     renderDrafts();
     $('text').value = '';
@@ -358,24 +415,157 @@ async function sendGift() {
     // 单页里送完就收起弹窗，回到自己的储藏阁；room.html 没有弹窗，不受影响。
     document.getElementById('gift-dialog')?.close();
   } catch (e) {
-    error.textContent = errorText(e.code || e.message);
+    showFormError(errorText(e.code || e.message));
   } finally {
     submitBtn.disabled = false;
   }
 }
 
-/* 普通动作按钮：封存前明确二次确认，清空保留浏览器确认 */
+/* 普通动作按钮：封存前明确二次确认，清空需滑到右侧保持 2 秒 */
+// 清空滑块：圆形滑块 + 顺时针一圈倒计时环（conic-gradient 画在 thumb 上）。
+// ponytail: 复用 room-common 的 slideRatio / slideDone，只在 index.html 的送礼弹窗生效；room.html 无此滑块。
+function setupGiftResetSlide() {
+  const slide = $('gift-reset-slide');
+  if (!slide) return;
+  const thumb = slide.querySelector('.gift-reset-slide-thumb');
+  let left = 0, max = 0, heldMs = 0, startAt = 0, timer = 0, dragging = false, done = false;
+  const paint = () => {
+    const ratio = slideRatio(left, max);
+    const elapsed = Math.min(1, heldMs / SLIDE_HOLD_MS);
+    slide.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    if (thumb) {
+      thumb.style.left = `calc(${left}px + 0.2rem)`;
+      thumb.style.background = ratio < 0.98
+        ? 'var(--gold)'
+        : `conic-gradient(#fff ${elapsed * 360}deg, var(--gold) ${elapsed * 360}deg)`;
+    }
+  };
+  const reset = () => {
+    left = 0; heldMs = 0; startAt = 0; done = false;
+    slide.classList.remove('is-done');
+    slide.setAttribute('aria-valuenow', '0');
+    clearInterval(timer);
+    paint();
+  };
+  const finish = () => {
+    if (done) return;
+    done = true;
+    clearInterval(timer);
+    slide.classList.add('is-done');
+    $('gift-form').reset();
+    clearGiftDraft();
+    formError.textContent = '';
+    formErrorDialog?.close();
+    showToast('已清空');
+    setTimeout(reset, 400);
+  };
+  const tick = () => {
+    if (!dragging) return;
+    heldMs = Math.max(0, Date.now() - startAt);
+    if (slideDone(slideRatio(left, max), heldMs)) { finish(); return; }
+    paint();
+  };
+  const move = (clientX) => {
+    max = Math.max(1, slide.clientWidth - (thumb?.offsetWidth || 40) - 12);
+    left = Math.min(max, Math.max(0, clientX - slide.getBoundingClientRect().left - (thumb?.offsetWidth || 40) / 2 - 4));
+    const ratio = slideRatio(left, max);
+    if (ratio < 0.98) { heldMs = 0; startAt = 0; }
+    else if (!startAt) startAt = Date.now();
+    paint();
+  };
+  slide.addEventListener('pointerdown', (e) => {
+    reset(); dragging = true;
+    slide.setPointerCapture(e.pointerId);
+    move(e.clientX);
+    timer = setInterval(tick, 50);
+  });
+  slide.addEventListener('pointermove', (e) => { if (dragging) move(e.clientX); });
+  const stop = () => { dragging = false; clearInterval(timer); if (!done) reset(); };
+  slide.addEventListener('pointerup', stop);
+  slide.addEventListener('pointercancel', stop);
+  slide.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showFormError('请按住滑块拖到右侧并保持2秒'); }
+  });
+}
+setupGiftResetSlide();
+// 封存预览：从当前表单实时取值，与真实信纸同样式；全部 DOM + textContent，绝不拼 innerHTML。
+function syncSealPreview() {
+  const preview = $('seal-preview');
+  if (!preview) return;
+  const subject = $('subject').value.trim();
+  const to = $('to').value.trim();
+  const from = $('from').value.trim();
+  const text = $('text').value.trim();
+  const sub = $('seal-preview-subject');
+  sub.textContent = subject;
+  sub.hidden = !subject;
+  $('seal-preview-who').textContent = to;
+  const sign = $('seal-preview-from');
+  sign.textContent = from ? `来自 ${from}` : '';
+  sign.hidden = !from;
+  renderMarkdown($('seal-preview-text'), text);
+}
+['subject', 'to', 'from', 'text'].forEach((id) => $(id)?.addEventListener('input', syncSealPreview));
+
+// 封存前二次确认：有自定义弹窗就用弹窗（主按钮显眼、次要按钮可读），否则退回浏览器确认。
+const sealDialog = $('seal-confirm');
+// 各字段单独限长：正文 1500，主题 30，称呼/署名各 20；不把主题署名算进正文字数。
+function validateLengths({ to, from, subject, text }) {
+  const over = [
+    ['称呼', String(to ?? '').trim(), MAX_NAME, 'to'],
+    ['署名', String(from ?? '').trim(), MAX_NAME, 'from'],
+    ['主题', String(subject ?? '').trim(), MAX_SUBJECT, 'subject'],
+    ['正文', String(text ?? '').trim(), MAX_TEXT, 'text'],
+  ].filter(([, val, max]) => [...val].length > max);
+  if (over.length) {
+    showFormError(over.map(([label, val, max]) => `${label}最多 ${max} 个字（当前 ${[...val].length} 个）`).join('；') + '，请分别精简。');
+    $(over[0][3])?.focus();
+  }
+  return over[0] || null;
+}
+
+function validateRequired() {
+  if (!activeRoomKey) {
+    showFormError('先把对方的祝福储藏阁链接粘贴到最上面。');
+    linkInput.focus();
+    return false;
+  }
+  const first = ['to', 'from', 'subject', 'text', 'reveal-date']
+    .map((id) => $(id))
+    .find((el) => el && !el.value.trim());
+  if (first) {
+    showFormError('带 * 的都要填写哦。');
+    first.focus();
+    return false;
+  }
+  return true;
+}
+
 $('submit-confirm').addEventListener('click', () => {
-  if (!confirm('您确定封存祝福？封存后在揭晓日前都无法修改或查看。')) return;
+  if (!validateRequired()) return;
+  // 预览前先做与提交一致的纯内容校验，避免先弹预览、点确认后才报错。
+  const preText = String($('text').value ?? '').trim();
+  if (/<\/?[a-zA-Z][^>]*>/.test(preText)) {
+    showFormError('寄语里不能写网页标签，直接写文字就好。');
+    $('text').focus();
+    return;
+  }
+  const overflow = validateLengths({ to: $('to').value, from: $('from').value, subject: $('subject').value, text: preText });
+  if (overflow) return;
+  if (!sealDialog) {
+    if (!confirm('封存这份祝福？封存后无法修改和查看，只能到期日才能揭晓。')) return;
+    $('gift-form').requestSubmit(submitBtn);
+    return;
+  }
+  syncSealPreview();
+  sealDialog.showModal();
+});
+$('seal-ok')?.addEventListener('click', () => {
+  sealDialog.close();
   $('gift-form').requestSubmit(submitBtn);
 });
-$('reset-confirm').addEventListener('click', () => {
-  if (!confirm('清空当前填写的祝福？本机草稿也会一起清掉。')) return;
-  $('gift-form').reset();
-  clearGiftDraft();
-});
+$('seal-cancel')?.addEventListener('click', () => sealDialog.close());
 $('gift-form').addEventListener('reset', () => setTimeout(() => {
-  $('opt-public').checked = false;
   $('opt-date-public').checked = true;
   updateCounter();
   renderDrafts();
@@ -389,6 +579,22 @@ if (giftDialog) {
     // 已经打开自己的储藏阁时，默认送给朋友（空链接），不预填阁主链接。
     if (!linkInput.value) linkInput.focus();
   }));
+  // 访客点日期格子：打开写祝福弹窗，自动填本阁链接与对应揭晓日，并锁定链接与提示。
+  document.addEventListener('click', (event) => {
+    const cell = event.target.closest?.('#vault-grid .vault-cell--veiled[data-day]');
+    if (!cell) return;
+    const day = cell.dataset.day;
+    const key = roomKeyFromInput(location.hash);
+    lockedShareLink = key ? `${location.href.split('#')[0]}#r=${key}` : location.href;
+    linkInput.value = lockedShareLink;
+    lockRoomLink();
+    syncRoomFromInput();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day >= todayISO && day <= maxISO) {
+      revealInput.value = day;
+      syncRevealLabel();
+    }
+    giftDialog.showModal();
+  });
   giftDialog.addEventListener('click', (event) => {
     if (event.target === giftDialog) giftDialog.close();
   });

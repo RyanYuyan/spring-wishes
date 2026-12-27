@@ -1,1 +1,158 @@
-LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIOaYpeiKguWvhOivrSDCtyDnuqLljIXlgqjol4/pmIEgUFJEIOagoeato++8muWPkeWHuuS4jeWPr+WIoOaUuSArIOaPreaZk+WJjeato+aWh+WFqOmakOiXjyArIHNlYWxlZCDku4XorqHmlbAKLS0g5YGa5LuA5LmI77ya5ZyoIDIwMjYxMjE4MDAwNDAwX3B1YmxpY192aXNpYmlsaXR5LnNxbCDkuYvkuIrov73liqDvvJoKLS0gICAxLiDml6XmnJ/lsZ7kuo7mr4/kuKrnuqLljIXvvJrlhpnnuqLljIXkuI3lho3opoHmsYLml6XmnJ/lnKggcm9vbXMuZGF5cyDnmb3lkI3ljZXph4zvvIjor6XliJfpmY3nuqfkuLrljoblj7LlhbzlrrnvvInjgIIKLS0gICAyLiByb29tX3JlYWQg6L+U5Zue5bmz6ZO655qE44CM5bey5o+t5pmT57qi5YyF5YiX6KGo44CN77yb5pyq5o+t5pmT55qE57qi5YyF5pW05p2h5LiN6L+U5Zue77yM6ICM5LiN5piv5q2j5paH572uIG51bGzjgIIKLS0gICAzLiDmnKrmj63mmZPml6XmnJ/nmoTmmrTpnLLnlLHlhpnnuqLljIXnmoTkurrlhrPlrprvvIhkYXRlX3B1YmxpY++8jOm7mOiupCB0cnVl77yJ77yaCi0tICAgICAgICAtIGZhbHNl77ya6ZiB5Li75ZKM5YW25LuW6K6/5a6i5Zyo5o+t5pmT5YmN6YO95LiN55+l6YGT5pel5pyf77yM5Y+q5pS25Yiw5b6F5o+t5pmT5oC75pWw77ybCi0tICAgICAgICAtIHRydWUg77ya6ZiB5Li75o+t5pmT5YmN5Y+q5pS25Yiw5oyJ5pel5pyf55qE5pWw6YeP77yM55yL5LiN5Yiw5q2j5paH77yb5YW25LuW6K6/5a6i5aeL57uI55yL5LiN5Yiw44CCCi0tICAgICAg5o+t5pmT5ZCO77ya5YaZ5biW5Lq65LiO6ZiB5Li755yL5q2j5paH77yb5YW25LuW6K6/5a6i6ZyAIHdyaXRlcl9wdWJsaWMgQU5EIG93bmVyX3B1YmxpY+OAggotLSAgICAgIOWPkeWHuuWQjuS4jeWPr+aUueato+aWhy/ml6XmnJ/jgIHkuI3lj6/liKDpmaTvvJvnp4Hlr4YgdG9rZW4g5LiN6IO96LaK6L+H5pel5pyfIGdhdGXjgIIKLS0gICA0LiDnoa7orqTnoIHkuI3mmK8gb3duZXIg5Yet5o2u77yM5Lmf5LiN6L+U5Zue5Lu75L2V5pyq5o+t5pmT5q2j5paH77yI5pysIG1pZ3JhdGlvbiDkuI3lvJXlhaXnoa7orqTnoIHmjqXlj6PvvInjgIIKLS0KLS0g5oCO5LmI55So77ya5Zyo5bey5pyJIG1pZ3JhdGlvbiDkuYvlkI7vvIzkuo4gU3VwYWJhc2UgU1FMIEVkaXRvciDmlbTmrrXmiafooYzkuIDmrKHvvIjlj6/ph43lpI3miafooYzvvInjgIIKLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgotLSAtLS0tLS0tLS0tIOWIl++8muaXpeacn+aYr+WQpuWvuemYgeS4u+aatOmcsu+8iOWGmee6ouWMheeahOS6uuWGs+Wumu+8iSAtLS0tLS0tLS0tCmFsdGVyIHRhYmxlIHJvb20ud2lzaGVzIGFkZCBjb2x1bW4gaWYgbm90IGV4aXN0cyBkYXRlX3B1YmxpYyBib29sZWFuIG5vdCBudWxsIGRlZmF1bHQgdHJ1ZTsKCi0tIC0tLS0tLS0tLS0g6K+75Y+W77ya5bmz6ZO65YiX6KGo77yb5pyq5o+t5pmT5pW05p2h6L+H5rukIC0tLS0tLS0tLS0KZHJvcCBmdW5jdGlvbiBpZiBleGlzdHMgcHVibGljLnJvb21fcmVhZCh0ZXh0LCB0ZXh0LCB0ZXh0W10pOwpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMucm9vbV9yZWFkKAogIHBfcm9vbV9rZXkgdGV4dCwgcF9vd25lcl9rZXkgdGV4dCBkZWZhdWx0IG51bGwsIHBfdmlld190b2tlbnMgdGV4dFtdIGRlZmF1bHQgbnVsbAopIHJldHVybnMganNvbmIKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9ICcnCmFzICQkCmRlY2xhcmUKICByIHJvb20ucm9vbXM7CiAgdl9vd25lciBib29sZWFuIDo9IGZhbHNlOwogIHZfaGFzaGVzIHRleHRbXTsKICB2X25vdyB0aW1lc3RhbXB0eiA6PSBub3coKTsKICB2X3dpc2hlcyBqc29uYjsKICB2X3NlYWxlZCBqc29uYjsKYmVnaW4KICByIDo9IHJvb20uZmluZChwX3Jvb21fa2V5KTsKICBpZiBwX293bmVyX2tleSBpcyBub3QgbnVsbCB0aGVuCiAgICB2X293bmVyIDo9IHJvb20ub3duZXJfb2sociwgcF9vd25lcl9rZXkpOwogIGVuZCBpZjsKICBzZWxlY3QgY29hbGVzY2UoYXJyYXlfYWdnKHJvb20ua2V5X2hhc2godCkpLCAne30nKSBpbnRvIHZfaGFzaGVzCiAgICBmcm9tIHBnX2NhdGFsb2cudW5uZXN0KGNvYWxlc2NlKHBfdmlld190b2tlbnMsICd7fSc6OnRleHRbXSkpIHQKICAgd2hlcmUgdCB+ICdeWzAtOWEtZl17MzJ9JCc7CgogIC0tIOW3suaPreaZk++8muaXpeacn+WIsOeCue+8jOS4lOaMiei6q+S7veWPr+ingeOAggogIHNlbGVjdCBjb2FsZXNjZShqc29uYl9hZ2coanNvbmJfYnVpbGRfb2JqZWN0KAogICAgICAgICAgICdpZCcsIHcuaWQsICdkYXknLCB3LmRheSwgJ25pY2tuYW1lJywgdy5uaWNrbmFtZSwgJ3RleHQnLCB3LmJvZHksICdhdCcsIHcuY3JlYXRlZF9hdCwKICAgICAgICAgICAnbWluZScsIHcuZGVsZXRlX2hhc2ggPSBhbnkodl9oYXNoZXMpLAogICAgICAgICAgICd3cml0ZXJfcHVibGljJywgdy53cml0ZXJfcHVibGljCiAgICAgICAgICkgb3JkZXIgYnkgdy5kYXksIHcuY3JlYXRlZF9hdCksICdbXSc6Ompzb25iKQogICAgaW50byB2X3dpc2hlcwogICAgZnJvbSByb29tLndpc2hlcyB3CiAgIHdoZXJlIHcucm9vbV9pZCA9IHIuaWQKICAgICBhbmQgKCh3LmRheSArIHRpbWUgJzAwOjAwJykgYXQgdGltZSB6b25lICdBc2lhL1NoYW5naGFpJykgPD0gdl9ub3cKICAgICAtLSDpmIHkuLvlhajpg6jvvJvlhpnluJbkurroh6rlt7HnmoTvvJvlhbbku5borr/lrqLlv4Xpobvlj4zmlrnpg73lhazlvIDvvIhBTkTvvInjgIIKICAgICBhbmQgKHZfb3duZXIKICAgICAgICAgIG9yIHcuZGVsZXRlX2hhc2ggPSBhbnkodl9oYXNoZXMpCiAgICAgICAgICBvciAoci5vd25lcl9wdWJsaWMgYW5kIHcud3JpdGVyX3B1YmxpYykpOwoKICAtLSDmnKrmj63mmZPvvJrmraPmlofmlbTmnaHkuI3kuIvlj5HjgILpmIHkuLvlj6rmlLbliLDmgLvmlbDmiJbmjInml6XmnJ/mlbDph4/vvJvlhbbku5borr/lrqLmsqHmnIkgc2VhbGVk44CCCiAgc2VsZWN0IGNhc2UKICAgICAgICAgICB3aGVuIHZfb3duZXIgYW5kIG5vdCBleGlzdHMgKAogICAgICAgICAgICAgc2VsZWN0IDEgZnJvbSByb29tLndpc2hlcyB3IHdoZXJlIHcucm9vbV9pZCA9IHIuaWQKICAgICAgICAgICAgICAgYW5kICgody5kYXkgKyB0aW1lICcwMDowMCcpIGF0IHRpbWUgem9uZSAnQXNpYS9TaGFuZ2hhaScpID4gdl9ub3cgYW5kIHcuZGF0ZV9wdWJsaWMKICAgICAgICAgICApIHRoZW4ganNvbmJfYnVpbGRfb2JqZWN0KCdjb3VudCcsICgKICAgICAgICAgICAgIHNlbGVjdCBjb3VudCgqKSBmcm9tIHJvb20ud2lzaGVzIHcgd2hlcmUgdy5yb29tX2lkID0gci5pZAogICAgICAgICAgICAgICBhbmQgKCh3LmRheSArIHRpbWUgJzAwOjAwJykgYXQgdGltZSB6b25lICdBc2lhL1NoYW5naGFpJykgPiB2X25vdwogICAgICAgICAgICkpCiAgICAgICAgICAgd2hlbiB2X293bmVyIHRoZW4ganNvbmJfYnVpbGRfb2JqZWN0KCdieV9kYXknLCAoCiAgICAgICAgICAgICBzZWxlY3QgY29hbGVzY2UoanNvbmJfb2JqZWN0X2FnZyh3LmRheTo6dGV4dCwgYyksICd7fSc6Ompzb25iKSBmcm9tICgKICAgICAgICAgICAgICAgc2VsZWN0IHcuZGF5LCBjb3VudCgqKSBjIGZyb20gcm9vbS53aXNoZXMgdyB3aGVyZSB3LnJvb21faWQgPSByLmlkCiAgICAgICAgICAgICAgICAgYW5kICgody5kYXkgKyB0aW1lICcwMDowMCcpIGF0IHRpbWUgem9uZSAnQXNpYS9TaGFuZ2hhaScpID4gdl9ub3cgYW5kIHcuZGF0ZV9wdWJsaWMKICAgICAgICAgICAgICAgZ3JvdXAgYnkgdy5kYXkKICAgICAgICAgICAgICkgdwogICAgICAgICAgICkpCiAgICAgICAgICAgZWxzZSBudWxsIGVuZAogICAgaW50byB2X3NlYWxlZDsKCiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgKICAgICd0aXRsZScsIHIudGl0bGUsCiAgICAnbm93Jywgdl9ub3csCiAgICAnb3duZXInLCB2X293bmVyLAogICAgJ293bmVyX3B1YmxpYycsIHIub3duZXJfcHVibGljLAogICAgJ3dpc2hlcycsIHZfd2lzaGVzLAogICAgJ3NlYWxlZCcsIHZfc2VhbGVkLAogICAgJ2RheXMnLCB0b19qc29uYihyLmRheXMpCiAgKTsKZW5kICQkOwoKLS0gLS0tLS0tLS0tLSDlhpnnuqLljIXvvJrml6XmnJ/ni6znq4vvvIzkuI3lho3mn6XmiL/pl7Tml6XmnJ/nmb3lkI3ljZUgLS0tLS0tLS0tLQpkcm9wIGZ1bmN0aW9uIGlmIGV4aXN0cyBwdWJsaWMucm9vbV9hZGRfd2lzaCh0ZXh0LCBkYXRlLCB0ZXh0LCB0ZXh0LCBib29sZWFuKTsKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLnJvb21fYWRkX3dpc2goCiAgcF9yb29tX2tleSB0ZXh0LCBwX2RheSBkYXRlLCBwX25pY2tuYW1lIHRleHQsIHBfdGV4dCB0ZXh0LAogIHBfcHVibGljIGJvb2xlYW4gZGVmYXVsdCBmYWxzZSwgcF9kYXRlX3B1YmxpYyBib29sZWFuIGRlZmF1bHQgdHJ1ZQopIHJldHVybnMganNvbmIKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9ICcnCmFzICQkCmRlY2xhcmUKICByIHJvb20ucm9vbXM7CiAgdl9uYW1lIHRleHQ7CiAgdl90ZXh0IHRleHQ7CiAgdl9pZCBiaWdpbnQ7CiAgdl9hdCB0aW1lc3RhbXB0ejsKICB2X3Rva2VuIHRleHQ7CmJlZ2luCiAgciA6PSByb29tLmZpbmQocF9yb29tX2tleSk7CiAgaWYgcF9kYXkgaXMgbnVsbCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ21pc3NpbmdfZGF5JzsKICBlbmQgaWY7CiAgaWYgcF9kYXkgPCByb29tLnRvZGF5KCkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXlfcGFzc2VkJzsKICBlbmQgaWY7CiAgaWYgcF9kYXkgPiByb29tLnRvZGF5KCkgKyA0MDAgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXlfb3V0X29mX3JhbmdlJzsKICBlbmQgaWY7CiAgdl9uYW1lIDo9IHJvb20ucmVxdWlyZV90ZXh0KHBfbmlja25hbWUsICduaWNrbmFtZScsIDIwKTsKICB2X3RleHQgOj0gcm9vbS5yZXF1aXJlX3RleHQocF90ZXh0LCAndGV4dCcsIDE1MDApOwogIGlmIHJvb20ucHJvZmFuaXR5X2hpdCh2X25hbWUpIG9yIHJvb20ucHJvZmFuaXR5X2hpdCh2X3RleHQpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnY29udGVudF9ibG9ja2VkJzsKICBlbmQgaWY7CiAgcGVyZm9ybSByb29tLmNoZWNrX3JhdGUoJ3dyaXRlfCcgfHwgci5pZCB8fCAnfCcgfHwgcm9vbS5pcF90YWcoKSwgMjAsIDYwKTsKICBwZXJmb3JtIHJvb20uY2hlY2tfcmF0ZSgncm9vbXwnIHx8IHIuaWQsIDYwLCA2MCk7CgogIHBlcmZvcm0gcGdfYWR2aXNvcnlfeGFjdF9sb2NrKGhhc2h0ZXh0KHIuaWQ6OnRleHQpKTsKCiAgaWYgKHNlbGVjdCBjb3VudCgqKSBmcm9tIHJvb20ud2lzaGVzIHcgd2hlcmUgdy5yb29tX2lkID0gci5pZCkgPj0gMTIwIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAncm9vbV9mdWxsJzsKICBlbmQgaWY7CiAgaWYgKHNlbGVjdCBjb3VudCgqKSBmcm9tIHJvb20ud2lzaGVzIHcgd2hlcmUgdy5yb29tX2lkID0gci5pZCBhbmQgdy5kYXkgPSBwX2RheSkgPj0gMTUgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXlfZnVsbCc7CiAgZW5kIGlmOwoKICB2X3Rva2VuIDo9IHBnX2NhdGFsb2cuc3Vic3RyKAogICAgZW5jb2RlKHBnX2NhdGFsb2cuc2hhMjU2KHBnX2NhdGFsb2cuY29udmVydF90byhnZW5fcmFuZG9tX3V1aWQoKTo6dGV4dCB8fCBnZW5fcmFuZG9tX3V1aWQoKTo6dGV4dCwgJ1VURjgnKSksICdoZXgnKSwKICAgIDEsIDMyKTsKCiAgaW5zZXJ0IGludG8gcm9vbS53aXNoZXMgKHJvb21faWQsIGRheSwgbmlja25hbWUsIGJvZHksIGRlbGV0ZV9oYXNoLCB3cml0ZXJfcHVibGljLCBkYXRlX3B1YmxpYykKICB2YWx1ZXMgKHIuaWQsIHBfZGF5LCB2X25hbWUsIHZfdGV4dCwgcm9vbS5rZXlfaGFzaCh2X3Rva2VuKSwgY29hbGVzY2UocF9wdWJsaWMsIGZhbHNlKSwgY29hbGVzY2UocF9kYXRlX3B1YmxpYywgdHJ1ZSkpCiAgcmV0dXJuaW5nIGlkLCBjcmVhdGVkX2F0IGludG8gdl9pZCwgdl9hdDsKCiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnaWQnLCB2X2lkLCAnYXQnLCB2X2F0LCAndG9rZW4nLCB2X3Rva2VuKTsKZW5kICQkOwoKLS0gLS0tLS0tLS0tLSDlj5Hlh7rlkI7kuI3lj6/mlLnjgIHkuI3lj6/liKDvvJrkuI3lho3mjojkuojlhpnluJbkurrmlLnlhazlvIDmiJbliKDpmaTnmoQgUlBDIC0tLS0tLS0tLS0KLS0gcG9ueXRhaWw6IOW3suWPkeWHuueahOe6ouWMheWPquiDveeUsemYgeS4u+WIoOmZpOW3suaPreaZk+adoeebru+8m+WGmeW4luS6uuS7heS/neeVmeS4gOasoeaAp+WbnuaJp+eUqOS6juivhuWIq+OAggotLSAtLS0tLS0tLS0tIOadg+mZkO+8muS7jeaYryBTRUNVUklUWSBERUZJTkVSICsgYW5vbiBncmFudCAtLS0tLS0tLS0tCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLnJvb21fcmVhZCh0ZXh0LCB0ZXh0LCB0ZXh0W10pIGZyb20gcHVibGljOwpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5yb29tX2FkZF93aXNoKHRleHQsIGRhdGUsIHRleHQsIHRleHQsIGJvb2xlYW4sIGJvb2xlYW4pIGZyb20gcHVibGljOwpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5yb29tX3dyaXRlcl9zZXRfcHVibGljKHRleHQsIGJpZ2ludCwgdGV4dCwgYm9vbGVhbiwgYm9vbGVhbikgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLnJvb21fZGVsZXRlX3dpc2godGV4dCwgYmlnaW50LCB0ZXh0KSBmcm9tIHB1YmxpYzsKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMucm9vbV9kZWxldGVfd2lzaCh0ZXh0LCBiaWdpbnQsIHRleHQpIGZyb20gYW5vbiwgYXV0aGVudGljYXRlZDsKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMucm9vbV93cml0ZXJfc2V0X3B1YmxpYyh0ZXh0LCBiaWdpbnQsIHRleHQsIGJvb2xlYW4sIGJvb2xlYW4pIGZyb20gYW5vbiwgYXV0aGVudGljYXRlZDsKZG8gJCQKYmVnaW4KICBpZiBleGlzdHMgKHNlbGVjdCAxIGZyb20gcGdfcm9sZXMgd2hlcmUgcm9sbmFtZSA9ICdhbm9uJykgdGhlbgogICAgZXhlY3V0ZSAnZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMucm9vbV9yZWFkKHRleHQsIHRleHQsIHRleHRbXSkgdG8gYW5vbiwgYXV0aGVudGljYXRlZCc7CiAgICBleGVjdXRlICdncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5yb29tX2FkZF93aXNoKHRleHQsIGRhdGUsIHRleHQsIHRleHQsIGJvb2xlYW4sIGJvb2xlYW4pIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQnOwogIGVuZCBpZjsKZW5kICQkOwo=
+-- ============================================================
+-- 春节寄语 · 红包储藏阁 PRD 校正：发出不可删改 + 揭晓前正文全隐藏 + sealed 仅计数
+-- 做什么：在 20261218000400_public_visibility.sql 之上追加：
+--   1. 日期属于每个红包：写红包不再要求日期在 rooms.days 白名单里（该列降级为历史兼容）。
+--   2. room_read 返回平铺的「已揭晓红包列表」；未揭晓的红包整条不返回，而不是正文置 null。
+--   3. 未揭晓日期的暴露由写红包的人决定（date_public，默认 true）：
+--        - false：阁主和其他访客在揭晓前都不知道日期，只收到待揭晓总数；
+--        - true ：阁主揭晓前只收到按日期的数量，看不到正文；其他访客始终看不到。
+--      揭晓后：写帖人与阁主看正文；其他访客需 writer_public AND owner_public。
+--      发出后不可改正文/日期、不可删除；私密 token 不能越过日期 gate。
+--   4. 确认码不是 owner 凭据，也不返回任何未揭晓正文（本 migration 不引入确认码接口）。
+--
+-- 怎么用：在已有 migration 之后，于 Supabase SQL Editor 整段执行一次（可重复执行）。
+-- ============================================================
+
+-- ---------- 列：日期是否对阁主暴露（写红包的人决定） ----------
+alter table room.wishes add column if not exists date_public boolean not null default true;
+
+-- ---------- 读取：平铺列表；未揭晓整条过滤 ----------
+drop function if exists public.room_read(text, text, text[]);
+create or replace function public.room_read(
+  p_room_key text, p_owner_key text default null, p_view_tokens text[] default null
+) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+  r room.rooms;
+  v_owner boolean := false;
+  v_hashes text[];
+  v_now timestamptz := now();
+  v_wishes jsonb;
+  v_sealed jsonb;
+begin
+  r := room.find(p_room_key);
+  if p_owner_key is not null then
+    v_owner := room.owner_ok(r, p_owner_key);
+  end if;
+  select coalesce(array_agg(room.key_hash(t)), '{}') into v_hashes
+    from pg_catalog.unnest(coalesce(p_view_tokens, '{}'::text[])) t
+   where t ~ '^[0-9a-f]{32}$';
+
+  -- 已揭晓：日期到点，且按身份可见。
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', w.id, 'day', w.day, 'nickname', w.nickname, 'text', w.body, 'at', w.created_at,
+           'mine', w.delete_hash = any(v_hashes),
+           'writer_public', w.writer_public
+         ) order by w.day, w.created_at), '[]'::jsonb)
+    into v_wishes
+    from room.wishes w
+   where w.room_id = r.id
+     and ((w.day + time '00:00') at time zone 'Asia/Shanghai') <= v_now
+     -- 阁主全部；写帖人自己的；其他访客必须双方都公开（AND）。
+     and (v_owner
+          or w.delete_hash = any(v_hashes)
+          or (r.owner_public and w.writer_public));
+
+  -- 未揭晓：正文整条不下发。阁主只收到总数或按日期数量；其他访客没有 sealed。
+  select case
+           when v_owner and not exists (
+             select 1 from room.wishes w where w.room_id = r.id
+               and ((w.day + time '00:00') at time zone 'Asia/Shanghai') > v_now and w.date_public
+           ) then jsonb_build_object('count', (
+             select count(*) from room.wishes w where w.room_id = r.id
+               and ((w.day + time '00:00') at time zone 'Asia/Shanghai') > v_now
+           ))
+           when v_owner then jsonb_build_object('by_day', (
+             select coalesce(jsonb_object_agg(w.day::text, c), '{}'::jsonb) from (
+               select w.day, count(*) c from room.wishes w where w.room_id = r.id
+                 and ((w.day + time '00:00') at time zone 'Asia/Shanghai') > v_now and w.date_public
+               group by w.day
+             ) w
+           ))
+           else null end
+    into v_sealed;
+
+  return jsonb_build_object(
+    'title', r.title,
+    'now', v_now,
+    'owner', v_owner,
+    'owner_public', r.owner_public,
+    'wishes', v_wishes,
+    'sealed', v_sealed,
+    'days', to_jsonb(r.days)
+  );
+end $$;
+
+-- ---------- 写红包：日期独立，不再查房间日期白名单 ----------
+drop function if exists public.room_add_wish(text, date, text, text, boolean);
+create or replace function public.room_add_wish(
+  p_room_key text, p_day date, p_nickname text, p_text text,
+  p_public boolean default false, p_date_public boolean default true
+) returns jsonb
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+  r room.rooms;
+  v_name text;
+  v_text text;
+  v_id bigint;
+  v_at timestamptz;
+  v_token text;
+begin
+  r := room.find(p_room_key);
+  if p_day is null then
+    raise exception 'missing_day';
+  end if;
+  if p_day < room.today() then
+    raise exception 'day_passed';
+  end if;
+  if p_day > room.today() + 400 then
+    raise exception 'day_out_of_range';
+  end if;
+  v_name := room.require_text(p_nickname, 'nickname', 20);
+  v_text := room.require_text(p_text, 'text', 1500);
+  if room.profanity_hit(v_name) or room.profanity_hit(v_text) then
+    raise exception 'content_blocked';
+  end if;
+  perform room.check_rate('write|' || r.id || '|' || room.ip_tag(), 20, 60);
+  perform room.check_rate('room|' || r.id, 60, 60);
+
+  perform pg_advisory_xact_lock(hashtext(r.id::text));
+
+  if (select count(*) from room.wishes w where w.room_id = r.id) >= 120 then
+    raise exception 'room_full';
+  end if;
+  if (select count(*) from room.wishes w where w.room_id = r.id and w.day = p_day) >= 15 then
+    raise exception 'day_full';
+  end if;
+
+  v_token := pg_catalog.substr(
+    encode(pg_catalog.sha256(pg_catalog.convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')), 'hex'),
+    1, 32);
+
+  insert into room.wishes (room_id, day, nickname, body, delete_hash, writer_public, date_public)
+  values (r.id, p_day, v_name, v_text, room.key_hash(v_token), coalesce(p_public, false), coalesce(p_date_public, true))
+  returning id, created_at into v_id, v_at;
+
+  return jsonb_build_object('id', v_id, 'at', v_at, 'token', v_token);
+end $$;
+
+-- ---------- 发出后不可改、不可删：不再授予写帖人改公开或删除的 RPC ----------
+-- ponytail: 已发出的红包只能由阁主删除已揭晓条目；写帖人仅保留一次性回执用于识别。
+-- ---------- 权限：仍是 SECURITY DEFINER + anon grant ----------
+revoke all on function public.room_read(text, text, text[]) from public;
+revoke all on function public.room_add_wish(text, date, text, text, boolean, boolean) from public;
+revoke all on function public.room_writer_set_public(text, bigint, text, boolean, boolean) from public;
+revoke all on function public.room_delete_wish(text, bigint, text) from public;
+revoke all on function public.room_delete_wish(text, bigint, text) from anon, authenticated;
+revoke all on function public.room_writer_set_public(text, bigint, text, boolean, boolean) from anon, authenticated;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'grant execute on function public.room_read(text, text, text[]) to anon, authenticated';
+    execute 'grant execute on function public.room_add_wish(text, date, text, text, boolean, boolean) to anon, authenticated';
+  end if;
+end $$;

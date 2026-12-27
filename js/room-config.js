@@ -1,1 +1,14 @@
-LyoKICog5pil6IqC5a+E6K+tIMK3IOe6ouWMheWCqOiXj+mYgemFjee9rgogKiDlgZrku4DkuYjvvJrnu5kgcm9vbS5odG1sIOaPkOS+myBTdXBhYmFzZSDpobnnm67lnLDlnYDlkowgYW5vbiBrZXnvvIjmtY/op4jlmajnq6/lj6rnlKggYW5vbiBrZXkgKyBSTFPvvInjgIIKICog5oCO5LmI5aGr77yaCiAqICAgMS4gU3VwYWJhc2Ug5o6n5Yi25Y+wIOKGkiBQcm9qZWN0IFNldHRpbmdzIOKGkiBBUEnvvJsKICogICAyLiDmioogUHJvamVjdCBVUkwg5ZKMIGFub24gcHVibGljIGtleSDloavliLDkuIvpnaLnmoTlrZfnrKbkuLLph4zvvJsKICogICAzLiDkuZ/lj6/ku6XkuI3mlLnmlofku7bvvIznlKggcm9vbS5odG1sP3N1cGFiYXNlPWh0dHBzOi8veHh4LnN1cGFiYXNlLmNvJmFub249PGFub24ga2V5PiDkuLTml7bor5XnlKjjgIIKICog5rOo5oSP77yaYW5vbiBrZXkg5pys5p2l5bCx5piv5YWs5byA55qE77yM5L2G5LuN5LiN6KaB5oqKIHNlcnZpY2Vfcm9sZSBrZXkg5oiW5Lu75L2V5py65a+G5YaZ6L+b5LuT5bqT44CCCiAqIOeVmeepuuaXtuWCqOiXj+mYgemhteS8muaYvuekuumFjee9ruaPkOekuu+8jOS4jeS8muWBh+ijheiDveeUqO+8m2luZGV4Lmh0bWwg55qE6Z2Z5oCB5Y2V5p2h57qi5YyF5LiN5Y+X5b2x5ZON44CCCiAqLwp3aW5kb3cuU1BSSU5HX1dJU0hFU19TVVBBQkFTRSA9IHsKICB1cmw6ICdodHRwczovL2lxY2tscXJueXpsanFldXBucG1jLnN1cGFiYXNlLmNvJywKICBhbm9uS2V5OiAnc2JfcHVibGlzaGFibGVfNEpZTl83cmxib3VtT2xKR0NmU3RRQV9Tb0p2X3pfeicsCn07Cg==
+/*
+ * 春节寄语 · 红包储藏阁配置
+ * 做什么：给 room.html 提供 Supabase 项目地址和 anon key（浏览器端只用 anon key + RLS）。
+ * 怎么填：
+ *   1. Supabase 控制台 → Project Settings → API；
+ *   2. 把 Project URL 和 anon public key 填到下面的字符串里；
+ *   3. 也可以不改文件，用 room.html?supabase=https://xxx.supabase.co&anon=<anon key> 临时试用。
+ * 注意：anon key 本来就是公开的，但仍不要把 service_role key 或任何机密写进仓库。
+ * 留空时储藏阁页会显示配置提示，不会假装能用；index.html 的静态单条红包不受影响。
+ */
+window.SPRING_WISHES_SUPABASE = {
+  url: 'https://iqcklqrnyzljqeupnpmc.supabase.co',
+  anonKey: 'sb_publishable_4JYN_7rlboumOlJGCfStQA_SoJv_z_z',
+};
