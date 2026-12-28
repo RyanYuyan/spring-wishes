@@ -183,8 +183,6 @@
           <span class="owner-tab-sep" aria-hidden="true"></span>
           <button class="owner-tab" type="button" role="tab" aria-selected="false" data-tab="owner-name">储藏阁名</button>
           <span class="owner-tab-sep" aria-hidden="true"></span>
-          <button class="owner-tab" type="button" role="tab" aria-selected="false" data-tab="owner-policy">谁能给我写祝福</button>
-          <span class="owner-tab-sep" aria-hidden="true"></span>
           <button class="owner-tab" type="button" role="tab" aria-selected="false" data-tab="owner-find">分享码</button>
         </div>
 
@@ -212,40 +210,17 @@
         </div>
         </section>
 
-        <section class="owner-tab-panel" data-panel="owner-policy" role="tabpanel" hidden>
-          <div class="field io-field">
-            <label for="owner-policy">谁能给我写祝福</label>
-            <div class="io-switch">
-              <input id="owner-policy" type="checkbox" role="switch">
-              <label class="io-track" for="owner-policy" aria-hidden="true">
-                <span class="io-dot io-dot--i">I</span>
-                <span class="io-dot io-dot--o">O</span>
-              </label>
-              <span id="owner-policy-label" class="io-label">任何人</span>
+        <section id="owner-panel" class="owner-tab-panel" data-panel="owner-find" role="tabpanel" hidden>
+          <div class="owner-link-head">
+            <div class="owner-link-text">
+              <label>储藏阁分享码</label>
+              <p class="hint">发给家人朋友，用来找到这个储藏阁。</p>
             </div>
           </div>
-          <form id="review-form" class="field review-form" hidden>
-            <input id="review-code" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="请粘贴来自好友/家人的6位确认码" inputmode="latin" autocapitalize="characters" aria-label="确认码">
-            <div class="review-actions">
-              <button class="btn btn--small btn--quiet" type="submit" value="reject">✖ 拒绝</button>
-              <button class="btn btn--small btn--approve" type="submit" value="approve">√ 批准</button>
-            </div>
-          </form>
-        </section>
-
-        <section id="owner-panel" class="owner-tab-panel" data-panel="owner-find" role="tabpanel" hidden>
-          <div class="field find-code-row owner-only" hidden>
-            <div class="owner-link-head">
-              <div class="owner-link-text">
-                <label>储藏阁分享码</label>
-                <p class="hint">发给家人朋友，用来找到这个储藏阁。</p>
-              </div>
-            </div>
-            <div class="owner-link-actions">
-              <button id="regen-find-code" class="btn btn--small btn--quiet" type="button">启用新码</button>
-              <button id="copy-find-code" class="btn btn--small btn--compact" type="button">复制发给好友</button>
-            </div>
-            <input id="owner-find-code" class="owner-link-display" type="text" readonly aria-label="当前储藏阁分享码">
+          <div class="owner-link-actions">
+            <button id="regen-find-code" class="btn btn--small btn--quiet" type="button" hidden>启用新码</button>
+            <input id="owner-find-code" class="owner-link-display" type="text" readonly aria-label="当前储藏阁分享码" hidden>
+            <button id="copy-find-code" class="btn btn--small btn--compact" type="button" hidden>复制发给好友</button>
           </div>
         </section>
 

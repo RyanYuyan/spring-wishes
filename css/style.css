@@ -1022,7 +1022,8 @@ input[type="date"] { min-height: 2.75rem; }
   align-content: start;
   box-shadow: inset 0 1px 5px rgba(255, 255, 255, 0.55), 0 2px 5px rgba(30, 4, 8, 0.25);
 }
-.vault-cell-head { display: flex; align-items: center; gap: 0.2rem; color: #5d1720; }
+/* ponytail: 固定标题行高，让单行「1月26日」与换行「腊月二十三」下的 🔒 徽标顶偏移像素级一致 */
+.vault-cell-head { display: flex; align-items: center; gap: 0.2rem; min-height: 1.75rem; color: #5d1720; }
 .vault-emoji { font-size: 1.05rem; }
 .vault-day { font-weight: 800; white-space: nowrap; min-width: 0; font-size: clamp(0.82rem, 3.2vw, 1rem); letter-spacing: -0.01em; }
 /* 腊月/正月 + 日名：两段各自不拆字；放不下时在月名后整体换行，不被格子裁掉 */
@@ -1205,7 +1206,7 @@ input[type="date"] { min-height: 2.75rem; }
 }
 .note--settings label,
 .note--settings .hint,
-.note--settings .owner-link-text label { color: #ffe9c2; }
+.note--settings .owner-link-text label { color: #ffe9c2; font-weight: 700; font-size: 0.92rem; }
 .note--settings .hint { color: rgba(255, 233, 194, 0.8); }
 .note--settings input,
 .note--settings select { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
@@ -1217,7 +1218,7 @@ input[type="date"] { min-height: 2.75rem; }
 }
 .note--settings .btn--quiet:hover { background: rgba(255, 247, 227, 0.24); }
 .note--settings .btn--light-red { --bg: #fff6e3; --fg: #9b1018; border-color: rgba(242, 193, 78, 0.85); }
-.note--settings .btn:not(.btn--quiet):not(.btn--light-red):not(.btn--reject) { --bg: var(--gold); --fg: #5b1a10; font-weight: 800; }
+.note--settings .btn:not(.btn--quiet):not(.btn--light-red) { --bg: var(--gold); --fg: #5b1a10; font-weight: 800; }
 .note--share { transform: rotate(-0.25deg); }
 .note > summary {
   cursor: pointer; font-family: var(--serif); font-weight: 700; color: var(--red-deep); font-size: 1rem;
@@ -1232,32 +1233,12 @@ input[type="date"] { min-height: 2.75rem; }
 .owner-link-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
 .owner-link-text { min-width: 0; }
 .owner-link-text .hint { margin-bottom: 0; }
+.owner-link-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 .owner-link-display { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.88rem; padding: 0.45rem 0.65rem; min-height: 2.8rem; border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink); box-shadow: none; }
 .note--settings .owner-link-display { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
 .owner-tab-footer { border-top: 1px solid rgba(242, 193, 78, 0.35); padding-top: 0.9rem; margin-top: 0.9rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
-.note .owner-only { border: 0; padding: 0.6rem 0 0; margin-top: 0.6rem; }
 .owner-link-head #owner-delete { flex: 0 0 auto; }
-
-/* 审核：写策略为「先给我确认」时出现，只留输入框 + 拒绝 / 批准；与「谁能写祝福」同行 */
-.review-form { margin: 0; }
-.review-form input { min-height: 2.5rem; }
-.review-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.review-actions .btn { flex: 1 1 auto; }
-/* 批准：金色主按钮 + 对号字符（不用绿色 emoji）；拒绝：深红文字 + 浅色底 */
-.btn--approve { --bg: var(--gold); --fg: #5b1a10; font-weight: 800; }
-.btn--reject { --bg: #fff3ea; --fg: #7a0d12; border: 1.5px solid rgba(122, 13, 18, 0.55); box-shadow: none; }
-.btn--reject:hover { background: #ffe6d8; }
-/* 待审数量角标：贴在批准按钮右上，不占一行 */
-.review-form { position: relative; }
-.review-count {
-  position: absolute; top: -0.45rem; right: -0.35rem; z-index: 1;
-  display: inline-grid; place-items: center;
-  min-width: 1.15rem; height: 1.15rem; padding: 0 0.25rem;
-  border-radius: 999px; background: var(--red); color: #fff6e6;
-  font-size: 0.68rem; font-weight: 800; line-height: 1;
-  border: 1px solid rgba(255, 243, 212, 0.9);
-}
 .field--code input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* 开关行：原生 checkbox 视觉隐藏，保留键盘可达 */
@@ -1277,25 +1258,6 @@ input[type="date"] { min-height: 2.75rem; }
 .seal-confirm-actions { grid-template-columns: 1fr; }
 .seal-confirm-actions #seal-ok { font-weight: 800; letter-spacing: 0.02em; }
 .seal-confirm-actions .btn--ghost { --fg: #6b3a2a; border-color: rgba(107, 58, 42, 0.55); background: #fff7e3; }
-
-/* I/O 写策略开关：I=任何人，O=需我许可 */
-.io-switch { display: flex; align-items: center; gap: 0.6rem; }
-.io-switch > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.io-track {
-  display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.15rem;
-  border-radius: 999px; border: 1px solid rgba(242, 193, 78, 0.7);
-  background: rgba(255, 247, 227, 0.14); cursor: pointer;
-}
-.io-dot {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 1.6rem; height: 1.6rem; border-radius: 50%;
-  font: 800 0.8rem/1 var(--serif); color: rgba(255, 233, 194, 0.65);
-  transition: background 0.18s, color 0.18s;
-}
-.io-label { font-weight: 700; color: #ffe9c2; font-size: 0.9rem; }
-.io-switch > input:not(:checked) + .io-track .io-dot--i { background: var(--gold); color: #5b1a10; }
-.io-switch > input:checked + .io-track .io-dot--o { background: var(--gold); color: #5b1a10; }
-.io-switch > input:focus-visible + .io-track { outline: 2px solid #ffe3a0; outline-offset: 2px; }
 
 /* 封存预览：仅预览框虚线，固定高度、随屏幕缩放、无阴影 */
 .seal-head { margin: 0 0 0.9rem; }
@@ -1429,10 +1391,7 @@ input[type="date"] { min-height: 2.75rem; }
 .owner-tab-panel { min-height: 4.5rem; }
 .owner-tab-panel:not([hidden]) > .field:last-child { margin-bottom: 0; }
 .owner-tab-footer { border-top: 1px solid rgba(242, 193, 78, 0.35); padding-top: 0.9rem; margin-top: 0.9rem; }
-.io-field { margin-top: 0.35rem; margin-bottom: 0.25rem; }
-.io-field label { display: block; margin-bottom: 0.95rem; }
-.owner-tab-panel[data-panel="owner-policy"] { padding-bottom: 0; }
-.owner-link-text .hint { line-height: 1.7; margin-top: 0.2rem; margin-bottom: 0.85rem; }
+.owner-link-text .hint { line-height: 1.7; margin-top: 0.2rem; margin-bottom: 0; }
 .owner-tab .hint { color: rgba(255, 233, 194, 0.8); }
 
 /* 旧阁主链接失效：页面顶部常驻提醒，不依赖短时 toast */

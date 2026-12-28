@@ -353,17 +353,13 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(shouldAutosave(60_000, 90_000), false);
   assert.equal(shouldAutosave(60_000, 120_000), true);
 
-  // 本轮前端纯逻辑：标题截断、审核区联动、分享文本拼接
-  const { OWNER_KEY_SHAPE, ownerRouteAccepted, shortTitle, reviewVisible, shareText } = await import('../js/vault.js');
+  // 本轮前端纯逻辑：标题截断、分享文本拼接
+  const { OWNER_KEY_SHAPE, ownerRouteAccepted, shortTitle, shareText } = await import('../js/vault.js');
   assert.equal(shortTitle('新春祝福储藏阁'), '新春祝福储藏阁');
   assert.equal(shortTitle('一二三四五六七八九十一二三四五'), '一二三四五六七八九十一二三四…', '超长省略且不超字数');
   assert.equal([...shortTitle('一二三四五六七八九十一二三四五')].length, 15, '总长不超过 max + 省略号');
   assert.equal([...shortTitle('🎂🎉 团圆年夜饭_long_name', 10)].length, 11, 'emoji 与长名按字素截断（含省略号）');
   assert.equal(shortTitle('  多个   空格  '), '多个 空格', '空白归一');
-  assert.equal(reviewVisible({ owner: true, write_policy: 'approval', pending: 0 }), true, 'approval 即使 0 待审也显示');
-  assert.equal(reviewVisible({ owner: true, write_policy: 'approval', pending: 2 }), true);
-  assert.equal(reviewVisible({ owner: true, write_policy: 'open', pending: 3 }), false, 'open 策略不显示审核区');
-  assert.equal(reviewVisible({ owner: false, write_policy: 'approval', pending: 1 }), false, '访客看不到审核区');
   const shareLink = 'https://x.test/vault.html#r=' + key;
   assert.equal(shareText(shareLink, 'warm-rabbit-551'), `${shareLink}\nwarm-rabbit-551\n`, '链接一行、找寻码一行');
   assert.equal(shareText(shareLink, ''), `${shareLink}\n`, '没有找寻码时只给链接');
@@ -390,8 +386,27 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.ok(roomJs.includes("showToast('祝福已送出。揭晓前看不到内容')"), '送出成功 toast 文案');
   assert.ok(roomJs.includes('form-error-dialog'), '校验错误走顶层小弹窗');
   assert.ok(roomJs.includes('gift-reset-slide'), '清空改为滑块保持 2 秒');
+  assert.ok(roomJs.includes("['text', 'counter', MAX_TEXT]"), '寄语计数沿用 #counter');
+  assert.ok(roomJs.includes("['to', 'to-counter', MAX_NAME]"), '称呼计数 ID 与表单一致');
+  assert.ok(roomJs.includes("['from', 'from-counter', MAX_NAME]"), '署名计数 ID 与表单一致');
+  assert.ok(roomJs.includes("['subject', 'subject-counter', MAX_SUBJECT]"), '主题计数 ID 与表单一致');
   assert.ok(roomJs.includes('lockRoomLink'), '访客入口锁定送礼链接');
   assert.ok(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('id="form-error-dialog"'), '首页含错误小弹窗');
+  // 三处写祝福表单与常见问题文案一致
+  const pages = ['index.html', 'vault.html', 'room.html'].map((f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+  const faqLines = [
+    '揭晓日期很重要。红包在揭晓之前任何人无法看到具体内容。',
+    '红包送出后不能修改、删除，请检查无误后再送出。',
+    '请不要写密码、身份证号等敏感信息。',
+  ];
+  for (const [i, pageHtml] of pages.entries()) {
+    assert.ok(pageHtml.includes('<details class="help" open>'), `${['index', 'vault', 'room'][i]} 常见问题默认展开`);
+    for (const line of faqLines) assert.ok(pageHtml.includes(line), `${['index', 'vault', 'room'][i]} 常见问题文案：${line}`);
+    for (const id of ['to-counter', 'from-counter', 'subject-counter', 'counter']) {
+      assert.ok(pageHtml.includes(`id="${id}" class="counter"`), `${['index', 'vault', 'room'][i]} 缺少计数 ${id}`);
+    }
+    assert.ok(pageHtml.includes('id="gift-reset-slide"'), `${['index', 'vault', 'room'][i]} 使用共享清空滑块`);
+  }
 }
 
 // ---------- 寄语输入辅助：Tab 缩进 / 列表行回车 ----------

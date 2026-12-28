@@ -3,7 +3,7 @@
  * 做什么：拿到朋友的祝福储藏阁链接后，写一个祝福红包并送出。
  *   - 链接可以是完整 room.html#r=…、裸 hash 或 32 位裸编号；
  *   - 老链接 room.html#r=… 仍然可用；#mine 或阁主链接一次性转到 vault.html；
- *   - 送出仍走原有 room_add_wish RPC，确认码/审核流程不变。
+ *   - 送出仍走原有 room_add_wish RPC。
  * 怎么用：room.html 自动加载；index.html 的格子会带上 ?day=yyyy-mm-dd 预选日期。
  */
 
@@ -146,11 +146,11 @@ textArea.addEventListener('keydown', (event) => {
 });
 
 const fieldCounters = [
-  ['to', MAX_NAME],
-  ['from', MAX_NAME],
-  ['subject', MAX_SUBJECT],
-  ['text', MAX_TEXT],
-].map(([id, max]) => [$(id), $(`${id}-counter`), max]);
+  ['to', 'to-counter', MAX_NAME],
+  ['from', 'from-counter', MAX_NAME],
+  ['subject', 'subject-counter', MAX_SUBJECT],
+  ['text', 'counter', MAX_TEXT],
+].map(([id, counterId, max]) => [$(id), $(counterId), max]);
 function updateCounter() {
   for (const [input, badge, max] of fieldCounters) {
     const len = [...input.value].length;
@@ -208,7 +208,7 @@ function clearGiftDraft() {
   try { localStorage.removeItem(STORE_KEYS.gift); } catch { /* 隐私模式 */ }
 }
 
-/* ---------- 草稿：待确认 / 被拒的红包只在本机 ---------- */
+/* ---------- 草稿：被拒的红包只在本机 ---------- */
 function myDrafts() {
   return activeRoomKey ? readStore(STORE_KEYS.drafts, {})[activeRoomKey] || [] : [];
 }
@@ -221,37 +221,17 @@ function saveDrafts(list) {
 function renderDrafts() {
   const panel = $('drafts-panel');
   const list = $('drafts');
-  const drafts = myDrafts();
+  const drafts = myDrafts().filter((d) => d.status !== 'pending');
   panel.hidden = !drafts.length;
   list.replaceChildren();
   for (const d of drafts) {
-    const status = d.status === 'rejected' ? '被阁主拒绝' : d.status === 'approved' ? '已通过' : '等阁主确认';
+    const status = d.status === 'rejected' ? '被阁主拒绝' : '已通过';
     const summary = `${dayLabel(d.day)} · ${status}`;
     const card = document.createElement('details');
     card.className = 'wish draft-fold';
     const sum = document.createElement('summary');
     sum.className = 'wish-who';
     sum.textContent = summary;
-    if (d.code && d.status === 'pending') {
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'btn btn--small btn--ghost draft-copy-code';
-      copyBtn.textContent = '复制确认码';
-      copyBtn.dataset.code = String(d.code);
-      copyBtn.addEventListener('click', async (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        try {
-          await navigator.clipboard.writeText(copyBtn.dataset.code);
-          copyBtn.textContent = '√已复制';
-          showToast('确认码已复制');
-          setTimeout(() => { copyBtn.textContent = '复制确认码'; }, 3000);
-        } catch {
-          showToast('复制失败，请手动选中确认码复制');
-        }
-      });
-      sum.append(document.createTextNode(` · 确认码：${d.code}`), copyBtn);
-    }
     card.append(sum);
     const preview = document.createElement('div');
     preview.className = 'draft-preview';
@@ -297,7 +277,7 @@ function renderDrafts() {
 }
 
 // 草稿状态同步：room_read 用本机 writer token 返回自己的回执（不含正文）。
-// 已批准的草稿直接从本机移除；被拒的留着可重写，pending 原样保留。
+// 已批准的草稿直接从本机移除；被拒的留着可重写。
 async function syncMyDrafts() {
   const key = activeRoomKey;
   const original = readStore(STORE_KEYS.drafts, {})[key] || [];
@@ -396,16 +376,7 @@ async function sendGift() {
       creds[activeRoomKey] = { ...(creds[activeRoomKey] || {}), [res.id]: res.token };
       writeStore(STORE_KEYS.creds, creds);
     }
-    if (res?.status === 'pending') {
-      const code = res.confirm_code || '';
-      saveDrafts([...myDrafts().filter((d) => d.id !== res.id), { id: res.id, day: selectedDay, status: 'pending', body, code, at: res.at, subject, to, from }]);
-      // 确认码只返回这一次：除短暂 toast 外，同时留在草稿区，避免提示消失后无法验收审核流程。
-      if (code) showToast(`已送出，等阁主确认。确认码：${code}（只显示这一次）`, 10000);
-      else showToast('已送出，等阁主确认（请刷新页面查看草稿与确认码）');
-    } else {
-      showToast('祝福已送出。揭晓前看不到内容');
-    }
-    renderDrafts();
+    showToast('祝福已送出。揭晓前看不到内容');
     $('to').value = '';
     $('from').value = '';
     $('subject').value = '';
