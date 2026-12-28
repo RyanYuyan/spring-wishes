@@ -63,10 +63,11 @@ const ownerRoute = parseOwnerHash(location.hash);
 const switchVaultBtn = $('switch-vault');
 const ownerPanelEl = $('owner-panel');
 roomKey = route?.roomKey || ownerRoute?.roomKey || (!location.hash ? cleanRoomRef(readStore(STORE_KEYS.last, '')) : '');
-// ponytail: 自动恢复只接受 32 位储藏阁 key；旧/坏记忆不能挡住入口。
-// 分享码只是好友视图：只有 32 位储藏阁 key 才可能带本机阁主凭证。
-const ownerKey = roomKey && ROOM_KEY_SHAPE.test(roomKey) ? readStore(STORE_KEYS.owner, {})[roomKey] || '' : '';
-ownerSecret = ownerKey;
+// ponytail: 只有显式阁主路由（#r=…&k=…&o=1）才走本机缓存凭证做自动恢复；
+// 纯分享链接 #r=<key> / #r=<key>&f=<code> 永远是好友视角，即使本机缓存了该 key 的阁主凭证也不套用。
+// 首页点【🏮我的祝福储藏阁】由 vaultUrl(key, true) 显式带 k=…&o=1，同样走阁主路由。
+ownerSecret = ownerRoute || !route?.owner ? '' : (roomKey && ROOM_KEY_SHAPE.test(roomKey) ? readStore(STORE_KEYS.owner, {})[roomKey] || '' : '');
+
 const myCreds = () => (roomKey ? readStore(STORE_KEYS.creds, {})[roomKey] || {} : {});
 let lastPayload = null;
 
@@ -314,6 +315,7 @@ function renderOwner(payload) {
   syncOwnerTabs();
   if (!payload.owner) return;
   $('owner-title').value = payload.title;
+  $('owner-title-counter').textContent = `${[...payload.title].length} / ${MAX_TITLE}`;
   $('owner-policy').checked = payload.write_policy === 'approval';
   syncPolicyLabel();
   syncReviewVisibility(payload);
@@ -537,7 +539,7 @@ if (registerDialog && recoverDialog && createdPanel) {
 
   if (!isHome) {
     $('copy-room-link')?.addEventListener('click', async () => {
-      await copy(shareText(roomLink(roomKey, location.href, { title: lastPayload?.title }), $('owner-find-code').value || findCodeFor(roomKey)), '', $('copy-room-link'));
+      await copy(roomLink(roomKey, location.href, { title: lastPayload?.title }), '', $('copy-room-link'));
     });
     $('copy-find-code')?.addEventListener('click', (event) => copy($('owner-find-code').value, '储藏阁分享码已复制', event.currentTarget));
     $('regen-find-code')?.addEventListener('click', async () => {
@@ -574,6 +576,13 @@ if (registerDialog && recoverDialog && createdPanel) {
     $('leave-copy-owner')?.addEventListener('click', (event) => copy(ownerCopyLink(), '阁主专属链接已复制，请保存好', event.currentTarget));
     leaveDialog?.addEventListener('click', (event) => { if (event.target === leaveDialog) leaveDialog.close(); });
     setupLeaveSlide(leaveDialog);
+
+    const ownerTitle = $('owner-title');
+    const ownerTitleCounter = $('owner-title-counter');
+    const syncTitleCounter = () => {
+      ownerTitleCounter.textContent = `${[...ownerTitle.value].length} / ${MAX_TITLE}`;
+    };
+    ownerTitle.addEventListener('input', syncTitleCounter);
 
     $('owner-save')?.addEventListener('click', async () => {
       if (!ownerSecret) return;
@@ -713,7 +722,8 @@ if (!isHome) {
     }
     loadVault();
   } else if (roomKey) {
-    history.replaceState(null, '', `#r=${roomKey}${ownerSecret ? '&o=1' : ''}`);
+    // 纯分享链接不带阁主凭证：不往地址栏补 &o=1，避免把好友链接升级成阁主链接。
+    history.replaceState(null, '', `#r=${roomKey}`);
     loadVault();
   } else {
     $('vault-entry').hidden = false;
