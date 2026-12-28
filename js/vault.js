@@ -402,10 +402,10 @@ async function loadVault() {
 // 返回主页只是导航，不算登出：保留本机记忆，下次点入口直接缓存进入。
 // 只有「离开当前储藏阁」才清空记忆（登出）。
 $('back-home')?.addEventListener('click', () => {
-  try {
-    localStorage.removeItem(STORE_KEYS.last);
-    if (ownerRoute) dropOwner(ownerRoute.roomKey);
-  } catch { /* 隐私模式 */ }
+  // 仅好友视角清掉本机进入该阁的缓存；阁主视角返回主页不算登出，缓存要留着一键进阁。
+  if (!ownerSecret) {
+    try { localStorage.removeItem(STORE_KEYS.last); } catch { /* 隐私模式 */ }
+  }
   location.href = 'index.html';
 });
 
@@ -707,7 +707,7 @@ if (!isHome) {
       expired.className = 'panel owner-expired-banner';
       expired.setAttribute('role', 'alert');
       expired.textContent = '旧链接已失效，请使用新链接访问储藏阁';
-      $('main').prepend(expired);
+      $('main').querySelector('.lanterns')?.after(expired);
       document.body.classList.add('is-owner-link-expired');
       return;
     }

@@ -309,7 +309,31 @@ function renderDrafts() {
     list.append(card);
   }
 }
+
+// 草稿状态同步：room_read 用本机 writer token 返回自己的回执（不含正文）。
+// 已批准的草稿直接从本机移除；被拒的留着可重写，pending 原样保留。
+async function syncMyDrafts() {
+  const key = activeRoomKey;
+  const original = readStore(STORE_KEYS.drafts, {})[key] || [];
+  if (!key || !original.length) return;
+  const tokens = Object.values(readStore(STORE_KEYS.creds, {})[key] || {});
+  if (!tokens.length) return;
+  try {
+    const res = await rpc('room_read', { p_room_key: key, p_view_tokens: tokens });
+    const byId = new Map((res?.receipts || []).map((r) => [String(r.id), r.status]));
+    const next = original
+      .filter((d) => byId.has(String(d.id)) && byId.get(String(d.id)) !== 'approved')
+      .map((d) => ({ ...d, status: byId.get(String(d.id)) }));
+    const same = next.length === original.length && next.every((d, i) => d.status === original[i].status);
+    if (same) return;
+    const all = readStore(STORE_KEYS.drafts, {});
+    if (next.length) all[key] = next; else delete all[key];
+    writeStore(STORE_KEYS.drafts, all);
+    renderDrafts();
+  } catch { /* 网络异常时保留本机草稿，下次打开再同步 */ }
+}
 renderDrafts();
+syncMyDrafts();
 
 let lockedShareLink = '';
 /* ---------- 错误提示：独立顶层小弹窗，避免被送礼弹窗背景遮住 ---------- */
@@ -588,6 +612,7 @@ const giftDialog = $('gift-dialog');
 if (giftDialog) {
   document.querySelectorAll('[data-open-gift]').forEach((btn) => btn.addEventListener('click', () => {
     giftDialog.showModal();
+    syncMyDrafts();
     // 已经打开自己的储藏阁时，默认送给朋友（空链接），不预填阁主链接。
     if (!linkInput.value) linkInput.focus();
   }));
