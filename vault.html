@@ -100,24 +100,35 @@
 
         <div class="row-2">
           <div class="field">
-            <label for="to">称呼<span class="req" aria-hidden="true">*</span></label>
+            <div class="field-label-row">
+              <label for="to">称呼<span class="req" aria-hidden="true">*</span></label>
+              <span id="to-counter" class="counter">0/20</span>
+            </div>
             <input id="to" name="to" type="text" maxlength="20" autocomplete="off" placeholder="辛苦的老几 / 亲爱的妈妈" required>
           </div>
           <div class="field">
-            <label for="from">署名<span class="req" aria-hidden="true">*</span></label>
+            <div class="field-label-row">
+              <label for="from">署名<span class="req" aria-hidden="true">*</span></label>
+              <span id="from-counter" class="counter">0/20</span>
+            </div>
             <input id="from" name="from" type="text" maxlength="20" autocomplete="off" placeholder="想你的小周 / 心疼你的梅" required>
           </div>
         </div>
 
         <div class="field">
-          <label for="subject">主题<span class="req" aria-hidden="true">*</span></label>
+          <div class="field-label-row">
+            <label for="subject">主题<span class="req" aria-hidden="true">*</span></label>
+            <span id="subject-counter" class="counter">0/30</span>
+          </div>
           <input id="subject" name="subject" type="text" maxlength="30" autocomplete="off" placeholder="一句祝福的标题" required>
         </div>
 
         <div class="field">
-          <label for="text">寄语<span class="req" aria-hidden="true">*</span></label>
+          <div class="field-label-row">
+            <label for="text">寄语<span class="req" aria-hidden="true">*</span></label>
+            <span id="counter" class="counter">0/1500</span>
+          </div>
           <textarea id="text" name="text" maxlength="1500" placeholder="新年好！愿你这一年……" required></textarea>
-          <div id="counter" class="counter">0 / 1500</div>
         </div>
 
         <div class="field">
@@ -188,6 +199,7 @@
           <p id="owner-link" class="visually-hidden"></p>
           <div class="owner-link-actions">
             <button id="rotate-owner-link" class="btn btn--small btn--quiet" type="button" hidden>启用新链接</button>
+            <input id="owner-link-display" class="owner-link-display" type="text" readonly aria-label="当前阁主专属链接" hidden>
             <button id="copy-owner-link" class="btn btn--small btn--compact" type="button" hidden>🔗 复制阁主链接</button>
           </div>
         </section>
@@ -231,9 +243,9 @@
             </div>
             <div class="owner-link-actions">
               <button id="regen-find-code" class="btn btn--small btn--quiet" type="button">启用新码</button>
-              <input id="owner-find-code" class="visually-hidden" type="text" readonly aria-label="当前储藏阁分享码">
               <button id="copy-find-code" class="btn btn--small btn--compact" type="button">复制发给好友</button>
             </div>
+            <input id="owner-find-code" class="owner-link-display" type="text" readonly aria-label="当前储藏阁分享码">
           </div>
         </section>
 
@@ -246,15 +258,9 @@
       <details class="help" open>
         <summary>常见问题与安全说明</summary>
         <ul>
-          <li>红包在揭晓日期之前打不开，谁也不显示正文，连写祝福的人自己也不行。到日子一起揭晓。</li>
-          <li>揭晓后：阁主能看到全部祝福；写祝福的人能看到自己写的那条。</li>
-          <li>阁主管理：
-            <ul>
-              <li>储藏阁上方展示分享链接与储藏阁分享码，复制后发给家人朋友即可。阁主设置在储藏阁下方，可改名字、切换“谁能写祝福”、取回储藏阁分享码、删除储藏阁。</li>
-              <li>需要确认的储藏阁，阁主设置里会出现审核区：发帖人把 6 位确认码发给你，粘贴进去批准或拒绝，红包才进入储藏阁。</li>
-              <li>阁主专属链接能管理储藏阁，只给自己；储藏阁分享码只给家人朋友，用来找到储藏阁，不能管理。</li>
-            </ul>
-          </li>
+          <li>揭晓日期很重要。红包在揭晓之前任何人无法看到具体内容。</li>
+          <li>红包送出后不能修改、删除，请检查无误后再送出。</li>
+          <li>请不要写密码、身份证号等敏感信息。</li>
         </ul>
       </details>
     </div>

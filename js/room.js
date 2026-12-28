@@ -145,13 +145,21 @@ textArea.addEventListener('keydown', (event) => {
   }
 });
 
-const counter = $('counter');
+const fieldCounters = [
+  ['to', MAX_NAME],
+  ['from', MAX_NAME],
+  ['subject', MAX_SUBJECT],
+  ['text', MAX_TEXT],
+].map(([id, max]) => [$(id), $(`${id}-counter`), max]);
 function updateCounter() {
-  const len = [...$('text').value].length;
-  counter.textContent = `${len} / ${MAX_TEXT}`;
-  counter.classList.toggle('warn', len > MAX_TEXT - 50);
+  for (const [input, badge, max] of fieldCounters) {
+    const len = [...input.value].length;
+    badge.textContent = `${len}/${max}`;
+    badge.classList.toggle('warn', len > max - 50);
+  }
 }
-$('text').addEventListener('input', updateCounter);
+fieldCounters.forEach(([input]) => input.addEventListener('input', updateCounter));
+updateCounter();
 
 /* ---------- 自动缓存：填写中每 1 分钟存一次，刷新可恢复，提交/清空后清除 ---------- */
 let lastSavedAt = 0;
@@ -398,6 +406,9 @@ async function sendGift() {
       showToast('祝福已送出。揭晓前看不到内容');
     }
     renderDrafts();
+    $('to').value = '';
+    $('from').value = '';
+    $('subject').value = '';
     $('text').value = '';
     clearGiftDraft();
     updateCounter();

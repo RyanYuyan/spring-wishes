@@ -619,34 +619,22 @@ textarea { min-height: 6.5rem; resize: vertical; }
   border: 0;
 }
 
+.field-label-row .counter { flex: 0 0 auto; text-align: right; }
 details.help {
   margin-top: 1.5rem;
-  border: 1.5px solid rgba(122, 13, 18, 0.45);
-  border-radius: 14px;
-  padding: 0.7rem 1rem;
-  background: #fff7e3;
+  border: 0;
+  padding: 0.6rem 0 0;
+  background: none;
 }
-details.help summary { cursor: pointer; color: var(--red-deep); font-weight: 700; }
-details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
+details.help summary { cursor: pointer; color: var(--gold-soft); font-weight: 700; font-family: var(--serif); }
+details.help summary::marker { color: var(--gold-soft); }
+details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0.9rem; line-height: 1.7; }
 
 /* 储藏阁里的常见问题：和主页说明一样融入红色背景，不要孤立的大白框 */
 [data-page="vault"] details.help {
-  border: 0;
   border-top: 1px dashed rgba(242, 193, 78, 0.35);
   border-radius: 0;
-  padding: 0.6rem 0 0;
-  background: none;
-  color: var(--gold-soft);
 }
-[data-page="vault"] details.help summary {
-  color: var(--gold-soft);
-  font-family: var(--serif);
-  font-size: 1rem;
-}
-[data-page="vault"] details.help summary::marker { color: var(--gold-soft); }
-[data-page="vault"] details.help p,
-[data-page="vault"] details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0.88rem; line-height: 1.7; }
-[data-page="vault"] details.help ul ul li { color: rgba(255, 246, 230, 0.7); }
 
 /* ---------- 减少动画 ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -724,8 +712,9 @@ details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 .wish-text { margin: 0.2rem 0 0; white-space: pre-wrap; word-break: break-word; font-size: 0.95rem; line-height: 1.75; }
 .draft-fold summary { cursor: pointer; font-size: 0.86rem; font-weight: 700; color: var(--red-deep); display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
 .draft-copy-code { margin-left: 0.3rem; min-height: 1.65rem; padding: 0.15rem 0.55rem; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-.gift-dialog .form-actions { margin-bottom: 1rem; }
+.gift-dialog .form-actions { margin-bottom: 0.5rem; }
 .gift-dialog #submit-confirm { min-height: 2.3rem; padding-block: 0.35rem; }
+#submit-confirm, .gift-dialog #submit-confirm { box-shadow: none; }
 .draft-preview { margin: 0.55rem 0; max-height: min(45vh, 360px); overflow-y: auto; padding: 0.7rem 0.85rem; width: 100%; box-sizing: border-box; border: 1.5px dashed rgba(179, 20, 27, 0.45); border-radius: 8px; box-shadow: none; background: repeating-linear-gradient(0deg, rgba(179, 20, 27, 0.05) 0 1px, transparent 1px 1.9rem), linear-gradient(180deg, #fffaf0, #fff1d6); font-size: 0.9rem; line-height: 1.75; }
 .draft-preview .letter-subject { font-size: 1.2rem; }
 .draft-preview .letter-text { margin-bottom: 0; }
@@ -1241,22 +1230,14 @@ input[type="date"] { min-height: 2.75rem; }
 .note > summary::after { content: " ▾"; font-size: 0.8em; order: 1; margin-left: auto; }
 .note[open] > summary::after { content: " ▴"; }
 .owner-link-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-/* 阁主链接按钮：复制按钮占满剩余宽度；启用新链接保持 5 个字自然宽度、次要样式，明显更短 */
-.owner-link-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-#copy-owner-link { flex: 1 1 8rem; min-width: 0; }
-#rotate-owner-link { flex: 0 0 auto; padding-inline: 0.7rem; }
-.btn--compact { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
 .owner-link-text { min-width: 0; }
 .owner-link-text .hint { margin-bottom: 0; }
-.find-code-row { display: grid; gap: 0.4rem; }
-.find-code-row .owner-link-actions { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.4rem; }
-.find-code-row .owner-link-actions .btn { min-height: 2.8rem; line-height: 1.25; white-space: normal; }
-.find-code-row #regen-find-code { flex: 0 0 auto; }
-.find-code-row #copy-find-code { flex: 1 1 auto; min-width: 0; }
-.owner-link-head #owner-delete { flex: 0 0 auto; }
-.note[open] > summary { margin-bottom: 0.7rem; }
+.owner-link-display { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.88rem; padding: 0.45rem 0.65rem; min-height: 2.8rem; border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink); box-shadow: none; }
+.note--settings .owner-link-display { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
+.owner-tab-footer { border-top: 1px solid rgba(242, 193, 78, 0.35); padding-top: 0.9rem; margin-top: 0.9rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
 .note .owner-only { border: 0; padding: 0.6rem 0 0; margin-top: 0.6rem; }
+.owner-link-head #owner-delete { flex: 0 0 auto; }
 
 /* 审核：写策略为「先给我确认」时出现，只留输入框 + 拒绝 / 批准；与「谁能写祝福」同行 */
 .review-form { margin: 0; }
@@ -1389,16 +1370,16 @@ input[type="date"] { min-height: 2.75rem; }
   height: 3rem; border-radius: 999px; border: 2px solid var(--gold);
   background: linear-gradient(180deg, #fff6e3, #f8e4bd); color: #7a2a22; font-weight: 800; font-size: 0.88rem;
   overflow: hidden; cursor: pointer; user-select: none; touch-action: none;
-  box-shadow: inset 0 1px 4px rgba(122, 13, 18, 0.12), 0 4px 14px rgba(0, 0, 0, 0.18);
+  box-shadow: none;
 }
 .gift-reset-slide.is-done { background: var(--gold); color: #5b1a10; }
 .gift-reset-slide-hint { position: relative; z-index: 1; pointer-events: none; text-align: center; padding: 0 2.8rem; }
 .gift-reset-slide-thumb {
   position: absolute; left: 0.25rem; top: 0.25rem; z-index: 2;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%; font-size: 0.72rem; letter-spacing: -0.02em;
-  background: var(--gold); color: #5b1a10; font-weight: 900; font-size: 1.05rem;
-  border: 2px solid #fff7e3; box-shadow: 0 2px 8px rgba(122, 13, 18, 0.28);
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; font-size: 1.05rem;
+  background: var(--gold); color: #5b1a10; font-weight: 900;
+  border: 2px solid #fff7e3; box-shadow: none;
   pointer-events: none;
 }
 .form-error-dialog {

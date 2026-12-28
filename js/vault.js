@@ -385,6 +385,8 @@ async function loadVault() {
     $('owner-link-row')?.removeAttribute('hidden');
     $('copy-owner-link').hidden = false;
     $('rotate-owner-link').hidden = false;
+    $('owner-link-display').hidden = false;
+    $('owner-link-display').value = ownerCopyLink();
     $('owner-tabs')?.removeAttribute('hidden');
     switchVaultBtn.hidden = false;
     renderGrid(data);
@@ -684,6 +686,7 @@ async function rotateOwnerLink() {
     ownerSecret = next;
     rememberOwner(roomKey, next);
     history.replaceState(null, '', new URL(ownerCopyLink()).hash);
+    $('owner-link-display').value = ownerCopyLink();
     const btnText = btn.textContent;
     btn.textContent = '√已启用';
     clearTimeout(Number(btn.dataset.rotateTimer || 0));
