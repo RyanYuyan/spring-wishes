@@ -1201,13 +1201,12 @@ input[type="date"] { min-height: 2.75rem; }
 .note--settings {
   background: linear-gradient(180deg, #8a141b, #6d0c12);
   border-color: rgba(242, 193, 78, 0.6);
-  transform: rotate(0.2deg);
   color: #ffe9c2;
 }
 .note--settings label,
-.note--settings .hint,
 .note--settings .owner-link-text label { color: #ffe9c2; font-weight: 700; font-size: 0.92rem; }
-.note--settings .hint { color: rgba(255, 233, 194, 0.8); }
+.note--settings .hint,
+.note--settings .owner-link-text .hint { font-size: 0.82rem; font-weight: 400; color: rgba(255, 233, 194, 0.8); }
 .note--settings input,
 .note--settings select { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
 .note--settings .owner-only { border-color: rgba(242, 193, 78, 0.4); }
@@ -1231,14 +1230,22 @@ input[type="date"] { min-height: 2.75rem; }
 .note > summary::after { content: " ▾"; font-size: 0.8em; order: 1; margin-left: auto; }
 .note[open] > summary::after { content: " ▴"; }
 .owner-link-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-.owner-link-text { min-width: 0; }
+.owner-link-text { min-width: 0; flex: 0 1 calc(100% - 7.5rem); }
 .owner-link-text .hint { margin-bottom: 0; }
 .owner-link-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-.owner-link-display { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.88rem; padding: 0.45rem 0.65rem; min-height: 2.8rem; border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink); box-shadow: none; }
+.owner-link-actions .btn--compact { flex: 1 1 8rem; }
+.owner-link-actions .btn { min-height: 2.5rem; height: 2.5rem; padding-block: 0; border-width: 1px; line-height: 1.4; box-sizing: border-box; transform: none; }
+.owner-link-display { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.88rem; line-height: 1.4; padding: 0.45rem 0.65rem; height: 2.5rem; min-height: 2.5rem; border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink); box-shadow: none; box-sizing: border-box; }
 .note--settings .owner-link-display { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
 .owner-tab-footer { border-top: 1px solid rgba(242, 193, 78, 0.35); padding-top: 0.9rem; margin-top: 0.9rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
 .owner-link-head #owner-delete { flex: 0 0 auto; }
+/* 无「删除储藏阁」时占同样宽度，使两面板文字区与操作行逐像素对齐 */
+.owner-link-head:not(:has(#owner-delete)) .owner-link-text { width: calc(100% - 7.5rem); flex: 0 0 auto; max-width: none; }
+/* 窄屏下「分享码」提示文字更长，给足与「阁主专属链接」相同的单行宽度 */
+@media (min-width: 360px) and (max-width: 440px) {
+  .owner-link-head:not(:has(#owner-delete)) .owner-link-text { width: calc(100% - 6.2rem); }
+}
 .field--code input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* 开关行：原生 checkbox 视觉隐藏，保留键盘可达 */

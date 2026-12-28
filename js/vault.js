@@ -2,13 +2,13 @@
  * 春节寄语 · 我的祝福储藏阁（vault.html）
  * 做什么：独立于送礼页的个人储藏阁。
  *   - 未创建/未恢复：注册或找回，进入后十六格木纹储藏阁；未揭晓只显示封存计数，揭晓后点红包弹信纸。
- *   - 一天多封用横向滑轨卡片；阁主管理（分享、改名、写策略、审核、删除、轮换链接、取回分享码）收在折叠面板里。
+ *   - 一天多封用横向滑轨卡片；阁主管理（分享、改名、删除、轮换链接、取回分享码）收在折叠面板里。
  * 怎么用：index.html 只渲染介绍格；vault.html 自动加载；链接形如 vault.html#r=<32 位 key>（&o=1 为阁主视图）。
  */
 
 import {
-  MAX_DAYS, MAX_TITLE, ROOM_KEY_SHAPE, STORE_KEYS, checkRoomPayload, cleanRoomRef, codeShapeOk, dayLabel, dayShortLabel,
-  defaultDays, errorText, normalizeCode, ownerLink, parseOwnerHash, parseRoomHash, recoveryFromInput, roomConfig, roomKeyFromInput,
+  MAX_DAYS, MAX_TITLE, ROOM_KEY_SHAPE, STORE_KEYS, checkRoomPayload, cleanRoomRef, dayLabel, dayShortLabel,
+  defaultDays, errorText, ownerLink, parseOwnerHash, parseRoomHash, recoveryFromInput, roomConfig, roomKeyFromInput,
   roomLink, rpcErrorCode, slideDone, slideRatio, splitLetter,
 } from './room-common.js';
 
@@ -16,9 +16,6 @@ import {
 export function shortTitle(text, max = 14) {
   const clean = String(text ?? '').trim().replace(/\s+/g, ' ');
   return [...clean].length > max ? `${[...clean].slice(0, max).join('')}…` : clean;
-}
-export function reviewVisible(payload) {
-  return Boolean(payload?.owner) && payload?.write_policy === 'approval';
 }
 export function shareText(link, findCode) {
   return findCode ? `${link}\n${findCode}\n` : `${link}\n`;
@@ -219,6 +216,9 @@ function renderGrid(payload) {
     const head = el('div', 'vault-cell-head');
     head.append(dayNode(dayShortLabel(day)));
     cell.append(head);
+    // 封存徽标紧跟固定高度的标题行，避免滑轨红包卡把它顶到下一行而错位。
+    const sealedBadge = payload.owner && !isUnlocked(day) && sealed ? el('span', 'vault-sealed', `🔒 已封存 ${sealed}`) : null;
+    if (sealedBadge) cell.append(sealedBadge);
 
     // 访客视图：只展示完整的日期格子，红包与封存数量全部蒙皮，点格子直接引导写祝福。
     if (!payload.owner) {
@@ -278,7 +278,6 @@ function renderGrid(payload) {
       }
       cell.append(packets);
     }
-    if (!isUnlocked(day) && sealed) cell.append(el('span', 'vault-sealed', `🔒 已封存 ${sealed}`));
     grid.append(cell);
   }
 
@@ -310,37 +309,21 @@ letter?.addEventListener('click', (event) => {
 });
 /* ---------- 阁主面板 ---------- */
 function renderOwner(payload) {
-  const panel = $('owner-panel');
-  panel.hidden = !payload.owner || panel.dataset.panel !== document.querySelector('.owner-tab.is-active')?.dataset.tab;
   syncOwnerTabs();
   if (!payload.owner) return;
   $('owner-title').value = payload.title;
   $('owner-title-counter').textContent = `${[...payload.title].length} / ${MAX_TITLE}`;
-  $('owner-policy').checked = payload.write_policy === 'approval';
-  syncPolicyLabel();
-  syncReviewVisibility(payload);
   loadFindCode(payload);
-}
-
-function syncPolicyLabel() {
-  $('owner-policy-label').textContent = $('owner-policy').checked ? '需我许可' : '任何人';
-}
-
-// 审核只在「先给我确认」且有pending时出现；写策略切换后立即联动。
-function syncReviewVisibility(payload = lastPayload) {
-  const form = $('review-form');
-  form.hidden = !reviewVisible(payload);
 }
 
 // 阁主随时取回当前储藏阁分享码；旧阁没有明文时提示重新生成。
 async function loadFindCode(payload = lastPayload) {
-  const row = document.querySelector('.find-code-row');
-  if (!payload?.owner || !ownerSecret) { row.hidden = true; return; }
+  const controls = ownerPanelEl.querySelectorAll('.owner-link-actions > *');
+  if (!payload?.owner || !ownerSecret) { controls.forEach((c) => { c.hidden = true; }); return; }
   try {
     const res = await rpc('room_owner_get_find_code', { p_room_key: roomKey, p_owner_key: ownerSecret });
     const code = String(res?.find_code || '');
-    $('regen-find-code').hidden = false;
-    row.hidden = false;
+    controls.forEach((c) => { c.hidden = false; });
     $('owner-find-code').value = code;
     if (code) {
       const finds = readStore(STORE_KEYS.find, {});
@@ -349,7 +332,7 @@ async function loadFindCode(payload = lastPayload) {
     }
   } catch (e) {
     // PGRST202 = 后台还没执行新增迁移，此时归到「旧储藏阁」路径，提示重新生成。
-    row.hidden = false;
+    controls.forEach((c) => { c.hidden = false; });
     $('owner-find-code').value = '';
     $('regen-find-code').hidden = false;
   }
@@ -605,47 +588,6 @@ if (registerDialog && recoverDialog && createdPanel) {
     $('owner-delete')?.addEventListener('click', () => deleteDialog?.showModal());
     deleteDialog?.addEventListener('click', (event) => { if (event.target === deleteDialog) deleteDialog.close(); });
     setupDeleteSlide(deleteDialog);
-
-    $('owner-policy')?.addEventListener('change', async (event) => {
-      if (!ownerSecret) return;
-      const box = event.target;
-      box.disabled = true;
-      const policy = box.checked ? 'approval' : 'open';
-      syncPolicyLabel();
-      syncReviewVisibility({ ...lastPayload, write_policy: policy });
-      try {
-        await rpc('room_owner_set_policy', { p_room_key: roomKey, p_owner_key: ownerSecret, p_policy: policy });
-        showToast(policy === 'approval' ? '已切换：新红包需要你确认' : '已切换：任何人都可以直接写祝福');
-        await loadVault();
-      } catch (e) {
-        box.checked = !box.checked;
-        syncPolicyLabel();
-        syncReviewVisibility(lastPayload);
-        showToast(errorText(e.code || e.message));
-      } finally {
-        box.disabled = false;
-      }
-    });
-
-    $('review-form')?.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!ownerSecret) return;
-      const code = normalizeCode($('review-code').value);
-      if (!codeShapeOk(code)) return showToast('确认码是 6 位，不含 0/O/1/I/L');
-      const approve = event.submitter?.value !== 'reject';
-      const btnRow = event.target.querySelectorAll('button');
-      btnRow.forEach((b) => { b.disabled = true; });
-      try {
-        const res = await rpc('room_review_wish', { p_room_key: roomKey, p_owner_key: ownerSecret, p_code: code, p_approve: approve });
-        $('review-code').value = '';
-        showToast(res?.status === 'approved' ? '已批准，红包进入储藏阁' : '已拒绝');
-        await loadVault();
-      } catch (e) {
-        showToast(errorText(e.code || e.message));
-      } finally {
-        btnRow.forEach((b) => { b.disabled = false; });
-      }
-    });
   }
 }
 
