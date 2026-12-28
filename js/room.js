@@ -12,7 +12,7 @@ import {
   parseRoomHash, roomConfig, roomKeyFromInput, rpcErrorCode, shouldAutosave,
   slideDone, slideRatio, splitLetter,
 } from './room-common.js';
-import { MAX_NAME, MAX_SUBJECT, MAX_TEXT, SPRING_DAYS, THEMES, hasUnsafeMarkup, springCycleDays, themeError, themeGate } from './common.js';
+import { MAX_NAME, MAX_SUBJECT, MAX_TEXT, hasUnsafeMarkup, springCycleDays } from './common.js';
 import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -126,20 +126,6 @@ $('open-calendar').addEventListener('click', () => {
 });
 syncRevealLabel();
 
-/* ---------- 红包主题：预设 + 自定义 ---------- */
-const themeRow = $('theme-row');
-Object.entries(THEMES).forEach(([key, theme], i) => {
-  const label = document.createElement('label');
-  const input = document.createElement('input');
-  input.type = 'radio';
-  input.name = 'theme';
-  input.value = key;
-  input.checked = i === 0;
-  label.append(input, `${theme.emoji} ${theme.name}`);
-  themeRow.append(label);
-});
-$('theme-custom').addEventListener('focus', () => themeRow.querySelectorAll('input[name="theme"]').forEach((el) => { el.checked = false; }));
-
 /* ---------- 寄语输入辅助：Tab 缩进、列表行回车 ---------- */
 const textArea = $('text');
 textArea.addEventListener('keydown', (event) => {
@@ -173,9 +159,7 @@ let lastGiftJson = '';
 function giftSnapshot() {
   return {
     link: linkInput.value, to: $('to').value, from: $('from').value, subject: $('subject').value, text: $('text').value,
-    theme: $('theme-custom').value,
-    themeKey: document.querySelector('input[name="theme"]:checked')?.value || 'fu',
-    day: selectedDay, datePublic: $('opt-date-public').checked,
+    day: selectedDay,
   };
 }
 function autosave() {
@@ -198,11 +182,6 @@ function restoreGiftDraft() {
   $('from').value = d.from || '';
   $('subject').value = d.subject || '';
   $('text').value = d.text || '';
-  $('theme-custom').value = d.theme || '';
-  if (!d.theme) {
-    const radio = document.querySelector(`input[name="theme"][value="${d.themeKey}"]`);
-    if (radio) radio.checked = true;
-  }
   if (d.day && dayTokens(d.day).length) {
     selectedDay = d.day;
     revealInput.value = selectedDay;
@@ -214,7 +193,6 @@ function restoreGiftDraft() {
     linkInput.value = lockedShareLink;
     syncRoomFromInput();
   }
-  $('opt-date-public').checked = d.datePublic !== false;
   updateCounter();
 }
 restoreGiftDraft();
@@ -356,11 +334,6 @@ $('form-error-ok')?.addEventListener('click', () => formErrorDialog?.close());
 
 /* ---------- 表单提交 ---------- */
 const submitBtn = $('gift-submit');
-let emojiWarned = false;
-// ponytail: 缺 emoji 不拦死：第一次只提醒，再点一次才提交。
-$('theme-custom').addEventListener('input', () => {
-  emojiWarned = false;
-});
 
 $('gift-form').addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -395,25 +368,6 @@ async function sendGift() {
     return;
   }
   if (validateLengths({ to, from, subject, text })) return;
-  const customRaw = $('theme-custom').value;
-  if (hasUnsafeMarkup(customRaw)) {
-    showFormError(themeError(customRaw));
-    $('theme-custom').focus();
-    return;
-  }
-  const gate = themeGate(customRaw, emojiWarned);
-  if (gate === 'warn') {
-    emojiWarned = true;
-    showFormError('没放 emoji 也没关系，主题会用默认的福气样式。');
-    return;
-  }
-  if (gate === 'invalid') {
-    showFormError(themeError(customRaw));
-    $('theme-custom').focus();
-    return;
-  }
-  emojiWarned = false;
-
   // 署名并进正文：数据库没有单独的署名列，也不新增。
   if (!selectedDay || selectedDay < todayISO || selectedDay > maxISO) {
     showFormError('揭晓日期请选今天之后的 400 天内。');
@@ -428,7 +382,6 @@ async function sendGift() {
   try {
     const res = await rpc('room_add_wish', {
       p_room_key: activeRoomKey, p_day: selectedDay, p_nickname: nickname, p_text: body,
-      p_date_public: $('opt-date-public').checked,
     });
     if (res?.id && res?.token) {
       const creds = readStore(STORE_KEYS.creds, {});
@@ -602,7 +555,6 @@ $('seal-ok')?.addEventListener('click', () => {
 });
 $('seal-cancel')?.addEventListener('click', () => sealDialog.close());
 $('gift-form').addEventListener('reset', () => setTimeout(() => {
-  $('opt-date-public').checked = true;
   updateCounter();
   renderDrafts();
 }));

@@ -129,23 +129,6 @@
           <p id="reveal-label" class="hint"></p>
         </div>
 
-        <fieldset class="theme-picker">
-          <legend>红包主题<span class="req" aria-hidden="true">*</span></legend>
-          <div class="field theme-custom">
-            <label for="theme-custom">🎨 自定义</label>
-            <input id="theme-custom" type="text" autocomplete="off" enterkeyhint="done" placeholder="🎂 生日快乐、🌕 团圆夜">
-          </div>
-          <div id="theme-row" class="theme-row"></div>
-        </fieldset>
-
-        <div class="toggle-cards">
-          <label class="toggle-card">
-            <input id="opt-date-public" type="checkbox" checked>
-            <span class="toggle-ui" aria-hidden="true"></span>
-            <span>是否告知TA揭晓日</span>
-          </label>
-        </div>
-
         <p id="form-error" class="error" role="alert"></p>
         <button id="gift-submit" class="visually-hidden" type="submit" tabindex="-1" aria-hidden="true">送出</button>
 
@@ -210,10 +193,11 @@
         </section>
 
         <section class="owner-tab-panel" data-panel="owner-name" role="tabpanel" hidden>
-          <div class="field">
-            <label for="owner-title">储藏阁名</label>
-            <input id="owner-title" type="text" maxlength="30">
-          </div>
+        <div class="field">
+          <label for="owner-title">储藏阁名</label>
+          <input id="owner-title" type="text" maxlength="30">
+          <div id="owner-title-counter" class="counter">0 / 30</div>
+        </div>
         </section>
 
         <section class="owner-tab-panel" data-panel="owner-policy" role="tabpanel" hidden>

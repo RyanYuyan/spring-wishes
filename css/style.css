@@ -416,72 +416,6 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .row-2 { display: grid; gap: 0.95rem; }
 @media (min-width: 560px) { .row-2 { grid-template-columns: 1fr 1fr; } }
 
-.theme-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; padding: 0; margin: 0 0 0.95rem; min-width: 0; }
-.theme-picker legend { font-weight: 700; font-size: 0.92rem; color: var(--red-deep); margin-bottom: 0.35rem; }
-.theme-picker label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 2.5rem;
-  border: 1.5px solid #e3c9a8;
-  border-radius: 999px;
-  padding: 0.35rem 0.8rem;
-  cursor: pointer;
-  background: #fffdf8;
-  font-size: 0.9rem;
-}
-.theme-picker input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
-.theme-picker label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
-.theme-picker label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-/* 自定义主题：整组只有一个柔和圆角异形外框，输入框是主视觉。
-   label 只是一行小字，不带边框；input 也不带自己的框；聚焦时只高亮外框。 */
-.theme-custom {
-  flex: 1 1 100%;
-  margin: 0.35rem 0 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: 0.4rem;
-  padding: 0.55rem 0.7rem 0.6rem;
-  border: 1.5px solid #e3c9a8;
-  border-radius: 22px 22px 22px 8px / 22px 8px 22px 22px;
-  background: #fffdf8;
-}
-/* label 与上方预设主题标签同字号同字重，让人一眼认出是可选的分类 */
-.theme-custom label {
-  min-height: 0;
-  padding: 0 0.15rem;
-  border: 0;
-  background: transparent;
-  color: #8a3b1f;
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  cursor: text;
-}
-/* 输入框自带柔和虚线框，与外层卡片区分；仍是一个整体输入区 */
-.theme-custom input[type="text"] {
-  min-width: 0;
-  min-height: 2.75rem;
-  border: 1.5px dashed rgba(179, 20, 27, 0.38);
-  border-radius: 12px;
-  background: rgba(255, 250, 240, 0.9);
-  box-shadow: none;
-  padding: 0.55rem 0.7rem;
-  font-size: 1rem;
-}
-.theme-custom input[type="text"]::placeholder { color: #a9826b; }
-.theme-custom:focus-within {
-  border-color: var(--red-soft);
-  box-shadow: 0 0 0 3px rgba(212, 54, 47, 0.18);
-}
-.theme-custom:focus-within input[type="text"] {
-  border-style: solid;
-  border-color: var(--red-soft);
-  background: #fffdf8;
-}
-.theme-custom input[type="text"]:focus-visible { outline: none; }
-
 .counter { font-size: 0.78rem; color: #8a6a5a; text-align: right; }
 .counter.warn { color: var(--red); }
 .hint { font-size: 0.82rem; color: #8a6a5a; margin: 0; text-align: left; }
@@ -495,20 +429,6 @@ textarea { min-height: 6.5rem; resize: vertical; }
   .copy-row .btn { padding: 0.45rem 0.55rem; font-size: 0.8rem; }
 }
 .error { color: #a00d12; font-size: 0.88rem; font-weight: 700; min-height: 1.3em; margin: 0.2rem 0 0.6rem; }
-
-/* 送礼页两个开关：一行两张小卡 */
-.toggle-cards { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 0.2rem; }
-.toggle-card {
-  flex: 1 1 9rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;
-  min-height: 2.6rem; padding: 0.45rem 0.7rem; font-size: 0.88rem;
-  border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink);
-}
-.toggle-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.toggle-card .toggle-ui { flex: 0 0 auto; width: 2.2rem; height: 1.25rem; border-radius: 999px; background: #e3c9a8; position: relative; transition: background 0.2s ease; }
-.toggle-card .toggle-ui::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.25rem - 4px); height: calc(1.25rem - 4px); border-radius: 50%; background: #fffdf8; transition: transform 0.2s ease; }
-.toggle-card input:checked + .toggle-ui { background: var(--red); }
-.toggle-card input:checked + .toggle-ui::after { transform: translateX(0.95rem); }
-.toggle-card input:focus-visible + .toggle-ui { outline: 3px solid var(--red-soft); outline-offset: 2px; }
 
 /* 表单动作：封存与清空都是普通按钮，封存前二次确认 */
 .form-actions { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
@@ -824,7 +744,8 @@ details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 .share-box h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--red-deep); }
 .share-box .hint { margin: 0 0 0.8rem; color: rgba(179, 20, 27, 0.65); font-size: 0.82rem; }
 .share-box .share-actions { display: flex; gap: 0.55rem; }
-.share-box .share-actions .btn { flex: 1 1 0; min-width: 0; }
+.share-box .share-actions .btn { flex: 1 1 0; min-width: 0; box-shadow: none; }
+.share-box .share-actions .btn--gold { box-shadow: none; }
 .owner-box { border: 1.5px dashed rgba(179, 20, 27, 0.45); border-radius: 12px; padding: 0.9rem; margin-top: 0.9rem; }
 .created-owner .hint { margin: 0.25rem 0 0.7rem; }
 .created-owner .btn { width: 100%; }
@@ -965,31 +886,6 @@ details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 
 /* 送礼页：原生日历输入，保持春节红金配色 */
 input[type="date"] { min-height: 2.75rem; }
-/* 送礼页：主题单行横向滚动（桌面也一样），滚动条红金配色 */
-.theme-row {
-  display: flex; flex-wrap: nowrap; gap: 0.5rem;
-  min-width: 0; max-width: 100%;
-  overflow-x: auto; overflow-y: hidden;
-  padding-bottom: 0.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--red) rgba(242, 193, 78, 0.35);
-  -webkit-overflow-scrolling: touch;
-}
-.theme-row::-webkit-scrollbar { height: 8px; }
-.theme-row::-webkit-scrollbar-track { background: rgba(242, 193, 78, 0.3); border-radius: 999px; }
-.theme-row::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--red), #d4362f); border-radius: 999px; border: 1px solid rgba(242, 193, 78, 0.6); }
-.theme-row label {
-  position: relative;
-  flex: 0 0 auto;
-  display: inline-flex; align-items: center; gap: 0.3rem;
-  min-height: 2.5rem; padding: 0.35rem 0.8rem;
-  border: 1.5px solid #e3c9a8; border-radius: 999px;
-  background: #fffdf8; cursor: pointer; font-size: 0.9rem; white-space: nowrap;
-}
-.theme-row input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
-.theme-row label:has(input:checked) { background: var(--red); color: #fff4d6; border-color: var(--red); }
-.theme-row label:has(input:focus-visible) { outline: 3px solid var(--red-soft); outline-offset: 2px; }
-
 /* 入口按钮：横向两枚；窄屏放不下时自动竖排 */
 .btn--block { width: 100%; min-height: 3rem; }
 .vault-entry-actions { display: flex; flex-wrap: nowrap; gap: 0.7rem; }
@@ -1010,7 +906,7 @@ input[type="date"] { min-height: 2.75rem; }
   font-weight: 800;
 }
 .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.075rem; font-size: 1rem; }
+#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.0375rem; font-size: 0.9rem; }
 .field-label-row label { min-width: 0; font-size: 1rem; }
 .input-with-action { position: relative; }
 .input-with-action input { width: 100%; min-height: 2.75rem; padding-right: 4.5rem; }
