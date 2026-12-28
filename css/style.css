@@ -906,7 +906,7 @@ input[type="date"] { min-height: 2.75rem; }
   font-weight: 800;
 }
 .field-label-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.0375rem; font-size: 0.9rem; }
+#recover-dialog #register-toggle { display: inline-flex; margin: 0 0 0.075rem; font-size: 1rem; }
 .field-label-row label { min-width: 0; font-size: 1rem; }
 .input-with-action { position: relative; }
 .input-with-action input { width: 100%; min-height: 2.75rem; padding-right: 4.5rem; }
