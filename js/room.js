@@ -268,7 +268,7 @@ function renderDrafts() {
     }
     card.append(sum);
     const preview = document.createElement('div');
-    preview.className = 'letter draft-preview';
+    preview.className = 'draft-preview';
     const raw = typeof d.body === 'string' ? d.body : '';
     // 旧草稿可能把 DOM 节点误存进正文，JSON 序列化后变成 [object HTMLInputElement]。
     const clean = raw.replace(/\s*\[object HTMLInputElement\]\s*/g, '\n\n').trim();

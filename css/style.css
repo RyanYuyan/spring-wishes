@@ -806,7 +806,7 @@ details.help p, details.help li { color: #5d1720; font-size: 0.9rem; }
 .draft-copy-code { margin-left: 0.3rem; min-height: 1.65rem; padding: 0.15rem 0.55rem; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
 .gift-dialog .form-actions { margin-bottom: 1rem; }
 .gift-dialog #submit-confirm { min-height: 2.3rem; padding-block: 0.35rem; }
-.draft-preview { margin: 0.55rem 0; max-height: min(45vh, 360px); overflow-y: auto; padding: 0.65rem 0.8rem; border: 1px dashed rgba(179, 20, 27, 0.4); border-radius: 8px; box-shadow: none; background: linear-gradient(180deg, #fffaf0, #fff1d6); font-size: 0.9rem; line-height: 1.75; }
+.draft-preview { margin: 0.55rem 0; max-height: min(45vh, 360px); overflow-y: auto; padding: 0.7rem 0.85rem; width: 100%; box-sizing: border-box; border: 1.5px dashed rgba(179, 20, 27, 0.45); border-radius: 8px; box-shadow: none; background: repeating-linear-gradient(0deg, rgba(179, 20, 27, 0.05) 0 1px, transparent 1px 1.9rem), linear-gradient(180deg, #fffaf0, #fff1d6); font-size: 0.9rem; line-height: 1.75; }
 .draft-preview .letter-subject { font-size: 1.2rem; }
 .draft-preview .letter-text { margin-bottom: 0; }
 .draft-fold > .btn { justify-self: start; }
