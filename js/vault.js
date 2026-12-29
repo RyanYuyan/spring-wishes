@@ -83,6 +83,7 @@ function dropOwner(key) {
 function findCodeFor(key) {
   return readStore(STORE_KEYS.find, {})[key] || '';
 }
+const storedFindCode = () => findCodeFor(roomKey);
 
 /* ---------- 小工具 ---------- */
 // 日期 → 主页同一条风俗文案；不在春节十六天内返回空串。
@@ -324,7 +325,6 @@ async function loadFindCode(payload = lastPayload) {
     const res = await rpc('room_owner_get_find_code', { p_room_key: roomKey, p_owner_key: ownerSecret });
     const code = String(res?.find_code || '');
     controls.forEach((c) => { c.hidden = false; });
-    $('owner-find-code').value = code;
     if (code) {
       const finds = readStore(STORE_KEYS.find, {});
       finds[roomKey] = code;
@@ -333,7 +333,6 @@ async function loadFindCode(payload = lastPayload) {
   } catch (e) {
     // PGRST202 = 后台还没执行新增迁移，此时归到「旧储藏阁」路径，提示重新生成。
     controls.forEach((c) => { c.hidden = false; });
-    $('owner-find-code').value = '';
     $('regen-find-code').hidden = false;
   }
 }
@@ -368,8 +367,6 @@ async function loadVault() {
     $('owner-link-row')?.removeAttribute('hidden');
     $('copy-owner-link').hidden = false;
     $('rotate-owner-link').hidden = false;
-    $('owner-link-display').hidden = false;
-    $('owner-link-display').value = ownerCopyLink();
     $('owner-tabs')?.removeAttribute('hidden');
     switchVaultBtn.hidden = false;
     renderGrid(data);
@@ -526,7 +523,11 @@ if (registerDialog && recoverDialog && createdPanel) {
     $('copy-room-link')?.addEventListener('click', async () => {
       await copy(roomLink(roomKey, location.href, { title: lastPayload?.title }), '', $('copy-room-link'));
     });
-    $('copy-find-code')?.addEventListener('click', (event) => copy($('owner-find-code').value, '储藏阁分享码已复制', event.currentTarget));
+    $('copy-find-code')?.addEventListener('click', (event) => {
+      const code = storedFindCode();
+      if (!code) return showToast('未取到分享码，请点「启用新码」重新生成');
+      return copy(code, '储藏阁分享码已复制', event.currentTarget);
+    });
     $('regen-find-code')?.addEventListener('click', async () => {
       if (!ownerSecret || !confirm('启用新储藏阁分享码？旧码会立刻失效，需要把新码发给家人朋友。')) return;
       const btn = $('regen-find-code');
@@ -536,7 +537,6 @@ if (registerDialog && recoverDialog && createdPanel) {
         const code = String(res?.find_code || '');
         if (!code) throw new Error('bad_code');
         $('copy-find-code').hidden = false;
-        $('owner-find-code').value = code;
         const finds = readStore(STORE_KEYS.find, {});
         finds[roomKey] = code;
         writeStore(STORE_KEYS.find, finds);
@@ -628,7 +628,6 @@ async function rotateOwnerLink() {
     ownerSecret = next;
     rememberOwner(roomKey, next);
     history.replaceState(null, '', new URL(ownerCopyLink()).hash);
-    $('owner-link-display').value = ownerCopyLink();
     const btnText = btn.textContent;
     btn.textContent = '√已启用';
     clearTimeout(Number(btn.dataset.rotateTimer || 0));

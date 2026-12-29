@@ -629,6 +629,11 @@ details.help {
 details.help summary { cursor: pointer; color: var(--gold-soft); font-weight: 700; font-family: var(--serif); }
 details.help summary::marker { color: var(--gold-soft); }
 details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0.9rem; line-height: 1.7; }
+/* 浅米色送礼弹窗里的常见问题用深红字，与底色保持清晰对比 */
+.gift-dialog details.help summary,
+.gift-dialog details.help summary::marker,
+.gift-dialog details.help p,
+.gift-dialog details.help li { color: var(--red-deep); }
 
 /* 储藏阁里的常见问题：和主页说明一样融入红色背景，不要孤立的大白框 */
 [data-page="vault"] details.help {
@@ -1233,10 +1238,9 @@ input[type="date"] { min-height: 2.75rem; }
 .owner-link-text { min-width: 0; flex: 0 1 calc(100% - 7.5rem); }
 .owner-link-text .hint { margin-bottom: 0; }
 .owner-link-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.owner-link-actions .btn--quiet { flex: 0 0 6.5rem; }
 .owner-link-actions .btn--compact { flex: 1 1 8rem; }
 .owner-link-actions .btn { min-height: 2.5rem; height: 2.5rem; padding-block: 0; border-width: 1px; line-height: 1.4; box-sizing: border-box; transform: none; }
-.owner-link-display { flex: 1 1 0; min-width: 0; font: inherit; font-size: 0.88rem; line-height: 1.4; padding: 0.45rem 0.65rem; height: 2.5rem; min-height: 2.5rem; border: 1.5px solid #e3c9a8; border-radius: 12px; background: #fffdf8; color: var(--ink); box-shadow: none; box-sizing: border-box; }
-.note--settings .owner-link-display { background: #fff7e3; border-color: rgba(201, 143, 34, 0.8); }
 .owner-tab-footer { border-top: 1px solid rgba(242, 193, 78, 0.35); padding-top: 0.9rem; margin-top: 0.9rem; }
 .note .fieldset-row .btn { flex: 1 1 auto; }
 .owner-link-head #owner-delete { flex: 0 0 auto; }
