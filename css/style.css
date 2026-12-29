@@ -1373,6 +1373,12 @@ input[type="date"] { min-height: 2.75rem; }
 }
 .form-error-dialog p { margin: 0 0 1rem; color: #b3141b; font-size: 1rem; }
 .form-error-dialog .btn { min-height: 2.5rem; }
+/* 个人信息出境单独同意：短版告知 + 可折叠详细版 + 独立勾选确认 */
+.consent-dialog { width: min(640px, calc(100vw - 1.5rem)); }
+.consent-short { white-space: pre-wrap; }
+.consent-full p { margin: 0 0 0.8rem; }
+.consent-check { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0 0 1.1rem; font-size: 0.94rem; line-height: 1.6; cursor: pointer; }
+.consent-check input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--red); }
 
 /* 阁主设置子 tab：一次只展示一组，避免面板杂乱 */
 .owner-tabs {

@@ -13,6 +13,7 @@ import {
   slideDone, slideRatio, splitLetter,
 } from './room-common.js';
 import { MAX_NAME, MAX_SUBJECT, MAX_TEXT, hasUnsafeMarkup, springCycleDays } from './common.js';
+import { CONSENT_VERSION, consentDeclineToast, ensureOverseasConsent } from './consent.js';
 import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -368,9 +369,24 @@ async function sendGift() {
   const nickname = cleanNickname(to);
   submitBtn.disabled = true;
   try {
-    const res = await rpc('room_add_wish', {
+    const ok = await ensureOverseasConsent({ mode: 'sender' });
+    if (!ok) {
+      showToast(consentDeclineToast('sender'), 5000);
+      return;
+    }
+    const args = {
       p_room_key: activeRoomKey, p_day: selectedDay, p_nickname: nickname, p_text: body,
-    });
+      p_consent_version: CONSENT_VERSION,
+    };
+    let res;
+    try {
+      res = await rpc('room_add_wish', args);
+    } catch (e) {
+      // 旧 6 参数签名兼容：新迁移未执行时回退一次；有同意版本时按正常流程不应走到这里。
+      if (!['PGRST202', 'undefined_function'].includes(e.code)) throw e;
+      const { p_consent_version: _v, ...legacyArgs } = args;
+      res = await rpc('room_add_wish', legacyArgs);
+    }
     if (res?.id && res?.token) {
       const creds = readStore(STORE_KEYS.creds, {});
       creds[activeRoomKey] = { ...(creds[activeRoomKey] || {}), [res.id]: res.token };

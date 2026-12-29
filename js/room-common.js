@@ -225,6 +225,7 @@ export function errorText(code) {
   const map = {
     room_not_found: '储藏阁不存在或已过期，检查链接是否完整。',
     invalid_key: '储藏阁链接格式不对。',
+    consent_required: '请先同意信息存放说明，再继续。',
     owner_denied: '阁主凭证不对：检查恢复码（如 snowy-bell-42），或是否用了别的储藏阁链接。',
     invalid_token: '本机保存的回执信息不完整，换设备或清缓存后可能这样。',
     delete_denied: '这条红包不能这样操作。',
@@ -260,7 +261,7 @@ export function rpcErrorCode(error) {
   const message = String(error?.message || error || '');
   const known = [
     'room_not_found', 'invalid_key', 'owner_denied', 'invalid_token', 'delete_denied', 'missing_day', 'day_passed', 'day_full',
-    'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text',
+    'room_full', 'rate_limited', 'missing_nickname', 'nickname_too_long', 'missing_text', 'consent_required',
     'text_too_long', 'missing_title', 'title_too_long', 'invalid_days', 'day_out_of_range',
     'days_span_too_wide', 'days_in_use', 'content_blocked', 'wish_rejected', 'send_denied', 'failed_to_fetch',
     'invalid_code', 'invalid_policy', 'not_revealed',

@@ -430,4 +430,27 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(enterInList('普通文字', 4), null);
 }
 
+// 个人信息出境告知：占位符齐全、版本形态合法、两个角色的文案独立且无内部词
+{
+  const { CONSENT_VERSION, CONSENT_FIELDS, consentText } = await import('../js/consent.js');
+  assert.match(CONSENT_VERSION, /^[0-9]{8}-v[0-9]+$/, '告知版本符合数据库留证格式');
+  for (const key of ['controller', 'contact', 'overseasReceiver', 'overseasContact', 'version', 'effectiveDate', 'retention', 'minorContact', 'domesticAlternative']) {
+    assert.match(CONSENT_FIELDS[key], /^\{\{.+\}\}$/, `占位符 ${key} 未填前保持双花括号`);
+  }
+  for (const mode of ['sender', 'owner']) {
+    const t = consentText(mode);
+    assert.ok(t.checkbox && t.accept && t.decline && t.short && t.detail.length >= 10, `${mode} 告知文案完整`);
+    assert.ok(t.short.includes(CONSENT_FIELDS.overseasReceiver) && t.short.includes(CONSENT_FIELDS.overseasContact));
+    assert.ok(!/Supabase|Vercel|localhost|anon|RPC|RLS|schema|token|API|key|README/.test(JSON.stringify(t)), `${mode} 文案不含内部实现词`);
+  }
+  const { errorText, rpcErrorCode } = await import('../js/room-common.js');
+  assert.match(errorText('consent_required'), /同意/);
+  assert.equal(rpcErrorCode({ message: 'consent_required' }), 'consent_required');
+  const fs = await import('node:fs');
+  const pages = ['index.html', 'vault.html', 'room.html'].map((f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+  for (const pageHtml of pages) {
+    assert.ok(pageHtml.includes('id="foot-filing" hidden'), '备案号预留且默认隐藏');
+  }
+}
+
 console.log('✅ self-check 全部通过');

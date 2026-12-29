@@ -25,6 +25,7 @@ export function ownerRouteAccepted(payload) {
   return payload?.owner === true;
 }
 import { SPRING_DAYS, springCycleDays, springDayOf } from './common.js';
+import { CONSENT_VERSION, consentDeclineToast, ensureOverseasConsent } from './consent.js';
 import { renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -337,6 +338,18 @@ async function loadFindCode(payload = lastPayload) {
   }
 }
 
+// 阁主同意留证：同版本不重复弹/不重复写；版本升级时重弹并覆盖留证版本。
+async function ensureOwnerDisclosure(version) {
+  if (!ownerSecret || !roomKey) return true;
+  if (lastPayload?.disclosure_version === version) return true;
+  return ensureOverseasConsent({
+    mode: 'owner',
+    onAccept: () => rpc('room_owner_accept_disclosure', {
+      p_room_key: roomKey, p_owner_key: ownerSecret, p_version: version,
+    }),
+  });
+}
+
 /* ---------- 加载储藏阁 ---------- */
 // 本机有阁主 key 就带上它拼阁主链接，没有就只是普通储藏阁链接。
 function vaultUrl(key, owner) {
@@ -376,6 +389,12 @@ async function loadVault() {
     if (!document.querySelector('#created-panel')?.open) $('created-panel').hidden = true;
     $('vault-view').hidden = false;
     $('vault-error').hidden = true;
+    // 弹窗显示后，首次进入阁主视图且告知版本不一致时弹独立出境同意。
+    if (ownerSecret && data.disclosure_version !== CONSENT_VERSION) {
+      const ok = await ensureOwnerDisclosure(CONSENT_VERSION);
+      if (!ok) showToast(consentDeclineToast('owner'), 5000);
+      else data.disclosure_version = CONSENT_VERSION;
+    }
   } catch (e) {
     $('vault-view').hidden = true;
     $('vault-error').hidden = false;
