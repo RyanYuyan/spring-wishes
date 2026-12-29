@@ -630,10 +630,11 @@ details.help summary { cursor: pointer; color: var(--gold-soft); font-weight: 70
 details.help summary::marker { color: var(--gold-soft); }
 details.help p, details.help li { color: rgba(255, 246, 230, 0.82); font-size: 0.9rem; line-height: 1.7; }
 /* 浅米色送礼弹窗里的常见问题用深红字，与底色保持清晰对比 */
-.gift-dialog details.help summary,
-.gift-dialog details.help summary::marker,
-.gift-dialog details.help p,
-.gift-dialog details.help li { color: var(--red-deep); }
+/* 浅色弹窗（送礼弹窗、出境同意弹窗）里的 FAQ / 完整说明用深红主题色，深红页面保持浅金字 */
+.entry-dialog details.help summary,
+.entry-dialog details.help summary::marker,
+.entry-dialog details.help p,
+.entry-dialog details.help li { color: var(--red-deep); }
 
 /* 储藏阁里的常见问题：和主页说明一样融入红色背景，不要孤立的大白框 */
 [data-page="vault"] details.help {
