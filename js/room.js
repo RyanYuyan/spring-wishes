@@ -480,7 +480,7 @@ function syncSealPreview() {
 
 // 封存前二次确认：有自定义弹窗就用弹窗（主按钮显眼、次要按钮可读），否则退回浏览器确认。
 const sealDialog = $('seal-confirm');
-// 各字段单独限长：正文 1500，主题 30，称呼/署名各 20；不把主题署名算进正文字数。
+// 各字段单独限长：正文 5000，主题 30，称呼/署名各 20；不把主题署名算进正文字数。
 function validateLengths({ to, from, subject, text }) {
   const over = [
     ['称呼', String(to ?? '').trim(), MAX_NAME, 'to'],

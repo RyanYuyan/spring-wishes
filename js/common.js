@@ -5,7 +5,7 @@
  * 数据：所有寄语都编码在链接 #d=... 里，不上传服务器。
  */
 
-export const MAX_TEXT = 1500;
+export const MAX_TEXT = 5000;
 export const MAX_SUBJECT = 30;
 export const MAX_NAME = 20;
 export const MAX_THEME_NAME = 8;

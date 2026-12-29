@@ -214,7 +214,7 @@ export function cleanNickname(value) {
   return [...v].length <= MAX_NAME ? v : [...v].slice(0, MAX_NAME).join('');
 }
 
-/** 祝福正文：保留换行，去控制字符，1–1500 字；无效返回空串。 */
+/** 祝福正文：保留换行，去控制字符，1–5000 字；无效返回空串。 */
 export function cleanBody(value) {
   const v = String(value ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
   return [...v].length <= MAX_TEXT ? v : [...v].slice(0, MAX_TEXT).join('');

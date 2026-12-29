@@ -77,16 +77,16 @@ assert.equal(springStatus(new Date(2027, 1, 6, 12)).inSpring, true, '初一应�
 assert.equal(springStatus(new Date(2026, 11, 1)).days > 0, true, '年末应倒数下一年');
 assert.equal(nextSpringDate(new Date(2027, 0, 1)).getFullYear(), 2027);
 
-// 1500 字长文：中文、换行、emoji 往返一致
-const longText = '岁岁平安 🧧🎉'.repeat(300);
+// 5000 字长文：中文、换行、emoji 往返一致
+const longText = '岁岁平安 🧧🎉'.repeat(1000);
 const longWish = normalizeWish({ to: '妈妈', text: longText, from: '小周', theme: 'yuan' });
-assert.equal([...longWish.text].length, 1500, '长文应是 1500 个字符');
-assert.deepEqual(decodeWish(encodeWish(longWish)), longWish, '1500 字长文往返一致');
+assert.equal([...longWish.text].length, 5000, '长文应是 5000 个字符');
+assert.deepEqual(decodeWish(encodeWish(longWish)), longWish, '5000 字长文往返一致');
 assert.ok(decodeWish(encodeWish(longWish)).text.includes('🧧🎉'), 'emoji 未被截坏');
 
-// 超长：截断到 1500，且不劈开 emoji（代理对）
-const over = normalizeWish({ to: 'a', text: '春'.repeat(1500) + '🧧尾巴' });
-assert.equal([...over.text].length, 1500, '超长截断为 1500 字');
+// 超长：截断到 5000，且不劈开 emoji（代理对）
+const over = normalizeWish({ to: 'a', text: '春'.repeat(5000) + '🧧尾巴' });
+assert.equal([...over.text].length, 5000, '超长截断为 5000 字');
 assert.equal(over.text.endsWith('🧧'), false, '不会留下半个 emoji');
 assert.equal(over.text.at(-1), '春');
 
@@ -213,7 +213,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   assert.equal(cleanNickname('a\u0000b'), 'ab', '去掉控制字符');
   assert.equal([...cleanNickname('名'.repeat(30))].length, 20, '昵称截断到 20 字');
   assert.equal(cleanBody('  你好\n世界  '), '你好\n世界', '保留换行');
-  assert.equal([...cleanBody('春'.repeat(1600))].length, 1500, '正文截断到 1500 字');
+  assert.equal([...cleanBody('春'.repeat(5100))].length, 5000, '正文截断到 5000 字');
 
   // payload 形状：未揭晓条目整条不该出现；wishes 只放已揭晓的
   const good = {
