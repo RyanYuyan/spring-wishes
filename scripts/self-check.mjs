@@ -434,7 +434,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 {
   const { CONSENT_VERSION, CONSENT_FIELDS, consentText, openConsentDetail } = await import('../js/consent.js');
   assert.match(CONSENT_VERSION, /^[0-9]{8}-v[0-9]+$/, '告知版本符合数据库留证格式');
-  for (const key of ['controller', 'contact', 'overseasReceiver', 'overseasContact', 'version', 'effectiveDate', 'retention', 'minorContact', 'domesticAlternative']) {
+  for (const key of ['controller', 'contact', 'overseasReceiver', 'overseasContact', 'version', 'effectiveDate', 'retention', 'domesticAlternative']) {
     assert.match(CONSENT_FIELDS[key], /^\{\{.+\}\}$/, `占位符 ${key} 未填前保持双花括号`);
   }
   for (const mode of ['sender', 'owner']) {
@@ -448,15 +448,23 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
   const sections = sender.detail.filter((line) => /^[一二三四五六七八九十]+、/.test(line));
   assert.equal(sections.length, 12, '完整告知书包含十二节');
   assert.equal(sender.detail[0], `个人信息出境知情同意书（${CONSENT_FIELDS.version}）`);
-  assert.match(sender.detail.at(-1), /侵害了你的权益/, '第十二节投诉与救济正文齐全');
+  assert.match(sender.detail.at(-1), /侵害了你的权益.*我们将尽快妥善处理/, '第十二节投诉与救济正文齐全');
+  for (const t of [sender, consentText('owner')]) {
+    const text = [t.short, t.checkbox, t.decline, t.declineToast, ...t.detail].join('\n');
+    assert.ok(!/400 天|查阅|复制|更正|解释说明|对应版本|监管|举报|诉讼|私密情感|minorContact/.test(text), '告知文案无旧口径');
+  }
+  assert.match(sender.detail[15], /删除，或撤回同意；撤回同意后，此前保存的内容都会丢失且不可恢复/);
+  assert.match(sender.detail[13], /\{\{保存期限说明\}\}/);
+  assert.match(sender.detail[22], /此前保存的内容都会丢失且不可恢复/);
+  assert.match(sender.detail[22], /监护人可经由 \{\{联系邮箱\}\}/);
   assert.match(sender.checkbox, /传输并存放在境外/, '勾选文案明确点出境外');
   assert.equal(typeof openConsentDetail, 'function', '共享细则弹窗 helper 可复用');
   const fs = await import('node:fs');
   const roomHtml = fs.readFileSync(new URL('../room.html', import.meta.url), 'utf8');
   const roomJs = fs.readFileSync(new URL('../js/room.js', import.meta.url), 'utf8');
   assert.match(roomHtml, /<input id="seal-consent" type="checkbox">/, '封存勾选默认不勾且不用 required');
-  assert.match(roomHtml, /id="seal-consent-detail"[^>]*>查看存放方式与细则</, '细则按钮一键可达');
-  assert.match(roomHtml, /我单独同意将这份祝福传输并存放至境外，供收礼人在揭晓日打开/, '内联文案明确出境');
+  assert.match(roomHtml, /id="seal-consent-detail"[^>]*>数据存放方式与细则</, '细则按钮一键可达');
+  assert.match(roomHtml, /我同意<button type="button" id="seal-consent-detail" class="consent-link">数据存放方式与细则<\/button>/, '内联勾选采用简版文案');
   assert.match(roomJs, /if \(!sealConsent\?\.checked\)[\s\S]*?showToast\('请先阅读并单独同意境外存放方式'\)[\s\S]*?return;/, '未勾选阻断封存并提示');
   assert.match(roomJs, /p_consent_version: CONSENT_VERSION/, '写库带当前同意版本');
   assert.ok(!roomJs.includes("ensureOverseasConsent({ mode: 'sender' })"), '发送方不再弹独立同意大弹窗');

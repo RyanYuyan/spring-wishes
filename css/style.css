@@ -1378,9 +1378,9 @@ input[type="date"] { min-height: 2.75rem; }
 .consent-dialog { width: min(640px, calc(100vw - 1.5rem)); }
 .consent-short { white-space: pre-wrap; }
 .consent-full p { margin: 0 0 0.8rem; }
-.consent-check { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0 0 1.1rem; font-size: 0.94rem; line-height: 1.6; cursor: pointer; }
-.consent-check input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--red); }
-#register-dialog .consent-check { margin: 0.6rem 0 0.4rem; color: var(--red-deep); }
+.consent-check { display: flex; align-items: flex-start; gap: 0.45rem; margin: 0.4rem 0 0.5rem; font-size: 0.84rem; line-height: 1.5; cursor: pointer; }
+.consent-check input { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; margin: 0.1rem 0 0; accent-color: var(--red); }
+#register-dialog .consent-check { margin: 0.35rem 0 0.35rem; color: var(--red-deep); }
 #register-dialog #register-consent-hint, #seal-consent-hint { margin: 0 0 0.6rem; color: #b3141b; font-weight: 700; }
 .consent-link {
   appearance: none; border: 0; padding: 0; background: transparent;
