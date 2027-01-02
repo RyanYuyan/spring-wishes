@@ -1,11 +1,13 @@
 -- ============================================================
--- 祝福储藏阁 · 创建时写入境外存放单独同意版本（20261229）
--- 做什么：基于 20261226000100_owner_rotate_find_code_fix.sql 的最新函数体，
---   给 public.room_create 增加 p_consent_version text 参数，校验 ^[0-9]{8}-v[0-9]+$，
---   创建房间时同一步写入 rooms.disclosure_version / disclosure_at；
---   先 revoke 旧两参数签名，再重新授权三参数签名。
--- 怎么用：在 Supabase SQL Editor 整段执行一次（执行前先完成 20261229000200_overseas_consent.sql）。
+-- 祝福储藏阁 · 创建时写入境外存放单独同意版本（兜底兼容版）
+-- 做什么：不依赖 20261229000200 的列与函数，创建房间时自动确保
+--   room.rooms.disclosure_version / disclosure_at 列存在，并写入当前
+--   告知版本与同意时间；先 revoke 旧两参数签名，再授权三参数签名。
+-- 怎么用：在 Supabase SQL Editor 整段执行一次（可重复执行）。
 -- ============================================================
+
+alter table room.rooms add column if not exists disclosure_version text;
+alter table room.rooms add column if not exists disclosure_at timestamptz;
 
 create or replace function public.room_create(
   p_title text, p_days date[], p_consent_version text
