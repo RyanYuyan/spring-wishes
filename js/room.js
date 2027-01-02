@@ -526,7 +526,7 @@ function validateRequired() {
 
 const sealConsent = $('seal-consent');
 const sealConsentHint = $('seal-consent-hint');
-$('seal-consent-detail').addEventListener('click', () => openConsentDetail('sender'));
+$('seal-consent-detail')?.addEventListener('click', () => openConsentDetail('sender'));
 sealConsent?.addEventListener('change', () => { sealConsentHint.hidden = true; });
 
 $('submit-confirm').addEventListener('click', () => {
