@@ -195,3 +195,43 @@ export function ensureOverseasConsent({ mode, onAccept } = {}) {
 export function consentDeclineToast(mode) {
   return consentText(mode).declineToast;
 }
+
+/**
+ * 打开完整知情同意书只读弹窗（不触碰勾选状态，可独立关闭）。
+ * 文案与弹窗同意共用 consentText(mode).detail，不再另造一套。
+ */
+export function openConsentDetail(mode = 'owner') {
+  let d = document.getElementById('consent-detail-dialog');
+  if (!d) {
+    d = document.createElement('dialog');
+    d.id = 'consent-detail-dialog';
+    d.className = 'entry-dialog seal-confirm consent-dialog consent-detail-dialog';
+    d.setAttribute('aria-labelledby', 'consent-detail-title');
+    const closeForm = document.createElement('form');
+    closeForm.method = 'dialog';
+    closeForm.className = 'created-close-row';
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'dialog-close';
+    closeBtn.type = 'submit';
+    closeBtn.value = 'cancel';
+    closeBtn.setAttribute('aria-label', '关闭');
+    closeBtn.textContent = '✕';
+    closeForm.append(closeBtn);
+    const title = document.createElement('h2');
+    title.id = 'consent-detail-title';
+    const body = document.createElement('div');
+    body.className = 'consent-full';
+    d.append(closeForm, title, body);
+    d.addEventListener('click', (event) => { if (event.target === d) d.close(); });
+    document.body.append(d);
+  }
+  const text = consentText(mode);
+  d.querySelector('#consent-detail-title').textContent = text.detail[0];
+  d.querySelector('.consent-full').replaceChildren(...text.detail.map((line) => {
+    const p = document.createElement('p');
+    p.textContent = line;
+    return p;
+  }));
+  d.showModal();
+  d.querySelector('.dialog-close')?.focus();
+}

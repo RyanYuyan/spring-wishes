@@ -432,7 +432,7 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
 
 // 个人信息出境告知：占位符齐全、版本形态合法、两个角色的文案独立且无内部词
 {
-  const { CONSENT_VERSION, CONSENT_FIELDS, consentText } = await import('../js/consent.js');
+  const { CONSENT_VERSION, CONSENT_FIELDS, consentText, openConsentDetail } = await import('../js/consent.js');
   assert.match(CONSENT_VERSION, /^[0-9]{8}-v[0-9]+$/, '告知版本符合数据库留证格式');
   for (const key of ['controller', 'contact', 'overseasReceiver', 'overseasContact', 'version', 'effectiveDate', 'retention', 'minorContact', 'domesticAlternative']) {
     assert.match(CONSENT_FIELDS[key], /^\{\{.+\}\}$/, `占位符 ${key} 未填前保持双花括号`);
@@ -443,10 +443,26 @@ assert.match(themeError('🎂 <b>生日</b>'), /标签符号/, '主题里的标�
     assert.ok(t.short.includes(CONSENT_FIELDS.overseasReceiver) && t.short.includes(CONSENT_FIELDS.overseasContact));
     assert.ok(!/Supabase|Vercel|localhost|anon|RPC|RLS|schema|token|API|key|README/.test(JSON.stringify(t)), `${mode} 文案不含内部实现词`);
   }
+  const sender = consentText('sender');
+  assert.equal(sender.detail.length, 27, '发送方完整告知书覆盖标题与十二节全文');
+  const sections = sender.detail.filter((line) => /^[一二三四五六七八九十]+、/.test(line));
+  assert.equal(sections.length, 12, '完整告知书包含十二节');
+  assert.equal(sender.detail[0], `个人信息出境知情同意书（${CONSENT_FIELDS.version}）`);
+  assert.match(sender.detail.at(-1), /侵害了你的权益/, '第十二节投诉与救济正文齐全');
+  assert.match(sender.checkbox, /传输并存放在境外/, '勾选文案明确点出境外');
+  assert.equal(typeof openConsentDetail, 'function', '共享细则弹窗 helper 可复用');
+  const fs = await import('node:fs');
+  const roomHtml = fs.readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+  const roomJs = fs.readFileSync(new URL('../js/room.js', import.meta.url), 'utf8');
+  assert.match(roomHtml, /<input id="seal-consent" type="checkbox">/, '封存勾选默认不勾且不用 required');
+  assert.match(roomHtml, /id="seal-consent-detail"[^>]*>查看存放方式与细则</, '细则按钮一键可达');
+  assert.match(roomHtml, /我单独同意将这份祝福传输并存放至境外，供收礼人在揭晓日打开/, '内联文案明确出境');
+  assert.match(roomJs, /if \(!sealConsent\?\.checked\)[\s\S]*?showToast\('请先阅读并单独同意境外存放方式'\)[\s\S]*?return;/, '未勾选阻断封存并提示');
+  assert.match(roomJs, /p_consent_version: CONSENT_VERSION/, '写库带当前同意版本');
+  assert.ok(!roomJs.includes("ensureOverseasConsent({ mode: 'sender' })"), '发送方不再弹独立同意大弹窗');
   const { errorText, rpcErrorCode } = await import('../js/room-common.js');
   assert.match(errorText('consent_required'), /同意/);
   assert.equal(rpcErrorCode({ message: 'consent_required' }), 'consent_required');
-  const fs = await import('node:fs');
   const pages = ['index.html', 'vault.html', 'room.html'].map((f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
   for (const pageHtml of pages) {
     assert.ok(pageHtml.includes('id="foot-filing" hidden'), '备案号预留且默认隐藏');

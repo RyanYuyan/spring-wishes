@@ -13,7 +13,7 @@ import {
   slideDone, slideRatio, splitLetter,
 } from './room-common.js';
 import { MAX_NAME, MAX_SUBJECT, MAX_TEXT, hasUnsafeMarkup, springCycleDays } from './common.js';
-import { CONSENT_VERSION, consentDeclineToast, ensureOverseasConsent } from './consent.js';
+import { CONSENT_VERSION, openConsentDetail } from './consent.js';
 import { enterInList, indentEdit, renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -369,11 +369,6 @@ async function sendGift() {
   const nickname = cleanNickname(to);
   submitBtn.disabled = true;
   try {
-    const ok = await ensureOverseasConsent({ mode: 'sender' });
-    if (!ok) {
-      showToast(consentDeclineToast('sender'), 5000);
-      return;
-    }
     const args = {
       p_room_key: activeRoomKey, p_day: selectedDay, p_nickname: nickname, p_text: body,
       p_consent_version: CONSENT_VERSION,
@@ -399,6 +394,7 @@ async function sendGift() {
     $('text').value = '';
     clearGiftDraft();
     updateCounter();
+    resetSealConsent();
     // 单页里送完就收起弹窗，回到自己的储藏阁；room.html 没有弹窗，不受影响。
     document.getElementById('gift-dialog')?.close();
   } catch (e) {
@@ -528,7 +524,17 @@ function validateRequired() {
   return true;
 }
 
+const sealConsent = $('seal-consent');
+const sealConsentHint = $('seal-consent-hint');
+$('seal-consent-detail').addEventListener('click', () => openConsentDetail('sender'));
+sealConsent?.addEventListener('change', () => { sealConsentHint.hidden = true; });
+
 $('submit-confirm').addEventListener('click', () => {
+  if (!sealConsent?.checked) {
+    sealConsentHint.hidden = false;
+    showToast('请先阅读并单独同意境外存放方式');
+    return;
+  }
   if (!validateRequired()) return;
   // 预览前先做与提交一致的纯内容校验，避免先弹预览、点确认后才报错。
   const preText = String($('text').value ?? '').trim();
@@ -558,7 +564,12 @@ $('gift-form').addEventListener('reset', () => setTimeout(() => {
 }));
 
 /* ---------- 送礼弹窗（储藏阁单页里使用；room.html 没有这个弹窗） ---------- */
+// 内联单独同意与确认封存弹窗共用 #seal-consent；共用页提交成功后复位勾选，不留存同意态。
 const giftDialog = $('gift-dialog');
+const resetSealConsent = () => {
+  if (sealConsent) sealConsent.checked = false;
+  if (sealConsentHint) sealConsentHint.hidden = true;
+};
 if (giftDialog) {
   document.querySelectorAll('[data-open-gift]').forEach((btn) => btn.addEventListener('click', () => {
     giftDialog.showModal();

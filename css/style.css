@@ -1380,6 +1380,16 @@ input[type="date"] { min-height: 2.75rem; }
 .consent-full p { margin: 0 0 0.8rem; }
 .consent-check { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0 0 1.1rem; font-size: 0.94rem; line-height: 1.6; cursor: pointer; }
 .consent-check input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--red); }
+#register-dialog .consent-check { margin: 0.6rem 0 0.4rem; color: var(--red-deep); }
+#register-dialog #register-consent-hint, #seal-consent-hint { margin: 0 0 0.6rem; color: #b3141b; font-weight: 700; }
+.consent-link {
+  appearance: none; border: 0; padding: 0; background: transparent;
+  color: var(--red-deep); font: inherit; font-weight: 800;
+  text-decoration: underline; text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.consent-link:hover, .consent-link:focus-visible { color: var(--red); text-decoration-thickness: 2px; }
+.consent-detail-dialog { max-height: calc(100vh - 2rem); overflow-y: auto; }
 
 /* 阁主设置子 tab：一次只展示一组，避免面板杂乱 */
 .owner-tabs {

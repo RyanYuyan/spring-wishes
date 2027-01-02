@@ -24,8 +24,16 @@ export const OWNER_KEY_SHAPE = /^[0-9a-f]{32,64}$/;
 export function ownerRouteAccepted(payload) {
   return payload?.owner === true;
 }
+// 创建阁时的境外存放单独同意：默认不勾、与创建动作绑定但不与其他条款捆绑；
+// 勾选后才允许提交，并在创建时把 CONSENT_VERSION 随房间一并落库，避免创建后再弹大框。
+export function registerConsentReady(consentChecked, title = '') {
+  return Boolean(consentChecked && title.trim());
+}
+export function isLegacyCreateSignatureError(code) {
+  return code === 'PGRST202' || /p_consent_version|Could not find the function|undefined_function/i.test(String(code || ''));
+}
 import { SPRING_DAYS, springCycleDays, springDayOf } from './common.js';
-import { CONSENT_VERSION, consentDeclineToast, ensureOverseasConsent } from './consent.js';
+import { CONSENT_VERSION, consentDeclineToast, ensureOverseasConsent, openConsentDetail } from './consent.js';
 import { renderMarkdown } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -389,7 +397,7 @@ async function loadVault() {
     if (!document.querySelector('#created-panel')?.open) $('created-panel').hidden = true;
     $('vault-view').hidden = false;
     $('vault-error').hidden = true;
-    // 弹窗显示后，首次进入阁主视图且告知版本不一致时弹独立出境同意。
+    // 创建时已把 CONSENT_VERSION 写入房间；仅告知版本升级的旧阁需要重新确认。
     if (ownerSecret && data.disclosure_version !== CONSENT_VERSION) {
       const ok = await ensureOwnerDisclosure(CONSENT_VERSION);
       if (!ok) showToast(consentDeclineToast('owner'), 5000);
@@ -463,6 +471,21 @@ if (registerDialog && recoverDialog && createdPanel) {
     });
   });
 
+  const consentBox = $('register-consent');
+  const consentHint = $('register-consent-hint');
+  const consentDetail = $('register-consent-detail');
+  const btn = $('create-btn');
+  const syncCreateBtn = () => {
+    btn.disabled = !registerConsentReady(consentBox.checked, $('room-name').value);
+    if (consentBox.checked) consentHint.hidden = true;
+  };
+  consentBox.checked = false;
+  consentHint.hidden = true;
+  syncCreateBtn();
+  consentBox.addEventListener('change', syncCreateBtn);
+  $('room-name').addEventListener('input', syncCreateBtn);
+  consentDetail.addEventListener('click', () => openConsentDetail('owner'));
+
   $('register-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     if (event.submitter?.value === 'cancel') {
@@ -471,11 +494,30 @@ if (registerDialog && recoverDialog && createdPanel) {
     }
     const title = $('room-name').value.trim().slice(0, MAX_TITLE);
     if (!title) return showToast('给祝福储藏阁起个名字');
-    const btn = $('create-btn');
+    if (!consentBox.checked) {
+      consentHint.hidden = false;
+      showToast('请先阅读并单独同意境外存放方式');
+      return;
+    }
     btn.disabled = true;
     try {
       const days = vaultDays();
-      const res = await rpc('room_create', { p_title: title, p_days: days });
+      let res;
+      try {
+        res = await rpc('room_create', { p_title: title, p_days: days, p_consent_version: CONSENT_VERSION });
+      } catch (e) {
+        // 线上尚未执行新迁移时退回旧两步：先建阁，再立即单独留证；失败则清掉本机凭证，不留无同意记录的阁。
+        if (!isLegacyCreateSignatureError(e.code)) throw e;
+        res = await rpc('room_create', { p_title: title, p_days: days });
+        try {
+          await rpc('room_owner_accept_disclosure', {
+            p_room_key: res.room_key, p_owner_key: res.owner_key, p_version: CONSENT_VERSION,
+          });
+        } catch (acceptError) {
+          dropOwner(res.room_key);
+          throw new Error(acceptError.code || acceptError.message);
+        }
+      }
       rememberOwner(res.room_key, res.owner_key);
       if (res.recovery_phrase) {
         const finds = readStore(STORE_KEYS.find, {});
@@ -496,7 +538,9 @@ if (registerDialog && recoverDialog && createdPanel) {
     } catch (e) {
       showToast(errorText(e.code || e.message));
     } finally {
-      btn.disabled = false;
+      consentBox.checked = false;
+      consentHint.hidden = true;
+      syncCreateBtn();
     }
   });
 

@@ -59,8 +59,13 @@
         <div class="field">
           <label for="room-name">给祝福储藏阁起个名字</label>
           <input id="room-name" type="text" maxlength="30" autocomplete="off" placeholder="我家的春晚祝福" required>
+          <label class="consent-check" for="register-consent">
+            <input id="register-consent" type="checkbox" required>
+            <span>我单独同意将储藏阁信息及亲友祝福传输并存放至境外（<button type="button" id="register-consent-detail" class="consent-link">查看存放方式与细则</button>）</span>
+          </label>
+          <p id="register-consent-hint" class="hint" role="alert" hidden>请先阅读并单独同意境外存放方式</p>
         </div>
-        <button id="create-btn" class="btn btn--block" type="submit" value="create">🚪 创建</button>
+        <button id="create-btn" class="btn btn--block" type="submit" value="create" disabled>🚪 创建</button>
       </form>
     </dialog>
 
